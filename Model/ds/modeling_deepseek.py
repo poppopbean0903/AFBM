@@ -51,11 +51,23 @@ from transformers.utils.import_utils import is_torch_fx_available
 from .configuration_deepseek import DeepseekConfig
 
 
-if is_flash_attn_2_available():
+# if is_flash_attn_2_available():
+
+
+if is_flash_attn_2_available():    
     from flash_attn import flash_attn_func, flash_attn_varlen_func
     from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
 
-
+elif is_torch_npu_available():
+    # Ascend NPU: flash kernels 用 transformers 自带的 npu wrapper
+    from transformers.integrations.npu_flash_attention import (
+        npu_flash_attn_varlen_func as flash_attn_varlen_func,
+        npu_flash_attn_func as flash_attn_func,
+    )
+    # pad/unpad/index 用 transformers 的本地实现
+    from transformers.modeling_flash_attention_utils import _index_first_axis as index_first_axis
+    from transformers.modeling_flash_attention_utils import _pad_input as pad_input
+    from transformers.modeling_flash_attention_utils import _unpad_input as unpad_input
 
 # This makes `_prepare_4d_causal_attention_mask` a leaf function in the FX graph.
 # It means that the function will not be traced through and simply appear as a node in the graph.

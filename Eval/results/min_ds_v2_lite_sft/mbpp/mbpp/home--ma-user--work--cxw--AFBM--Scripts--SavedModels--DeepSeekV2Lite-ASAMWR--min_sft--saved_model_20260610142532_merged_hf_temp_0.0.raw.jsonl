@@ -1,0 +1,27 @@
+{"task_id": "Mbpp/2", "solution": "def similar_elements(list1, list2):\n    return set(list1) & set(list2)\n\nassert similar_elements((3, 4, 5, 6), (5, 7, 4, 10)) == set((4, 5))"}
+{"task_id": "Mbpp/3", "solution": "def is_not_prime(n):\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True"}
+{"task_id": "Mbpp/4", "solution": "def"}
+{"task_id": "Mbpp/6", "solution": "def differ_At_One_Bit_Pos(a, b):\n    # Convert the integers to binary strings\n    a_bin = bin(a)[2:]\n    b_bin = bin(b)[2:]\n\n    # Check if the bits at the same position differ\n    if a_bin[0] != b_bin[0]:\n        return True\n    else:\n        return False\n\n# Test the function\nassert differ_At_One_Bit_Pos(13, 9) == True"}
+{"task_id": "Mbpp/7", "solution": "def find_char_long(string):\n    return set(word for word in string.split() if len(word) >= 4)\n\nassert set(find_char_long('Please move back to stream')) == set(['Please', 'move', 'back', 'stream'])"}
+{"task_id": "Mbpp/8", "solution": "def"}
+{"task_id": "Mbpp/9", "solution": "def find_rotations(s):\n    rotations = 0\n    for i in range(len(s)):\n        if s[i:] + s[:i] == s:\n            rotations += 1\n    return rotations\n\nassert find_rotations(\"aaaa\") == 1"}
+{"task_id": "Mbpp/11", "solution": "def remove_occ(string, char):\n    return string.replace(char, \"\")\n\nassert remove_occ(\"hello\", \"l\") == \"heo\""}
+{"task_id": "Mbpp/12", "solution": "def"}
+{"task_id": "Mbpp/14", "solution": "def find_Volume(length, width, height):\n    return length * width * height\n\nassert find_Volume(10, 8, 6) == 240"}
+{"task_id": "Mbpp/16", "solution": "def text_lowercase_underscore(text):\n    return text.lower().replace(\" \", \"_\")\n\nassert text_lowercase_underscore(\"aab_cbbbc\") == True"}
+{"task_id": "Mbpp/17", "solution": "def square_perimeter(side_length):\n    return 4 * side_length\n\nassert square_perimeter(10) == 40"}
+{"task_id": "Mbpp/18", "solution": "def remove_dirty_chars(string1, string2):\n    return ''.join(c for c in string1 if c not in string2)\n\n# Test cases\nassert remove_dirty_chars(\"probasscurve\", \"pros\") == 'bacuve'\nassert remove_dirty_chars(\"probasscurve\", \"pros\") == 'bacuve'"}
+{"task_id": "Mbpp/19", "solution": "def test_duplicate(arr):\n    # Check if the array is empty\n    if not arr:\n        return False\n\n    # Create a set to store unique elements\n    unique_elements = set()\n\n    # Iterate through the array\n    for num in arr:\n        if num in unique_elements:\n            return True\n        unique_elements.add(num)\n\n    return False\n\n# Test the function\narr = [1, 2, 3, 4, 5]"}
+{"task_id": "Mbpp/20", "solution": "def is_woodall(num):\n    return num % 11 == 0"}
+{"task_id": "Mbpp/56", "solution": "def check(num):\n    return num % 10 == (num // 10)"}
+{"task_id": "Mbpp/57", "solution": "def find_max_num(nums):\n    nums.sort(reverse=True)\n    return int(''.join(str(num) for num in nums))"}
+{"task_id": "Mbpp/58", "solution": "def opposite_signs(a, b):\n    return a * b < 0"}
+{"task_id": "Mbpp/59", "solution": "def is_octagonal(n):\n    return 8 * n * (n - 1) + 1\n\ndef is_octagonal(n):\n    return is_octagonal(n)"}
+{"task_id": "Mbpp/61", "solution": "def count_substrings(s):\n    count = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if sum(int(x) for x in s[i:j+1]) == len(s[i:j+1]):\n                count += 1\n    return count\n\nassert count_substrings('112112') == 6"}
+{"task_id": "Mbpp/62", "solution": "def smallest_num(nums):\n    return min(nums)"}
+{"task_id": "Mbpp/63", "solution": "def max_difference(tuples):\n    tuples = [(3, 5), (1, 7), (10, 3), (1, 2)]\n    max_difference = 0\n    for i in range(len(tuples)):\n        for j in range(i + 1, len(tuples)):\n            if tuples[i][0] > tuples[j][0] and tuples[i][1] > tuples[j][1]:\n                max_difference = max(max_difference, tuples[i][0] - tuples[j][0])\n    return max_difference\n"}
+{"task_id": "Mbpp/64", "solution": "def"}
+{"task_id": "Mbpp/65", "solution": "def recursive_list_sum(lst):\n    if not lst:\n        return 0\n    if isinstance(lst, list):\n        return sum(recursive_list_sum(item) for item in lst)\n    else:\n        return lst\n\nassert recursive_list_sum([1, 2, [3, 4], [5, 6]) == 21"}
+{"task_id": "Mbpp/66", "solution": "def pos_count(nums):\n    count = 0\n    for num in nums:\n        if num > 0:\n            count += 1\n    return count"}
+{"task_id": "Mbpp/67", "solution": "def bell_number(n):\n    if n == 0:\n        return 1\n    else:\n        return sum(bell_number(n-1)"}
+{"task_id": "Mbpp/68", "solution": "def is_monotonic(arr):\n    \"\"\"\n    Check if the given array is monotonic.\n\n    Args:\n        arr (list): The input array.\n\n    Returns:\n        bool: True if the array is monotonic, False otherwise.\n    \"\"\"\n    if len(arr) <= 1:\n        return True\n\n    is_increasing = all(arr[i] <= arr[i + 1] for i in range(len(arr) - 1))\n    is_decreasing = all(arr[i] >= arr[i + 1] for i in range(len(arr) - 1))\n\n    return is_increasing or is_decreasing"}

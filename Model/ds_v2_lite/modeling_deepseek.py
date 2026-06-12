@@ -57,10 +57,22 @@ from transformers.utils.import_utils import is_torch_fx_available
 from .configuration_deepseek import DeepseekV2Config
 import torch.distributed as dist
 import numpy as np
+from transformers.utils import is_torch_npu_available
 
-if is_flash_attn_2_available():
+if is_flash_attn_2_available():    
     from flash_attn import flash_attn_func, flash_attn_varlen_func
     from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
+
+elif is_torch_npu_available():
+    # Ascend NPU: flash kernels 用 transformers 自带的 npu wrapper
+    from transformers.integrations.npu_flash_attention import (
+        npu_flash_attn_varlen_func as flash_attn_varlen_func,
+        npu_flash_attn_func as flash_attn_func,
+    )
+    # pad/unpad/index 用 transformers 的本地实现
+    from transformers.modeling_flash_attention_utils import _index_first_axis as index_first_axis
+    from transformers.modeling_flash_attention_utils import _pad_input as pad_input
+    from transformers.modeling_flash_attention_utils import _unpad_input as unpad_input
 
 
 # This makes `_prepare_4d_causal_attention_mask` a leaf function in the FX graph.
@@ -76,10 +88,15 @@ logger = logging.get_logger(__name__)
 
 time_stamp_path = './timestamp'
 
-with open(time_stamp_path, 'r') as f:
-    lines = f.readlines()
-    timestamp = lines[0].strip()
-    logging_dir = lines[1].strip()
+try:
+    with open(time_stamp_path, 'r') as f:
+        lines = f.readlines()
+        timestamp = lines[0].strip()
+        logging_dir = lines[1].strip()
+except FileNotFoundError:
+    import datetime as _dt
+    timestamp = _dt.datetime.now().strftime("%Y%m%d%H%M%S")
+    logging_dir = f"./Output/Tensorboard/default/{timestamp}"
 logging_steps=1                   
 step_cnt = 0
 oloss_w = -1
@@ -974,7 +991,7 @@ class DeepseekV2Attention(nn.Module):
                     "for auto-regressive decoding with k/v caching, please make sure to initialize the attention class "
                     "with a layer index."
                 )
-            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
+            kv_seq_len += past_key_value.get_seq_length(self.layer_idx)
         cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)
 
         q_pe, k_pe = apply_rotary_pos_emb(q_pe, k_pe, cos, sin, position_ids)
@@ -1105,7 +1122,7 @@ class DeepseekV2FlashAttention2(DeepseekV2Attention):
 
         kv_seq_len = value_states.shape[-2]
         if past_key_value is not None:
-            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
+            kv_seq_len += past_key_value.get_seq_length(self.layer_idx)
 
         cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)
         q_pe, k_pe = apply_rotary_pos_emb(q_pe, k_pe, cos, sin, position_ids)
@@ -1611,7 +1628,7 @@ class DeepseekV2Model(DeepseekV2PreTrainedModel):
             use_legacy_cache = not isinstance(past_key_values, Cache)
             if use_legacy_cache:
                 past_key_values = DynamicCache.from_legacy_cache(past_key_values)
-            past_key_values_length = past_key_values.get_usable_length(seq_length)
+            past_key_values_length = past_key_values.get_seq_length()
 
         if position_ids is None:
             device = input_ids.device if input_ids is not None else inputs_embeds.device
@@ -1848,7 +1865,7 @@ class DeepseekV2ForCausalLM(DeepseekV2PreTrainedModel):
         if past_key_values is not None:
             if isinstance(past_key_values, Cache):
                 cache_length = past_key_values.get_seq_length()
-                past_length = past_key_values.seen_tokens
+                past_length = cache_length
                 max_cache_length = 10000
             else:
                 cache_length = past_length = past_key_values[0][0].shape[2]

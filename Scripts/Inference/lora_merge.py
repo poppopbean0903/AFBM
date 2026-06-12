@@ -1,4 +1,9 @@
 import os
+try:
+    import torch_npu  # noqa: F401
+    from torch_npu.contrib import transfer_to_npu  # noqa: F401
+except ImportError:
+    pass
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel, PeftConfig
@@ -34,18 +39,28 @@ if base_model_dir is None or lora_model_dir is None or merged_model_dir is None:
     print("Please set BASE_MODEL_DIR, LORA_MODEL_DIR and MERGED_MODEL_DIR environment variables.")
     exit(1)
 
-print("Loading base model and tokenizer...")
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-dtype = torch.bfloat16
+# 合并设备: npu 加速 (权重加法在 NPU 上完成) / cpu (默认, 省显存)。
+MERGE_DEVICE = os.environ.get("MERGE_DEVICE", "cpu").lower()
+
+print(f"Loading base model and tokenizer... (merge_device={MERGE_DEVICE})")
 try:
-    model_base = AutoModelForCausalLM.from_pretrained(base_model_dir, torch_dtype=torch.float16, device_map="auto", trust_remote_code=True)
+    model_base = AutoModelForCausalLM.from_pretrained(
+        base_model_dir, torch_dtype=torch.bfloat16,
+        low_cpu_mem_usage=True, trust_remote_code=True,
+    )
     tokenizer = AutoTokenizer.from_pretrained(base_model_dir, trust_remote_code=True)
 except Exception as e:
     print(f"Error loading base model: {e}")
     exit(1)
 
-import copy
-model_base_original = copy.deepcopy(model_base)
+# NPU 合并: 把基座搬到 NPU, adapter 会在同设备创建, merge 仅做权重加法不跑 forward。
+# 不再 deepcopy 整模型 (16B 会令显存翻倍 OOM)。
+if MERGE_DEVICE == "npu":
+    try:
+        model_base = model_base.npu()
+    except Exception as e:
+        print(f"[warn] move base model to NPU failed ({e}); fallback to CPU merge.")
+        MERGE_DEVICE = "cpu"
 
 print("Loading LoRA configuration...")
 try:
@@ -73,14 +88,10 @@ except Exception as e:
     print(f"Error merging LoRA weights: {e}")
     exit(1)
 
-isdifferent = compare_model_weights(model_base_original, model_merged)
-if isdifferent:
-    print("Merging is valid.")
-else:
-    print("Merging changes no params. Merging may be invalid.")
-
 print(f"Saving merged model to {merged_model_dir}...")
 try:
+    if MERGE_DEVICE == "npu":
+        model_merged = model_merged.cpu()
     model_merged.save_pretrained(merged_model_dir, max_shard_size="1GB")
     tokenizer.save_pretrained(merged_model_dir)
 except Exception as e:

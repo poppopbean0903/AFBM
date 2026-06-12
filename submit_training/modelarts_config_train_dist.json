@@ -1,0 +1,43 @@
+{
+  "training_files": {
+    "code_dir": "obs://yw-2030-extern/Partner_Huang/CXW_WORK/AFBM/",
+    "boot_file": "obs://yw-2030-extern/Partner_Huang/CXW_WORK/AFBM/Scripts/Train/batch_train.py"
+  },
+  "session": {
+    "access_key": "HPUAEX8MXPRBJAVSAVSP",
+    "secret_key": "p7Sz1Ua2tTx8GVao8ZLNPawXIAEW2IKOrk2nvU9u",
+    "project_id": "850756130e444855a5605ee1a9f24801",
+    "region_name": "cn-southwest-2",
+    "account": "yw-2030Lab-extern",
+    "user_name": "yw-2030-partner-huang",
+    "password": "pami235"
+  },
+  "environment_variables": {
+    "MA_JOB_DIR": "/home/ma-user/work/cxw/AFBM",
+    "MA_WORKING_DIR": "/home/ma-user/work/cxw/AFBM/Scripts",
+    "ASCEND_HOME_PATH": "/usr/local/Ascend/ascend-toolkit/latest",
+    "HF_ENDPOINT": "https://hf-mirror.com",
+    "PYTORCH_NPU_ALLOC_CONF": "expandable_segments:True",
+    "HCCL_CONNECT_TIMEOUT": "7200",
+    "HCCL_EXEC_TIMEOUT": "7200"
+  },
+  "workspace_id": "f84d8f0411874a98808b368769392b5a",
+  "custom_image": {
+    "user_image_url": "yw-2030lab-extern/cxw_rl:v5_codex",
+    "user_command": "cd ${MA_WORKING_DIR} && OBS_MODEL_BASE=obs://yw-2030-extern/Partner_Huang/CXW_WORK/AFBM/model_ckpt MODEL_CKPT_DIR=/home/ma-user/work/cxw/model_ckpt bash ma_fetch_model_ckpt.sh && bash train_dist.sh"
+  },
+  "hyperparameters": {
+    "experimenter": "cxw"
+  },
+  "training_config": {
+    "train_instance_type": "modelarts.bm.npu.arm.8snt9b1",
+    "train_instance_count": 1,
+    "pool_id": "pool-partner-huang-850756130e444855a5605ee1a9f24801",
+    "log_url": "obs://yw-2030-extern/Partner_Huang/CXW_WORK/AFBM/logs/",
+    "working_dir": "/home/ma-user/work/cxw/AFBM/Scripts",
+    "local_code_dir": "/home/ma-user/work/cxw/",
+    "job_description": "AFBM LLM SFT and benchmark eval",
+    "experimenter": "cxw",
+    "experiment_name": "AFBM train_dist"
+  }
+}

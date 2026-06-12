@@ -1,0 +1,175 @@
+{
+  "results": {
+    "gsm8k": {
+      "name": "gsm8k",
+      "alias": "gsm8k",
+      "sample_len": 5,
+      "exact_match,strict-match": 0.4,
+      "exact_match_stderr,strict-match": 0.24494897427831783,
+      "exact_match,flexible-extract": 0.4,
+      "exact_match_stderr,flexible-extract": 0.24494897427831783
+    }
+  },
+  "group_subtasks": {},
+  "configs": {
+    "gsm8k": {
+      "task": "gsm8k",
+      "dataset_path": "openai/gsm8k",
+      "dataset_name": "main",
+      "training_split": "train",
+      "test_split": "test",
+      "fewshot_split": "train",
+      "doc_to_text": "Question: {{question}}\nAnswer:",
+      "doc_to_target": "{{answer}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": "train",
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "Question: {{question}}\nAnswer:",
+        "doc_to_choice": null,
+        "doc_to_target": "{{answer}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 5,
+      "metric_list": [
+        {
+          "metric": "exact_match",
+          "aggregation": "mean",
+          "higher_is_better": true,
+          "ignore_case": true,
+          "ignore_punctuation": false,
+          "regexes_to_ignore": [
+            ",",
+            "\\$",
+            "(?s).*#### ",
+            "\\.$"
+          ]
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "until": [
+          "Question:",
+          "</s>",
+          "<|im_end|>"
+        ],
+        "do_sample": false,
+        "temperature": 0.0
+      },
+      "repeats": 1,
+      "filter_list": [
+        {
+          "name": "strict-match",
+          "filter": [
+            {
+              "function": "regex",
+              "regex_pattern": "#### (\\-?[0-9\\.\\,]+)"
+            },
+            {
+              "function": "take_first"
+            }
+          ]
+        },
+        {
+          "name": "flexible-extract",
+          "filter": [
+            {
+              "function": "regex",
+              "group_select": -1,
+              "regex_pattern": "(-?[$0-9.,]{2,})|(-?[0-9]+)"
+            },
+            {
+              "function": "take_first"
+            }
+          ]
+        }
+      ],
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 3.0,
+        "pretrained": "/home/ma-user/work/cxw/AFBM/Scripts/SavedModels/DeepSeekV2Lite-ASAMWR/debug/saved_model_20260609114040_merged",
+        "trust_remote_code": true,
+        "dtype": "bfloat16",
+        "config_source": "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/tasks/gsm8k/gsm8k.yaml"
+      }
+    }
+  },
+  "versions": {
+    "gsm8k": 3.0
+  },
+  "n-shot": {
+    "gsm8k": 5
+  },
+  "higher_is_better": {
+    "gsm8k": {
+      "exact_match": true
+    }
+  },
+  "n-samples": {
+    "gsm8k": {
+      "original": 1319,
+      "effective": 5
+    }
+  },
+  "config": {
+    "model": "hf",
+    "model_args": {
+      "pretrained": "/home/ma-user/work/cxw/AFBM/Scripts/SavedModels/DeepSeekV2Lite-ASAMWR/debug/saved_model_20260609114040_merged",
+      "trust_remote_code": true,
+      "dtype": "bfloat16"
+    },
+    "model_num_parameters": 15706484224,
+    "model_dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "model_sha": "",
+    "batch_size": "1",
+    "batch_sizes": [],
+    "device": "npu:0",
+    "use_cache": null,
+    "limit": 5.0,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "9cf8218",
+  "date": 1780978914.6057549,
+  "pretty_env_info": "PyTorch version: 2.5.1\nIs debug build: False\nCUDA used to build PyTorch: None\nROCM used to build PyTorch: N/A\n\nOS: Huawei Cloud EulerOS 2.0 (aarch64) (aarch64)\nGCC version: (GCC) 10.3.1\nClang version: Could not collect\nCMake version: version 4.2.3\nLibc version: glibc-2.34\n\nPython version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0] (64-bit runtime)\nPython platform: Linux-4.19.90-vhulk2211.3.0.h1543.eulerosv2r10.aarch64-aarch64-with-glibc2.34\nIs CUDA available: False\nCUDA runtime version: No CUDA\nCUDA_MODULE_LOADING set to: N/A\nGPU models and configuration: No CUDA\nNvidia driver version: No CUDA\ncuDNN version: No CUDA\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: True\n\nCPU:\nArchitecture:                    aarch64\nCPU op-mode(s):                  64-bit\nByte Order:                      Little Endian\nCPU(s):                          192\nOn-line CPU(s) list:             0-191\nVendor ID:                       HiSilicon\nModel name:                      Kunpeng-920\nModel:                           0\nThread(s) per core:              1\nCore(s) per cluster:             48\nSocket(s):                       -\nCluster(s):                      4\nStepping:                        0x1\nBogoMIPS:                        200.00\nFlags:                           fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma dcpop asimddp asimdfhm ssbs\nL1d cache:                       12 MiB (192 instances)\nL1i cache:                       12 MiB (192 instances)\nL2 cache:                        96 MiB (192 instances)\nL3 cache:                        192 MiB (8 instances)\nNUMA node(s):                    8\nNUMA node0 CPU(s):               0-23\nNUMA node1 CPU(s):               24-47\nNUMA node2 CPU(s):               48-71\nNUMA node3 CPU(s):               72-95\nNUMA node4 CPU(s):               96-119\nNUMA node5 CPU(s):               120-143\nNUMA node6 CPU(s):               144-167\nNUMA node7 CPU(s):               168-191\nVulnerability Itlb multihit:     Not affected\nVulnerability L1tf:              Not affected\nVulnerability Mds:               Not affected\nVulnerability Meltdown:          Not affected\nVulnerability Mmio stale data:   Not affected\nVulnerability Retbleed:          Not affected\nVulnerability Spec store bypass: Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:        Mitigation; __user pointer sanitization\nVulnerability Spectre v2:        Not affected\nVulnerability Srbds:             Not affected\nVulnerability Tsx async abort:   Not affected\n\nVersions of relevant libraries:\n[pip3] gpytorch==1.12\n[pip3] modelarts-pytorch-model-server==1.0.6\n[pip3] mypy_extensions==1.1.0\n[pip3] numpy==1.24.3\n[pip3] onnx==1.19.1\n[pip3] onnxruntime==1.15.1\n[pip3] optree==0.17.0\n[pip3] torch==2.5.1\n[pip3] torch-npu==2.5.1\n[pip3] torchaudio==2.5.1\n[pip3] torchvision==0.20.1\n[conda] gpytorch                  1.12                      <pip>\n[conda] modelarts-pytorch-model-server 1.0.6                     <pip>\n[conda] numpy                     1.24.3                    <pip>\n[conda] optree                    0.17.0                    <pip>\n[conda] torch                     2.5.1                     <pip>\n[conda] torch-npu                 2.5.1                     <pip>\n[conda] torchaudio                2.5.1                     <pip>\n[conda] torchvision               0.20.1                    <pip>",
+  "transformers_version": "4.57.1",
+  "lm_eval_version": "0.4.12.dev0",
+  "upper_git_hash": "9cf8218346001852cff20c448de4d4e77ad24fcc",
+  "tokenizer_pad_token": [
+    "<｜end▁of▁sentence｜>",
+    "100001"
+  ],
+  "tokenizer_eos_token": [
+    "<｜end▁of▁sentence｜>",
+    "100001"
+  ],
+  "tokenizer_bos_token": [
+    "<｜begin▁of▁sentence｜>",
+    "100000"
+  ],
+  "eot_token_id": 100001,
+  "max_length": 163840,
+  "task_hashes": {},
+  "model_source": "hf",
+  "model_name": "/home/ma-user/work/cxw/AFBM/Scripts/SavedModels/DeepSeekV2Lite-ASAMWR/debug/saved_model_20260609114040_merged",
+  "model_name_sanitized": "__home__ma-user__work__cxw__AFBM__Scripts__SavedModels__DeepSeekV2Lite-ASAMWR__debug__saved_model_20260609114040_merged",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "336.9473118297756"
+}

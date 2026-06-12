@@ -1,0 +1,76 @@
+model_name: "DeepSeekV2Lite-AFBM"
+architecture: "ds_v2_lite"   # Model/<arch> 包: ds_v2_lite | ds | kimi
+model_type: "DeepSeekV2_AFBM"
+ref: "afbm_exp"
+
+# 使用自定义模型结构 + LoRA 微调
+use_custom_model: true
+use_lora: true
+
+lora_config:
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  r: 8
+  lora_alpha: 32
+  lora_dropout: 0.1
+
+eval: true
+
+model_config:
+  vocab_size: 102400
+  hidden_size: 2048
+  intermediate_size: 10944
+  moe_intermediate_size: 1408
+  num_hidden_layers: 27
+  num_attention_heads: 16
+  num_key_value_heads: 16
+  n_shared_experts: 2
+  n_routed_experts: 64
+  num_experts_per_tok: 6
+  moe_layer_freq: 1
+  first_k_dense_replace: 1
+  norm_topk_prob: false
+  scoring_func: "softmax"
+  aux_loss_alpha: 0.001
+  seq_aux: true
+  hidden_act: "silu"
+  max_position_embeddings: 4096
+  initializer_range: 0.02
+  rms_norm_eps: 1.0e-6
+  kv_lora_rank: 512
+  q_lora_rank: 1536
+  qk_rope_head_dim: 64
+  v_head_dim: 128
+  qk_nope_head_dim: 128
+  rope_theta: 10000.0
+  attention_bias: false
+  attention_dropout: 0.0
+  
+  # AFBM specific
+  variance_loss_weight: 0.01
+  ortho_loss_weight: 0.0001
+
+training_config:
+  # 基础训练参数
+  epochs: 3
+  max_length: 512
+  per_device_train_batch_size: 4
+  gradient_accumulate_steps: 1
+  
+  # 优化器参数
+  lr: 0.001
+  weight_decay: 0.1
+  warmup_steps: 500
+  gradient_clip_norm: 1.0
+  
+  # 日志和保存
+  logging_steps: 10
+  save_steps: 1000
+  save_total_limit: 2
+  
+  # 其他
+  fp16: true
+  gradient_checkpointing: false
+
+data_config:
+  data_source: "json"  # "json" 或 "hf"
+  datasets: "flan,numina,glue"  # 逗号分隔
