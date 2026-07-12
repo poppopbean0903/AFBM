@@ -7,9 +7,10 @@ use_lora: true
 
 lora_config:
   target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
-  r: 8
-  lora_alpha: 32
+  r: 32
+  lora_alpha: 128
   lora_dropout: 0.1
+  train_router: true
 
 eval: true
 
@@ -28,7 +29,7 @@ model_config:
   first_k_dense_replace: 1
   norm_topk_prob: false
   scoring_func: "softmax"
-  aux_loss_alpha: 0.01
+  aux_loss_alpha: 0.001
   seq_aux: true
   hidden_act: "silu"
   max_position_embeddings: 4096
@@ -46,9 +47,9 @@ model_config:
 training_config:
   epochs: 3
   max_length: 512
-  per_device_train_batch_size: 4
+  per_device_train_batch_size: 32
   gradient_accumulate_steps: 1
-  lr: 0.001
+  lr: 1e-4
   weight_decay: 0.1
   warmup_steps: 500
   gradient_clip_norm: 1.0

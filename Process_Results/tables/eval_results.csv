@@ -1,0 +1,16 @@
+model,method,data,hparams,mmlu,mmlu_pro,glue,bbh,gpqa,livebench,gsm8k,math500,humaneval,humaneval_plus,mbpp,mbpp_plus,livecodebench,swe_bench_verified,notes,source_tag
+ds16b,pretrained,,,,,,,31.31,,49.09,20,,17.7/15.2,,42.6/35.2,5.4,,gpqa_suspect,Pretrained_Model-ds16b
+dsv2lite,SFT,base,,55.53,,47.72,44.94,,,36.39,,,,,,,,,AFBM-v2l-d-base-a-sft-e-math-cxw
+dsv2lite,SFT,numina,,,,,,,,2.05,2.60,,,,,,,,AFBM-v2l-d-numina-a-sft-e-math-cxw
+dsv2lite,afbm,numina,,,,,,,,1.74,,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_afbm-e-math-cxw
+dsv2lite,asamr,numina,,,,,,,,1.14,2.80,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_asamr-e-math-cxw
+dsv2lite,asamwr,numina,,,,,,,,8.00,0.20,,,,,,,,AFBM-v2l-d-numina-a-asamwr-e-math-cxw
+dsv2lite,auxloss,numina,,31.04,,47.04,0.03,,,28.05,,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_auxloss-e-math-cxw
+dsv2lite,auxloss_recon,numina,,22.84,,,,,,1.21,,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_auxloss_recon-e-math-c
+dsv2lite,awr,numina,,,,,,,,5.76,,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_awr-e-math-cxw
+dsv2lite,gshard,numina,,,,,,,,1.97,1.60,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_gshard-e-math-cxw
+dsv2lite,lossfree,numina,,39.31,,48.81,0.02,,,31.16,,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_lossfree-e-math-cxw
+dsv2lite,lossfree_recon,numina,,31.62,,,,,,14.86,,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_lossfree_recon-e-math
+dsv2lite,pretrained,,,55.53,,47.72,44.94,33.84,,16.67,5.60,,,,,,,math500_suspect,Pretrained_Model-dsv2lite
+dsv2lite,stmoe,numina,,27.39,,49.76,0.02,,,26.61,,,,,,,,,AFBM-v2l-d-numina-a-deepseekv2_stmoe-e-math-cxw
+moon16b,pretrained,,,,,,,35.86,,34.20,,,,,,,,,Pretrained_Model-moon16b

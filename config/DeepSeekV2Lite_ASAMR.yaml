@@ -9,8 +9,8 @@ use_lora: true
 
 lora_config:
   target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
-  r: 8
-  lora_alpha: 32
+  r: 32
+  lora_alpha: 128
   lora_dropout: 0.1
 
 eval: true
@@ -49,16 +49,16 @@ model_config:
   asamr_enabled: true
   asamr_rho: 0.01          # perturbation magnitude ρ
   asamr_tau: 1.0e-6        # regularization constant τ
-  asamr_weak_center_mode: "tokenwise_top2k"  # "tokenwise_top2k" or "batch_accum_top2k" or "activation_count_*"
+  asamr_weak_center_mode: "batch_accum_top2k"  # "tokenwise_top2k" or "batch_accum_top2k" or "activation_count_*"
   asamr_activation_n: null  # for activation_count_exclude_topn mode
   asamr_activation_m: null  # for activation_count_bottom_m mode
   
 training_config:
   epochs: 3
   max_length: 512
-  per_device_train_batch_size: 4
+  per_device_train_batch_size: 32
   gradient_accumulate_steps: 1
-  lr: 0.001
+  lr: 1e-4
   weight_decay: 0.1
   warmup_steps: 500
   gradient_clip_norm: 1.0

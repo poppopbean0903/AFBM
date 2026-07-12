@@ -23,6 +23,7 @@ Requirements on the host MoE module / experts:
 from .awr import AdaptiveWeightRouter
 from .asamr import ASAMRPerturbationMixin, compute_weighted_expert_params
 from .lora_eff import get_expert_params_eff, get_linear_weight_eff
+from .moe_metrics import MoEMetricsLogger, compute_maxvio_global, install_router_stats_hooks
 
 __all__ = [
     "AdaptiveWeightRouter",
@@ -30,4 +31,7 @@ __all__ = [
     "compute_weighted_expert_params",
     "get_expert_params_eff",
     "get_linear_weight_eff",
+    "MoEMetricsLogger",
+    "compute_maxvio_global",
+    "install_router_stats_hooks",
 ]

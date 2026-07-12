@@ -1,0 +1,5 @@
+{
+  "run_tag": "inv-sweep-v2l",
+  "local_sweep_dir": "/home/ma-user/work/cxw/AFBM/Investigation/results/sweep",
+  "obs_sweep_root": "obs://yw-2030-extern/Partner_Huang/outputs/cxw/AFBM/investigation/inv-sweep-v2l/sweep"
+}

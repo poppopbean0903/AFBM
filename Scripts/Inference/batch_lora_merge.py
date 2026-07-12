@@ -1,10 +1,14 @@
 import os
 os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"  
+import sys
 import torch
 import shutil
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel, PeftConfig
 import copy
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chat_template import set_train_chat_template
 
 
 def compare_model_weights(model1, model2):
@@ -73,6 +77,7 @@ def merge_lora(base_model_dir, lora_model_dir, output_dir):
     os.makedirs(output_dir, exist_ok=True)
     try:
         model_merged.save_pretrained(output_dir, max_shard_size="1GB")
+        set_train_chat_template(tokenizer)
         tokenizer.save_pretrained(output_dir)
     except Exception as e:
         print(f"Error saving merged model: {e}")

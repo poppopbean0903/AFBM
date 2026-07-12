@@ -1,10 +1,13 @@
 #!/bin/bash
 # ModelArts 作业启动前: 从 OBS 拉取基座模型到 MODEL_CKPT_DIR (与 train_dist.sh 路径一致)
 set -e
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+PROJECT_DIR=${PROJECT_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}
+# shellcheck source=../submit_training/obs_paths.sh
+source "${PROJECT_DIR}/submit_training/obs_paths.sh"
 
 MODEL_CKPT_DIR=${MODEL_CKPT_DIR:-/home/ma-user/work/cxw/model_ckpt}
 ARCH=${ARCH:-ds_v2_lite}
-OBS_MODEL_BASE=${OBS_MODEL_BASE:-obs://yw-2030-extern/Partner_Huang/CXW_WORK/AFBM/model_ckpt}
 
 case "$ARCH" in
   ds_v2_lite) CKPT_NAME=DeepSeek-V2-Lite ;;

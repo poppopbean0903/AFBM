@@ -1,0 +1,11 @@
+>>> [eval_parallel] START numina (evalscope) on NPU 1
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+2026-06-15 04:11:32,168 - numexpr.utils - INFO: Note: detected 192 virtual cores but NumExpr set to maximum of 64, check "NUMEXPR_MAX_THREADS" environment variable.
+2026-06-15 04:11:32,168 - numexpr.utils - INFO: Note: NumExpr detected 192 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-06-15 04:11:32,169 - numexpr.utils - INFO: NumExpr defaulting to 16 threads.
+usage: evalscope <command> [<args>]
+EvalScope Command Line tool: error: unrecognized arguments: --work_dir /home/ma-user/work/cxw/AFBM/Eval/results/ds_v2_lite/asamwr/dist_sft/d-numina_lr1e-4_bs16_ga1_ep3_len1024_r32_a128/numina
+>>> [eval_parallel] DONE  numina on NPU 1

@@ -4,9 +4,13 @@ try:
     from torch_npu.contrib import transfer_to_npu  # noqa: F401
 except ImportError:
     pass
+import sys
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel, PeftConfig
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chat_template import set_train_chat_template, _patch_dir
 
 
 def compare_model_weights(model1, model2):
@@ -93,7 +97,9 @@ try:
     if MERGE_DEVICE == "npu":
         model_merged = model_merged.cpu()
     model_merged.save_pretrained(merged_model_dir, max_shard_size="1GB")
+    set_train_chat_template(tokenizer)
     tokenizer.save_pretrained(merged_model_dir)
+    _patch_dir(merged_model_dir)
 except Exception as e:
     print(f"Error saving merged model: {e}")
     exit(1)

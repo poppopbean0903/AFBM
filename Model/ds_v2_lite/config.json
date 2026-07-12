@@ -11,7 +11,7 @@
   },
   "aux_loss_alpha": 0.001,
   "variance_loss_weight":0.001,
-  "ortho_loss_weight":0.0001,
+  "ortho_loss_weight":0.001,
   "bos_token_id": 100000,
   "eos_token_id": 100001,
   "first_k_dense_replace": 1,

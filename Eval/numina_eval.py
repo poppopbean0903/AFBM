@@ -14,8 +14,10 @@ def _detect_and_set_device():
         if torch.npu.is_available() and torch.npu.device_count() > 0:
             os.environ["VLLM_TARGET_DEVICE"] = "npu"
             os.environ["VLLM_USE_NPU"] = "1"
-            num_devices = torch.npu.device_count()
-            os.environ["ASCEND_RT_VISIBLE_DEVICES"] = ",".join(str(i) for i in range(num_devices))
+            # Respect caller-provided device mask (eval_parallel sets ASCEND_RT_VISIBLE_DEVICES).
+            if "ASCEND_RT_VISIBLE_DEVICES" not in os.environ:
+                num_devices = torch.npu.device_count()
+                os.environ["ASCEND_RT_VISIBLE_DEVICES"] = ",".join(str(i) for i in range(num_devices))
             return
     except (ImportError, AttributeError):
         pass
@@ -257,46 +259,76 @@ def normalize_answer(answer):
     return answer
 
 
-def process_code(sample, restart_on_fail, last_step, check_last_n_chars=100):
+def _extract_final_answer(gen_text, check_last_n_chars=500):
+    """Extract numeric/boxed answer from free-form or TIR completion."""
+    region_to_check = gen_text[-check_last_n_chars:]
+    if "\\boxed" in gen_text or "\\fbox" in gen_text:
+        try:
+            boxed = extract_boxed_answer(gen_text)
+            if boxed is not None:
+                return normalize_answer(boxed)
+        except Exception:
+            pass
+    if "answer is" in region_to_check.lower():
+        return normalize_answer(region_to_check)
+    # trailing integer fallback (AMC answers are integers)
+    m = re.findall(r"-?\d+", region_to_check)
+    if m:
+        return m[-1]
+    return None
+
+
+def process_code(sample, restart_on_fail, last_step, check_last_n_chars=500):
     """Process code generation result and handle failures"""
     gen_text = sample["gen_texts"]
     num_python_blocks = len(re.findall(r"```python(.*?)```", gen_text, re.DOTALL))
     region_to_check = gen_text[-check_last_n_chars:]
-    
+    has_answer_marker = (
+        "answer is" in region_to_check.lower()
+        or "\\boxed" in gen_text
+        or "\\fbox" in gen_text
+    )
+
+    # Final-answer path: extract even without prior ```output (base / CoT models).
+    if not gen_text.endswith("```output\n") and has_answer_marker:
+        answer = _extract_final_answer(gen_text, check_last_n_chars)
+        if answer is not None:
+            sample["model_answers"] = answer
+            sample["should_prune"] = True
+            return sample
+        if num_python_blocks == 0:
+            sample["should_prune"] = True
+            return sample
+
     if num_python_blocks == 0:
+        if last_step:
+            answer = _extract_final_answer(gen_text, check_last_n_chars)
+            if answer is not None:
+                sample["model_answers"] = answer
+            sample["should_prune"] = True
+            sample["has_code"] = False
+            return sample
         if restart_on_fail:
             sample["gen_texts"] = sample["text"]
         else:
             sample["should_prune"] = True
             sample["has_code"] = False
         return sample
-    
-    if not gen_text.endswith("```output\n") and ("answer is" in region_to_check or "\\boxed" in region_to_check):
-        num_output_blocks = len(re.findall(r"```output(.*?)```", gen_text, re.DOTALL))
-        if num_output_blocks == 0:
-            sample["should_prune"] = True
-            return sample
-        
-        if "boxed" in region_to_check:
-            try:
-                answer = normalize_answer(extract_boxed_answer(region_to_check))
-            except Exception:
-                answer = "-1"
-        else:
-            answer = normalize_answer(region_to_check)
-        sample["model_answers"] = answer
-        return sample
-    
+
     if last_step:
+        answer = _extract_final_answer(gen_text, check_last_n_chars)
+        if answer is not None:
+            sample["model_answers"] = answer
+            sample["should_prune"] = True
         return sample
-    
+
     if not gen_text.endswith("```output\n"):
         if restart_on_fail:
             sample["gen_texts"] = sample["text"]
         else:
             sample["should_prune"] = True
         return sample
-    
+
     code_result, _ = postprocess_completion(gen_text, return_status=True, last_code_block=True)
     truncation_limit = 200
     if len(code_result) > truncation_limit:
@@ -339,8 +371,16 @@ def generate_batched(samples, vllm, sampling_params):
 
 
 def apply_template(problem_text, tokenizer):
-    """Apply chat template to problem"""
-    messages = [{"role": "user", "content": problem_text}]
+    """Apply chat template to problem.
+
+    Encourage TIR (```python) when the model supports it; always ask for \\boxed{}.
+    """
+    user = (
+        f"{problem_text.strip()}\n\n"
+        "Solve step by step. You may use Python code in ```python ... ``` blocks "
+        "for calculations. Put the final integer answer in \\boxed{}."
+    )
+    messages = [{"role": "user", "content": user}]
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     return text
 
@@ -384,13 +424,25 @@ class NuminaEvaluator:
             elif "gptq" in self.config.model_id.lower():
                 quantization = "gptq"
         
+        # Respect model context limit (DeepSeek-MoE-16B max_position_embeddings=4096).
+        max_model_len = 8192
+        try:
+            from transformers import AutoConfig
+            cfg = AutoConfig.from_pretrained(self.config.model_id, trust_remote_code=True)
+            pos = getattr(cfg, "max_position_embeddings", None) or getattr(cfg, "model_max_length", None)
+            if pos:
+                max_model_len = min(max_model_len, int(pos))
+        except Exception:
+            pass
+
         vllm_kwargs = {
             "model": self.config.model_id,
             "tensor_parallel_size": num_gpus,
             "swap_space": 0,
-            # 🔥 关键控制项
-            "max_model_len": 8192,
+            "max_model_len": max_model_len,
             "gpu_memory_utilization": 0.92,
+            "trust_remote_code": True,
+            "enforce_eager": True,
         }
         
         if quantization:

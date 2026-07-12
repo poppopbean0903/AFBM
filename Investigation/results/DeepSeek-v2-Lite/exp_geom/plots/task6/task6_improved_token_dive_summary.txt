@@ -1,0 +1,2 @@
+L19 best=rv_greedy_router16/keep_router_top3_plus_recon_tail/ridge_alpha_pos_norm | improved=0.450 | mean_delta=0.0271 | mean_delta_if_improved=-0.1555
+L23 best=pf_row_alignment/keep_router_top3_plus_recon_tail/ridge_alpha_pos_norm | improved=0.450 | mean_delta=0.0595 | mean_delta_if_improved=-0.1573

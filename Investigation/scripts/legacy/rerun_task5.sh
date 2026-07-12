@@ -1,0 +1,16 @@
+ASCEND_RT_VISIBLE_DEVICES=1 python3 /home/ma-user/work/cxw/AFBM/Investigation/run_task5_alignment_overlap.py \
+   --model_path /home/ma-user/work/cxw/model_ckpt/DeepSeek-V2-Lite \
+   --output_dir /home/ma-user/work/cxw/AFBM/Investigation/results/DeepSeek-v2-Lite/exp_geom/task5 \
+   --plots_dir /home/ma-user/work/cxw/AFBM/Investigation/results/DeepSeek-v2-Lite/exp_geom/plots \
+   --calib_file /home/ma-user/work/cxw/AFBM/Investigation/results/DeepSeek-v2-Lite/subspaces/calib_e1efb499ddd5.pt \
+   --max_samples 500 \
+   --max_length 512 \
+   --calib_samples 500 \
+   --top_k 6 \
+   --layers auto \
+   --greedy_layers 19,23 \
+   --counterfactual_layers 19,23 \
+   --counterfactual_interventions replace_row_topk,add_row_top3,keep_top3_plus_pf_tail,swap1,swap2,alpha_blend_0.1,alpha_blend_0.2 \
+   --weight_policies native_mass,renormalized \
+   --router_candidate_m 16 \
+   --device npu:0

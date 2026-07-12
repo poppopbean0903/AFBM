@@ -22,7 +22,7 @@
   },
   "workspace_id": "f84d8f0411874a98808b368769392b5a",
   "custom_image": {
-    "user_image_url": "yw-2030lab-extern/cxw_rl:v3_lmeval",
+    "user_image_url": "yw-2030lab-extern/cxw_rl:v6_vllm2",
     "user_command": "bash eval_benchmark_multi.sh 0 Models/DeepSeek-V2-Lite"
   },
   "hyperparameters": {

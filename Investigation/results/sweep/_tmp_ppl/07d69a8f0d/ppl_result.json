@@ -1,0 +1,14 @@
+{
+  "dataset": "wikitext",
+  "nll": 2.5074230059129494,
+  "ppl": 12.273261151324595,
+  "sample_count": 40758,
+  "num_devices": 4,
+  "route_topk_overlap": 0.25299025034045347,
+  "expert_load_entropy": 3.964294400376372,
+  "active_expert_count": 64,
+  "signal_mean": 0.060421322995971125,
+  "signal_var": 0.0002315829648234535,
+  "runtime_sec": 118.84038360789418,
+  "n_routing_tokens": 40758
+}

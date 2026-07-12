@@ -1,0 +1,370 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/contrib/transfer_to_npu.py:290: ImportWarning: 
+    *************************************************************************************************************
+    The torch.Tensor.cuda and torch.nn.Module.cuda are replaced with torch.Tensor.npu and torch.nn.Module.npu now..
+    The torch.cuda.DoubleTensor is replaced with torch.npu.FloatTensor cause the double type is not supported now..
+    The backend in torch.distributed.init_process_group set to hccl now..
+    The torch.cuda.* and torch.cuda.amp.* are replaced with torch.npu.* and torch.npu.amp.* now..
+    The device parameters have been replaced with npu in the function below:
+    torch.logspace, torch.randint, torch.hann_window, torch.rand, torch.full_like, torch.ones_like, torch.rand_like, torch.randperm, torch.arange, torch.frombuffer, torch.normal, torch._empty_per_channel_affine_quantized, torch.empty_strided, torch.empty_like, torch.scalar_tensor, torch.tril_indices, torch.bartlett_window, torch.ones, torch.sparse_coo_tensor, torch.randn, torch.kaiser_window, torch.tensor, torch.triu_indices, torch.as_tensor, torch.zeros, torch.randint_like, torch.full, torch.eye, torch._sparse_csr_tensor_unsafe, torch.empty, torch._sparse_coo_tensor_unsafe, torch.blackman_window, torch.zeros_like, torch.range, torch.sparse_csr_tensor, torch.randn_like, torch.from_file, torch._cudnn_init_dropout_state, torch._empty_affine_quantized, torch.linspace, torch.hamming_window, torch.empty_quantized, torch._pin_memory, torch.autocast, torch.load, torch.Generator, torch.set_default_device, torch.Tensor.new_empty, torch.Tensor.new_empty_strided, torch.Tensor.new_full, torch.Tensor.new_ones, torch.Tensor.new_tensor, torch.Tensor.new_zeros, torch.Tensor.to, torch.Tensor.pin_memory, torch.nn.Module.to, torch.nn.Module.to_empty
+    *************************************************************************************************************
+    
+  warnings.warn(msg, ImportWarning)
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/contrib/transfer_to_npu.py:247: RuntimeWarning: torch.jit.script and torch.jit.script_method will be disabled by transfer_to_npu, which currently does not support them, if you need to enable them, please do not use transfer_to_npu.
+  warnings.warn(msg, RuntimeWarning)
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/tensorflow/python/debug/cli/debugger_cli_common.py:19: DeprecationWarning: module 'sre_constants' is deprecated
+  import sre_constants
+[2026-07-09 16:35:40,410] [INFO] [real_accelerator.py:254:get_accelerator] Setting ds_accelerator to npu (auto detect)
+[2026-07-09 16:35:42,448] [INFO] [logging.py:107:log_dist] [Rank -1] [TorchCheckpointEngine] Initialized with serialization = False
+[W709 16:35:42.403014084 compiler_depend.ts:873] Warning: The HCCL execution timeout 7200000ms is bigger than watchdog timeout 1800000ms which is set by init_process_group! The plog may not be recorded. (function ProcessGroupHCCL)
+/usr/local/Ascend/ascend-toolkit/8.2.RC2/python/site-packages/tbe/tvm/contrib/ccec.py:866: DeprecationWarning: invalid escape sequence '\L'
+  if not dirpath.find("AppData\Local\Temp"):
+/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/dsl/classifier/transdata/transdata_classifier.py:222: DeprecationWarning: invalid escape sequence '\B'
+  """
+/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/dsl/unify_schedule/vector/transdata/common/graph/transdata_graph_info.py:143: DeprecationWarning: invalid escape sequence '\c'
+  """
+============================================================
+[Config] model_name: DeepSeekV2Lite-SFT
+[Config] architecture: ds_v2_lite
+[Config] algo_tag: sft
+[Config] model_type: None
+[Config] use_custom_model: False
+[Config] ref: dist_sft
+[Config] run_name: d-balanced_20k_lr1e-4_bs4_ga1_ms1_len512_r32_a128
+[Config] logging_dir: ./Output/Tensorboard/ds_v2_lite/sft/dist_sft/d-balanced_20k_lr1e-4_bs4_ga1_ms1_len512_r32_a128
+[Config] output_dir: /tmp/afbm_smoke_saved/ds_v2_lite/sft/dist_sft/d-balanced_20k_lr1e-4_bs4_ga1_ms1_len512_r32_a128
+============================================================
+`torch_dtype` is deprecated! Use `dtype` instead!
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:09,  3.11s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.50s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.61s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  3.02s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  3.18s/it]
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+[Model] architecture=ds_v2_lite, loaded pretrained from: /home/ma-user/work/cxw/model_ckpt/DeepSeek-V2-Lite
+[DATA] source=mixed, datasets=['balanced_20k']
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 8807 examples [00:00, 61717.11 examples/s]Generating train split: 17736 examples [00:00, 66178.12 examples/s]Generating train split: 20000 examples [00:00, 65973.69 examples/s]
+tokenize train.jsonl (num_proc=4):   0%|          | 0/20000 [00:00<?, ? examples/s]tokenize train.jsonl (num_proc=4):   0%|          | 5/20000 [00:00<1:00:27,  5.51 examples/s]tokenize train.jsonl (num_proc=4):   0%|          | 23/20000 [00:01<11:44, 28.35 examples/s] tokenize train.jsonl (num_proc=4):   0%|          | 73/20000 [00:01<03:14, 102.67 examples/s]tokenize train.jsonl (num_proc=4):   1%|          | 154/20000 [00:01<01:26, 228.35 examples/s]tokenize train.jsonl (num_proc=4):   1%|          | 239/20000 [00:01<00:56, 350.47 examples/s]tokenize train.jsonl (num_proc=4):   2%|▏         | 321/20000 [00:01<00:44, 447.19 examples/s]tokenize train.jsonl (num_proc=4):   2%|▏         | 408/20000 [00:01<00:36, 538.50 examples/s]tokenize train.jsonl (num_proc=4):   2%|▏         | 480/20000 [00:01<00:34, 572.82 examples/s]tokenize train.jsonl (num_proc=4):   3%|▎         | 549/20000 [00:01<00:32, 598.63 examples/s]tokenize train.jsonl (num_proc=4):   3%|▎         | 623/20000 [00:01<00:31, 608.73 examples/s]tokenize train.jsonl (num_proc=4):   4%|▎         | 711/20000 [00:01<00:28, 673.68 examples/s]tokenize train.jsonl (num_proc=4):   4%|▍         | 788/20000 [00:02<00:27, 699.89 examples/s]tokenize train.jsonl (num_proc=4):   4%|▍         | 864/20000 [00:02<00:27, 705.50 examples/s]tokenize train.jsonl (num_proc=4):   5%|▍         | 938/20000 [00:02<00:27, 694.51 examples/s]tokenize train.jsonl (num_proc=4):   5%|▌         | 1012/20000 [00:02<00:27, 696.36 examples/s]tokenize train.jsonl (num_proc=4):   6%|▌         | 1101/20000 [00:02<00:25, 740.04 examples/s]tokenize train.jsonl (num_proc=4):   6%|▌         | 1183/20000 [00:02<00:25, 729.55 examples/s]tokenize train.jsonl (num_proc=4):   6%|▋         | 1258/20000 [00:02<00:26, 717.88 examples/s]tokenize train.jsonl (num_proc=4):   7%|▋         | 1342/20000 [00:02<00:25, 730.78 examples/s]tokenize train.jsonl (num_proc=4):   7%|▋         | 1437/20000 [00:02<00:23, 786.14 examples/s]tokenize train.jsonl (num_proc=4):   8%|▊         | 1524/20000 [00:03<00:25, 713.79 examples/s]tokenize train.jsonl (num_proc=4):   8%|▊         | 1607/20000 [00:03<00:27, 681.11 examples/s]tokenize train.jsonl (num_proc=4):   8%|▊         | 1692/20000 [00:03<00:25, 717.44 examples/s]tokenize train.jsonl (num_proc=4):   9%|▉         | 1766/20000 [00:03<00:25, 702.32 examples/s]tokenize train.jsonl (num_proc=4):   9%|▉         | 1844/20000 [00:03<00:25, 716.41 examples/s]tokenize train.jsonl (num_proc=4):  10%|▉         | 1924/20000 [00:03<00:24, 729.68 examples/s]tokenize train.jsonl (num_proc=4):  10%|█         | 2007/20000 [00:03<00:25, 705.71 examples/s]tokenize train.jsonl (num_proc=4):  10%|█         | 2087/20000 [00:03<00:26, 676.04 examples/s]tokenize train.jsonl (num_proc=4):  11%|█         | 2174/20000 [00:04<00:24, 718.89 examples/s]tokenize train.jsonl (num_proc=4):  11%|█▏        | 2250/20000 [00:04<00:24, 711.86 examples/s]tokenize train.jsonl (num_proc=4):  12%|█▏        | 2332/20000 [00:04<00:24, 733.84 examples/s]tokenize train.jsonl (num_proc=4):  12%|█▏        | 2419/20000 [00:04<00:22, 768.98 examples/s]tokenize train.jsonl (num_proc=4):  12%|█▎        | 2500/20000 [00:04<00:22, 774.97 examples/s]tokenize train.jsonl (num_proc=4):  13%|█▎        | 2581/20000 [00:04<00:23, 736.65 examples/s]tokenize train.jsonl (num_proc=4):  13%|█▎        | 2660/20000 [00:04<00:24, 721.41 examples/s]tokenize train.jsonl (num_proc=4):  14%|█▎        | 2737/20000 [00:04<00:24, 706.73 examples/s]tokenize train.jsonl (num_proc=4):  14%|█▍        | 2809/20000 [00:04<00:24, 693.88 examples/s]tokenize train.jsonl (num_proc=4):  14%|█▍        | 2887/20000 [00:05<00:24, 686.04 examples/s]tokenize train.jsonl (num_proc=4):  15%|█▍        | 2960/20000 [00:05<00:25, 672.75 examples/s]tokenize train.jsonl (num_proc=4):  15%|█▌        | 3035/20000 [00:05<00:25, 670.86 examples/s]tokenize train.jsonl (num_proc=4):  16%|█▌        | 3110/20000 [00:05<00:24, 683.83 examples/s]tokenize train.jsonl (num_proc=4):  16%|█▌        | 3180/20000 [00:05<00:24, 678.73 examples/s]tokenize train.jsonl (num_proc=4):  16%|█▌        | 3248/20000 [00:05<00:25, 647.60 examples/s]tokenize train.jsonl (num_proc=4):  17%|█▋        | 3338/20000 [00:05<00:23, 710.31 examples/s]tokenize train.jsonl (num_proc=4):  17%|█▋        | 3421/20000 [00:05<00:26, 635.38 examples/s]tokenize train.jsonl (num_proc=4):  17%|█▋        | 3488/20000 [00:05<00:26, 616.52 examples/s]tokenize train.jsonl (num_proc=4):  18%|█▊        | 3572/20000 [00:06<00:24, 660.74 examples/s]tokenize train.jsonl (num_proc=4):  18%|█▊        | 3653/20000 [00:06<00:23, 692.94 examples/s]tokenize train.jsonl (num_proc=4):  19%|█▊        | 3725/20000 [00:06<00:23, 684.02 examples/s]tokenize train.jsonl (num_proc=4):  19%|█▉        | 3798/20000 [00:06<00:25, 641.58 examples/s]tokenize train.jsonl (num_proc=4):  19%|█▉        | 3872/20000 [00:06<00:24, 655.72 examples/s]tokenize train.jsonl (num_proc=4):  20%|█▉        | 3940/20000 [00:06<00:26, 602.57 examples/s]tokenize train.jsonl (num_proc=4):  20%|██        | 4004/20000 [00:06<00:28, 556.79 examples/s]tokenize train.jsonl (num_proc=4):  20%|██        | 4067/20000 [00:06<00:28, 564.92 examples/s]tokenize train.jsonl (num_proc=4):  21%|██        | 4130/20000 [00:07<00:27, 577.52 examples/s]tokenize train.jsonl (num_proc=4):  21%|██        | 4196/20000 [00:07<00:29, 539.11 examples/s]tokenize train.jsonl (num_proc=4):  21%|██▏       | 4273/20000 [00:07<00:27, 581.08 examples/s]tokenize train.jsonl (num_proc=4):  22%|██▏       | 4355/20000 [00:07<00:24, 637.24 examples/s]tokenize train.jsonl (num_proc=4):  22%|██▏       | 4432/20000 [00:07<00:23, 653.37 examples/s]tokenize train.jsonl (num_proc=4):  23%|██▎       | 4525/20000 [00:07<00:21, 714.51 examples/s]tokenize train.jsonl (num_proc=4):  23%|██▎       | 4602/20000 [00:07<00:21, 724.37 examples/s]tokenize train.jsonl (num_proc=4):  23%|██▎       | 4696/20000 [00:07<00:20, 739.76 examples/s]tokenize train.jsonl (num_proc=4):  24%|██▍       | 4780/20000 [00:07<00:20, 755.44 examples/s]tokenize train.jsonl (num_proc=4):  24%|██▍       | 4867/20000 [00:08<00:19, 766.17 examples/s]tokenize train.jsonl (num_proc=4):  25%|██▍       | 4947/20000 [00:08<00:20, 748.79 examples/s]tokenize train.jsonl (num_proc=4):  25%|██▌       | 5031/20000 [00:08<00:22, 666.23 examples/s]tokenize train.jsonl (num_proc=4):  26%|██▌       | 5104/20000 [00:08<00:22, 648.42 examples/s]tokenize train.jsonl (num_proc=4):  26%|██▌       | 5184/20000 [00:08<00:21, 684.53 examples/s]tokenize train.jsonl (num_proc=4):  26%|██▋       | 5254/20000 [00:08<00:21, 688.62 examples/s]tokenize train.jsonl (num_proc=4):  27%|██▋       | 5344/20000 [00:08<00:20, 716.08 examples/s]tokenize train.jsonl (num_proc=4):  27%|██▋       | 5426/20000 [00:08<00:20, 717.37 examples/s]tokenize train.jsonl (num_proc=4):  27%|██▋       | 5499/20000 [00:08<00:20, 706.67 examples/s]tokenize train.jsonl (num_proc=4):  28%|██▊       | 5571/20000 [00:09<00:20, 708.39 examples/s]tokenize train.jsonl (num_proc=4):  28%|██▊       | 5663/20000 [00:09<00:18, 757.66 examples/s]tokenize train.jsonl (num_proc=4):  29%|██▊       | 5745/20000 [00:09<00:19, 737.76 examples/s]tokenize train.jsonl (num_proc=4):  29%|██▉       | 5830/20000 [00:09<00:18, 760.10 examples/s]tokenize train.jsonl (num_proc=4):  30%|██▉       | 5915/20000 [00:09<00:18, 758.67 examples/s]tokenize train.jsonl (num_proc=4):  30%|██▉       | 5996/20000 [00:09<00:18, 760.91 examples/s]tokenize train.jsonl (num_proc=4):  30%|███       | 6074/20000 [00:09<00:19, 719.25 examples/s]tokenize train.jsonl (num_proc=4):  31%|███       | 6170/20000 [00:09<00:17, 770.53 examples/s]tokenize train.jsonl (num_proc=4):  31%|███▏      | 6266/20000 [00:09<00:16, 813.73 examples/s]tokenize train.jsonl (num_proc=4):  32%|███▏      | 6354/20000 [00:10<00:18, 752.54 examples/s]tokenize train.jsonl (num_proc=4):  32%|███▏      | 6434/20000 [00:10<00:18, 740.54 examples/s]tokenize train.jsonl (num_proc=4):  33%|███▎      | 6514/20000 [00:10<00:18, 740.20 examples/s]tokenize train.jsonl (num_proc=4):  33%|███▎      | 6591/20000 [00:10<00:18, 707.14 examples/s]tokenize train.jsonl (num_proc=4):  33%|███▎      | 6682/20000 [00:10<00:17, 751.11 examples/s]tokenize train.jsonl (num_proc=4):  34%|███▍      | 6765/20000 [00:10<00:18, 720.42 examples/s]tokenize train.jsonl (num_proc=4):  34%|███▍      | 6847/20000 [00:10<00:17, 737.24 examples/s]tokenize train.jsonl (num_proc=4):  35%|███▍      | 6927/20000 [00:10<00:18, 724.73 examples/s]tokenize train.jsonl (num_proc=4):  35%|███▌      | 7008/20000 [00:10<00:17, 737.01 examples/s]tokenize train.jsonl (num_proc=4):  35%|███▌      | 7089/20000 [00:11<00:17, 740.65 examples/s]tokenize train.jsonl (num_proc=4):  36%|███▌      | 7165/20000 [00:11<00:17, 740.27 examples/s]tokenize train.jsonl (num_proc=4):  36%|███▌      | 7244/20000 [00:11<00:17, 729.54 examples/s]tokenize train.jsonl (num_proc=4):  37%|███▋      | 7319/20000 [00:11<00:18, 679.08 examples/s]tokenize train.jsonl (num_proc=4):  37%|███▋      | 7411/20000 [00:11<00:17, 731.61 examples/s]tokenize train.jsonl (num_proc=4):  37%|███▋      | 7491/20000 [00:11<00:16, 737.50 examples/s]tokenize train.jsonl (num_proc=4):  38%|███▊      | 7576/20000 [00:11<00:16, 751.63 examples/s]tokenize train.jsonl (num_proc=4):  38%|███▊      | 7653/20000 [00:11<00:19, 641.79 examples/s]tokenize train.jsonl (num_proc=4):  39%|███▊      | 7723/20000 [00:12<00:19, 616.56 examples/s]tokenize train.jsonl (num_proc=4):  39%|███▉      | 7798/20000 [00:12<00:18, 646.22 examples/s]tokenize train.jsonl (num_proc=4):  39%|███▉      | 7869/20000 [00:12<00:18, 661.27 examples/s]tokenize train.jsonl (num_proc=4):  40%|███▉      | 7943/20000 [00:12<00:18, 639.45 examples/s]tokenize train.jsonl (num_proc=4):  40%|████      | 8012/20000 [00:12<00:24, 490.82 examples/s]tokenize train.jsonl (num_proc=4):  40%|████      | 8079/20000 [00:12<00:22, 529.49 examples/s]tokenize train.jsonl (num_proc=4):  41%|████      | 8163/20000 [00:12<00:19, 593.20 examples/s]tokenize train.jsonl (num_proc=4):  41%|████      | 8236/20000 [00:12<00:18, 624.32 examples/s]tokenize train.jsonl (num_proc=4):  42%|████▏     | 8308/20000 [00:13<00:18, 634.67 examples/s]tokenize train.jsonl (num_proc=4):  42%|████▏     | 8381/20000 [00:13<00:18, 621.19 examples/s]tokenize train.jsonl (num_proc=4):  42%|████▏     | 8452/20000 [00:13<00:18, 624.24 examples/s]tokenize train.jsonl (num_proc=4):  43%|████▎     | 8538/20000 [00:13<00:16, 674.76 examples/s]tokenize train.jsonl (num_proc=4):  43%|████▎     | 8612/20000 [00:13<00:16, 681.16 examples/s]tokenize train.jsonl (num_proc=4):  43%|████▎     | 8690/20000 [00:13<00:16, 684.41 examples/s]tokenize train.jsonl (num_proc=4):  44%|████▍     | 8770/20000 [00:13<00:16, 687.46 examples/s]tokenize train.jsonl (num_proc=4):  44%|████▍     | 8846/20000 [00:13<00:15, 698.25 examples/s]tokenize train.jsonl (num_proc=4):  45%|████▍     | 8926/20000 [00:13<00:15, 721.92 examples/s]tokenize train.jsonl (num_proc=4):  45%|████▍     | 8999/20000 [00:13<00:15, 715.40 examples/s]tokenize train.jsonl (num_proc=4):  45%|████▌     | 9075/20000 [00:14<00:15, 703.10 examples/s]tokenize train.jsonl (num_proc=4):  46%|████▌     | 9151/20000 [00:14<00:17, 634.16 examples/s]tokenize train.jsonl (num_proc=4):  46%|████▌     | 9239/20000 [00:14<00:15, 685.15 examples/s]tokenize train.jsonl (num_proc=4):  47%|████▋     | 9316/20000 [00:14<00:15, 698.80 examples/s]tokenize train.jsonl (num_proc=4):  47%|████▋     | 9402/20000 [00:14<00:14, 718.34 examples/s]tokenize train.jsonl (num_proc=4):  47%|████▋     | 9481/20000 [00:14<00:14, 722.13 examples/s]tokenize train.jsonl (num_proc=4):  48%|████▊     | 9560/20000 [00:14<00:14, 730.77 examples/s]tokenize train.jsonl (num_proc=4):  48%|████▊     | 9646/20000 [00:14<00:14, 710.04 examples/s]tokenize train.jsonl (num_proc=4):  49%|████▊     | 9720/20000 [00:15<00:14, 715.62 examples/s]tokenize train.jsonl (num_proc=4):  49%|████▉     | 9794/20000 [00:15<00:14, 687.28 examples/s]tokenize train.jsonl (num_proc=4):  49%|████▉     | 9880/20000 [00:15<00:14, 715.77 examples/s]tokenize train.jsonl (num_proc=4):  50%|████▉     | 9958/20000 [00:15<00:14, 692.53 examples/s]tokenize train.jsonl (num_proc=4):  50%|█████     | 10035/20000 [00:15<00:13, 712.27 examples/s]tokenize train.jsonl (num_proc=4):  51%|█████     | 10114/20000 [00:15<00:14, 676.75 examples/s]tokenize train.jsonl (num_proc=4):  51%|█████     | 10186/20000 [00:15<00:14, 688.12 examples/s]tokenize train.jsonl (num_proc=4):  51%|█████▏    | 10282/20000 [00:15<00:13, 734.43 examples/s]tokenize train.jsonl (num_proc=4):  52%|█████▏    | 10361/20000 [00:15<00:13, 721.10 examples/s]tokenize train.jsonl (num_proc=4):  52%|█████▏    | 10441/20000 [00:16<00:14, 660.61 examples/s]tokenize train.jsonl (num_proc=4):  53%|█████▎    | 10535/20000 [00:16<00:13, 704.49 examples/s]tokenize train.jsonl (num_proc=4):  53%|█████▎    | 10619/20000 [00:16<00:13, 686.18 examples/s]tokenize train.jsonl (num_proc=4):  53%|█████▎    | 10696/20000 [00:16<00:14, 664.45 examples/s]tokenize train.jsonl (num_proc=4):  54%|█████▍    | 10777/20000 [00:16<00:13, 687.65 examples/s]tokenize train.jsonl (num_proc=4):  54%|█████▍    | 10860/20000 [00:16<00:13, 686.65 examples/s]tokenize train.jsonl (num_proc=4):  55%|█████▍    | 10951/20000 [00:16<00:12, 731.51 examples/s]tokenize train.jsonl (num_proc=4):  55%|█████▌    | 11035/20000 [00:16<00:12, 734.64 examples/s]tokenize train.jsonl (num_proc=4):  56%|█████▌    | 11124/20000 [00:17<00:11, 762.41 examples/s]tokenize train.jsonl (num_proc=4):  56%|█████▌    | 11204/20000 [00:17<00:11, 751.60 examples/s]tokenize train.jsonl (num_proc=4):  56%|█████▋    | 11285/20000 [00:17<00:12, 708.02 examples/s]tokenize train.jsonl (num_proc=4):  57%|█████▋    | 11364/20000 [00:17<00:12, 719.49 examples/s]tokenize train.jsonl (num_proc=4):  57%|█████▋    | 11440/20000 [00:17<00:13, 640.10 examples/s]tokenize train.jsonl (num_proc=4):  58%|█████▊    | 11527/20000 [00:17<00:12, 691.31 examples/s]tokenize train.jsonl (num_proc=4):  58%|█████▊    | 11602/20000 [00:17<00:12, 655.59 examples/s]tokenize train.jsonl (num_proc=4):  58%|█████▊    | 11685/20000 [00:17<00:12, 653.37 examples/s]tokenize train.jsonl (num_proc=4):  59%|█████▉    | 11753/20000 [00:17<00:12, 655.13 examples/s]tokenize train.jsonl (num_proc=4):  59%|█████▉    | 11844/20000 [00:18<00:11, 704.50 examples/s]tokenize train.jsonl (num_proc=4):  60%|█████▉    | 11936/20000 [00:18<00:10, 745.74 examples/s]tokenize train.jsonl (num_proc=4):  60%|██████    | 12027/20000 [00:18<00:11, 675.35 examples/s]tokenize train.jsonl (num_proc=4):  60%|██████    | 12099/20000 [00:18<00:11, 679.58 examples/s]tokenize train.jsonl (num_proc=4):  61%|██████    | 12172/20000 [00:18<00:11, 685.04 examples/s]tokenize train.jsonl (num_proc=4):  61%|██████    | 12248/20000 [00:18<00:11, 670.64 examples/s]tokenize train.jsonl (num_proc=4):  62%|██████▏   | 12322/20000 [00:18<00:11, 642.45 examples/s]tokenize train.jsonl (num_proc=4):  62%|██████▏   | 12387/20000 [00:18<00:12, 612.68 examples/s]tokenize train.jsonl (num_proc=4):  62%|██████▏   | 12456/20000 [00:19<00:12, 612.51 examples/s]tokenize train.jsonl (num_proc=4):  63%|██████▎   | 12539/20000 [00:19<00:11, 657.18 examples/s]tokenize train.jsonl (num_proc=4):  63%|██████▎   | 12624/20000 [00:19<00:11, 663.84 examples/s]tokenize train.jsonl (num_proc=4):  64%|██████▎   | 12713/20000 [00:19<00:10, 712.50 examples/s]tokenize train.jsonl (num_proc=4):  64%|██████▍   | 12789/20000 [00:19<00:10, 687.32 examples/s]tokenize train.jsonl (num_proc=4):  64%|██████▍   | 12874/20000 [00:19<00:09, 717.61 examples/s]tokenize train.jsonl (num_proc=4):  65%|██████▍   | 12953/20000 [00:19<00:09, 714.99 examples/s]tokenize train.jsonl (num_proc=4):  65%|██████▌   | 13036/20000 [00:19<00:09, 735.69 examples/s]tokenize train.jsonl (num_proc=4):  66%|██████▌   | 13120/20000 [00:19<00:09, 706.90 examples/s]tokenize train.jsonl (num_proc=4):  66%|██████▌   | 13204/20000 [00:20<00:09, 731.39 examples/s]tokenize train.jsonl (num_proc=4):  66%|██████▋   | 13287/20000 [00:20<00:08, 756.51 examples/s]tokenize train.jsonl (num_proc=4):  67%|██████▋   | 13366/20000 [00:20<00:09, 720.69 examples/s]tokenize train.jsonl (num_proc=4):  67%|██████▋   | 13445/20000 [00:20<00:09, 713.18 examples/s]tokenize train.jsonl (num_proc=4):  68%|██████▊   | 13525/20000 [00:20<00:08, 722.38 examples/s]tokenize train.jsonl (num_proc=4):  68%|██████▊   | 13611/20000 [00:20<00:08, 756.60 examples/s]tokenize train.jsonl (num_proc=4):  68%|██████▊   | 13693/20000 [00:20<00:08, 701.41 examples/s]tokenize train.jsonl (num_proc=4):  69%|██████▉   | 13767/20000 [00:20<00:09, 687.17 examples/s]tokenize train.jsonl (num_proc=4):  69%|██████▉   | 13854/20000 [00:20<00:08, 725.51 examples/s]tokenize train.jsonl (num_proc=4):  70%|██████▉   | 13934/20000 [00:21<00:08, 740.22 examples/s]tokenize train.jsonl (num_proc=4):  70%|███████   | 14012/20000 [00:21<00:08, 745.12 examples/s]tokenize train.jsonl (num_proc=4):  70%|███████   | 14092/20000 [00:21<00:07, 739.75 examples/s]tokenize train.jsonl (num_proc=4):  71%|███████   | 14168/20000 [00:21<00:07, 729.60 examples/s]tokenize train.jsonl (num_proc=4):  71%|███████   | 14245/20000 [00:21<00:07, 727.25 examples/s]tokenize train.jsonl (num_proc=4):  72%|███████▏  | 14322/20000 [00:21<00:07, 735.85 examples/s]tokenize train.jsonl (num_proc=4):  72%|███████▏  | 14402/20000 [00:21<00:08, 660.65 examples/s]tokenize train.jsonl (num_proc=4):  72%|███████▏  | 14481/20000 [00:21<00:08, 684.24 examples/s]tokenize train.jsonl (num_proc=4):  73%|███████▎  | 14555/20000 [00:21<00:08, 659.63 examples/s]tokenize train.jsonl (num_proc=4):  73%|███████▎  | 14624/20000 [00:22<00:08, 623.64 examples/s]tokenize train.jsonl (num_proc=4):  74%|███████▎  | 14700/20000 [00:22<00:08, 650.77 examples/s]tokenize train.jsonl (num_proc=4):  74%|███████▍  | 14787/20000 [00:22<00:07, 695.93 examples/s]tokenize train.jsonl (num_proc=4):  74%|███████▍  | 14874/20000 [00:22<00:07, 731.04 examples/s]tokenize train.jsonl (num_proc=4):  75%|███████▍  | 14959/20000 [00:22<00:06, 745.70 examples/s]tokenize train.jsonl (num_proc=4):  75%|███████▌  | 15051/20000 [00:22<00:06, 777.97 examples/s]tokenize train.jsonl (num_proc=4):  76%|███████▌  | 15132/20000 [00:22<00:06, 778.78 examples/s]tokenize train.jsonl (num_proc=4):  76%|███████▌  | 15211/20000 [00:22<00:06, 748.27 examples/s]tokenize train.jsonl (num_proc=4):  77%|███████▋  | 15301/20000 [00:22<00:06, 779.01 examples/s]tokenize train.jsonl (num_proc=4):  77%|███████▋  | 15389/20000 [00:23<00:05, 785.11 examples/s]tokenize train.jsonl (num_proc=4):  77%|███████▋  | 15476/20000 [00:23<00:06, 728.20 examples/s]tokenize train.jsonl (num_proc=4):  78%|███████▊  | 15553/20000 [00:23<00:06, 673.54 examples/s]tokenize train.jsonl (num_proc=4):  78%|███████▊  | 15631/20000 [00:23<00:06, 677.91 examples/s]tokenize train.jsonl (num_proc=4):  79%|███████▊  | 15714/20000 [00:23<00:06, 694.16 examples/s]tokenize train.jsonl (num_proc=4):  79%|███████▉  | 15789/20000 [00:23<00:06, 656.63 examples/s]tokenize train.jsonl (num_proc=4):  79%|███████▉  | 15882/20000 [00:23<00:05, 709.65 examples/s]tokenize train.jsonl (num_proc=4):  80%|███████▉  | 15962/20000 [00:23<00:06, 656.87 examples/s]tokenize train.jsonl (num_proc=4):  80%|████████  | 16030/20000 [00:24<00:07, 547.34 examples/s]tokenize train.jsonl (num_proc=4):  81%|████████  | 16106/20000 [00:24<00:06, 588.75 examples/s]tokenize train.jsonl (num_proc=4):  81%|████████  | 16175/20000 [00:24<00:06, 604.96 examples/s]tokenize train.jsonl (num_proc=4):  81%|████████  | 16245/20000 [00:24<00:06, 617.91 examples/s]tokenize train.jsonl (num_proc=4):  82%|████████▏ | 16318/20000 [00:24<00:05, 640.27 examples/s]tokenize train.jsonl (num_proc=4):  82%|████████▏ | 16391/20000 [00:24<00:05, 646.55 examples/s]tokenize train.jsonl (num_proc=4):  82%|████████▏ | 16457/20000 [00:24<00:05, 638.61 examples/s]tokenize train.jsonl (num_proc=4):  83%|████████▎ | 16523/20000 [00:24<00:06, 578.51 examples/s]tokenize train.jsonl (num_proc=4):  83%|████████▎ | 16584/20000 [00:25<00:05, 580.70 examples/s]tokenize train.jsonl (num_proc=4):  83%|████████▎ | 16652/20000 [00:25<00:05, 589.78 examples/s]tokenize train.jsonl (num_proc=4):  84%|████████▎ | 16722/20000 [00:25<00:05, 604.71 examples/s]tokenize train.jsonl (num_proc=4):  84%|████████▍ | 16792/20000 [00:25<00:05, 619.84 examples/s]tokenize train.jsonl (num_proc=4):  84%|████████▍ | 16880/20000 [00:25<00:04, 680.75 examples/s]tokenize train.jsonl (num_proc=4):  85%|████████▍ | 16963/20000 [00:25<00:04, 704.48 examples/s]tokenize train.jsonl (num_proc=4):  85%|████████▌ | 17050/20000 [00:25<00:04, 731.07 examples/s]tokenize train.jsonl (num_proc=4):  86%|████████▌ | 17134/20000 [00:25<00:03, 739.09 examples/s]tokenize train.jsonl (num_proc=4):  86%|████████▌ | 17215/20000 [00:25<00:03, 751.28 examples/s]tokenize train.jsonl (num_proc=4):  86%|████████▋ | 17295/20000 [00:25<00:03, 748.77 examples/s]tokenize train.jsonl (num_proc=4):  87%|████████▋ | 17379/20000 [00:26<00:03, 760.54 examples/s]tokenize train.jsonl (num_proc=4):  87%|████████▋ | 17463/20000 [00:26<00:03, 761.19 examples/s]tokenize train.jsonl (num_proc=4):  88%|████████▊ | 17546/20000 [00:26<00:03, 728.80 examples/s]tokenize train.jsonl (num_proc=4):  88%|████████▊ | 17635/20000 [00:26<00:03, 755.90 examples/s]tokenize train.jsonl (num_proc=4):  89%|████████▊ | 17715/20000 [00:26<00:03, 751.89 examples/s]tokenize train.jsonl (num_proc=4):  89%|████████▉ | 17802/20000 [00:26<00:02, 754.60 examples/s]tokenize train.jsonl (num_proc=4):  89%|████████▉ | 17891/20000 [00:26<00:02, 774.06 examples/s]tokenize train.jsonl (num_proc=4):  90%|████████▉ | 17972/20000 [00:26<00:02, 720.42 examples/s]tokenize train.jsonl (num_proc=4):  90%|█████████ | 18050/20000 [00:27<00:02, 702.42 examples/s]tokenize train.jsonl (num_proc=4):  91%|█████████ | 18130/20000 [00:27<00:02, 713.30 examples/s]tokenize train.jsonl (num_proc=4):  91%|█████████ | 18213/20000 [00:27<00:02, 717.24 examples/s]tokenize train.jsonl (num_proc=4):  91%|█████████▏| 18298/20000 [00:27<00:02, 747.24 examples/s]tokenize train.jsonl (num_proc=4):  92%|█████████▏| 18380/20000 [00:27<00:02, 747.83 examples/s]tokenize train.jsonl (num_proc=4):  92%|█████████▏| 18468/20000 [00:27<00:02, 749.22 examples/s]tokenize train.jsonl (num_proc=4):  93%|█████████▎| 18546/20000 [00:27<00:01, 745.21 examples/s]tokenize train.jsonl (num_proc=4):  93%|█████████▎| 18626/20000 [00:27<00:01, 713.14 examples/s]tokenize train.jsonl (num_proc=4):  94%|█████████▎| 18703/20000 [00:27<00:01, 708.50 examples/s]tokenize train.jsonl (num_proc=4):  94%|█████████▍| 18780/20000 [00:28<00:01, 691.86 examples/s]tokenize train.jsonl (num_proc=4):  94%|█████████▍| 18876/20000 [00:28<00:01, 748.15 examples/s]tokenize train.jsonl (num_proc=4):  95%|█████████▍| 18960/20000 [00:28<00:01, 742.44 examples/s]tokenize train.jsonl (num_proc=4):  95%|█████████▌| 19047/20000 [00:28<00:01, 771.25 examples/s]tokenize train.jsonl (num_proc=4):  96%|█████████▌| 19134/20000 [00:28<00:01, 772.49 examples/s]tokenize train.jsonl (num_proc=4):  96%|█████████▌| 19224/20000 [00:28<00:00, 791.69 examples/s]tokenize train.jsonl (num_proc=4):  97%|█████████▋| 19306/20000 [00:28<00:00, 764.12 examples/s]tokenize train.jsonl (num_proc=4):  97%|█████████▋| 19386/20000 [00:28<00:00, 677.52 examples/s]tokenize train.jsonl (num_proc=4):  97%|█████████▋| 19459/20000 [00:28<00:00, 657.32 examples/s]tokenize train.jsonl (num_proc=4):  98%|█████████▊| 19526/20000 [00:29<00:00, 568.12 examples/s]tokenize train.jsonl (num_proc=4):  98%|█████████▊| 19595/20000 [00:29<00:00, 587.97 examples/s]tokenize train.jsonl (num_proc=4):  98%|█████████▊| 19662/20000 [00:29<00:00, 549.43 examples/s]tokenize train.jsonl (num_proc=4):  99%|█████████▊| 19724/20000 [00:29<00:00, 528.16 examples/s]tokenize train.jsonl (num_proc=4):  99%|█████████▉| 19780/20000 [00:29<00:00, 533.92 examples/s]tokenize train.jsonl (num_proc=4):  99%|█████████▉| 19840/20000 [00:29<00:00, 460.74 examples/s]tokenize train.jsonl (num_proc=4):  99%|█████████▉| 19894/20000 [00:29<00:00, 376.63 examples/s]tokenize train.jsonl (num_proc=4): 100%|█████████▉| 19939/20000 [00:30<00:00, 294.90 examples/s]tokenize train.jsonl (num_proc=4): 100%|█████████▉| 19979/20000 [00:30<00:00, 262.63 examples/s]tokenize train.jsonl (num_proc=4): 100%|██████████| 20000/20000 [00:30<00:00, 646.19 examples/s]
+Filter:   0%|          | 0/20000 [00:00<?, ? examples/s]Filter:   5%|▌         | 1000/20000 [00:01<00:20, 932.53 examples/s]Filter:  10%|█         | 2000/20000 [00:02<00:19, 939.82 examples/s]Filter:  15%|█▌        | 3000/20000 [00:03<00:17, 949.69 examples/s]Filter:  20%|██        | 4000/20000 [00:04<00:17, 928.83 examples/s]Filter:  25%|██▌       | 5000/20000 [00:05<00:16, 918.33 examples/s]Filter:  30%|███       | 6000/20000 [00:06<00:15, 926.26 examples/s]Filter:  35%|███▌      | 7000/20000 [00:07<00:13, 935.48 examples/s]Filter:  40%|████      | 8000/20000 [00:08<00:12, 925.98 examples/s]Filter:  45%|████▌     | 9000/20000 [00:09<00:11, 917.72 examples/s]Filter:  50%|█████     | 10000/20000 [00:10<00:10, 921.13 examples/s]Filter:  55%|█████▌    | 11000/20000 [00:11<00:09, 927.25 examples/s]Filter:  60%|██████    | 12000/20000 [00:12<00:08, 925.87 examples/s]Filter:  65%|██████▌   | 13000/20000 [00:14<00:07, 927.53 examples/s]Filter:  70%|███████   | 14000/20000 [00:15<00:06, 929.68 examples/s]Filter:  75%|███████▌  | 15000/20000 [00:16<00:05, 943.51 examples/s]Filter:  80%|████████  | 16000/20000 [00:17<00:04, 936.61 examples/s]Filter:  85%|████████▌ | 17000/20000 [00:18<00:03, 934.30 examples/s]Filter:  90%|█████████ | 18000/20000 [00:19<00:02, 917.65 examples/s]Filter:  95%|█████████▌| 19000/20000 [00:20<00:01, 910.01 examples/s]Filter: 100%|██████████| 20000/20000 [00:21<00:00, 901.31 examples/s]Filter: 100%|██████████| 20000/20000 [00:21<00:00, 923.25 examples/s]
+[DATA] Total samples: 20000
+[LoRA] Applied LoRA configuration
+PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): DeepseekV2ForCausalLM(
+      (model): DeepseekV2Model(
+        (embed_tokens): Embedding(102400, 2048)
+        (layers): ModuleList(
+          (0): DeepseekV2DecoderLayer(
+            (self_attn): DeepseekV2Attention(
+              (q_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=3072, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.1, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=3072, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+              )
+              (kv_a_proj_with_mqa): Linear(in_features=2048, out_features=576, bias=False)
+              (kv_a_layernorm): DeepseekV2RMSNorm()
+              (kv_b_proj): Linear(in_features=512, out_features=4096, bias=False)
+              (o_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.1, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=2048, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+              )
+              (rotary_emb): DeepseekV2YarnRotaryEmbedding()
+            )
+            (mlp): DeepseekV2MLP(
+              (gate_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=10944, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.1, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=10944, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+              )
+              (up_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=10944, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.1, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=10944, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+              )
+              (down_proj): lora.Linear(
+                (base_layer): Linear(in_features=10944, out_features=2048, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.1, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=10944, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=2048, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+              )
+              (act_fn): SiLUActivation()
+            )
+            (input_layernorm): DeepseekV2RMSNorm()
+            (post_attention_layernorm): DeepseekV2RMSNorm()
+          )
+          (1-26): 26 x DeepseekV2DecoderLayer(
+            (self_attn): DeepseekV2Attention(
+              (q_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=3072, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.1, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=3072, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+              )
+              (kv_a_proj_with_mqa): Linear(in_features=2048, out_features=576, bias=False)
+              (kv_a_layernorm): DeepseekV2RMSNorm()
+              (kv_b_proj): Linear(in_features=512, out_features=4096, bias=False)
+              (o_proj): lora.Linear(
+                (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.1, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=2048, out_features=32, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=32, out_features=2048, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+              )
+              (rotary_emb): DeepseekV2YarnRotaryEmbedding()
+            )
+            (mlp): DeepseekV2MoE(
+              (experts): ModuleList(
+                (0-63): 64 x DeepseekV2MLP(
+                  (gate_proj): lora.Linear(
+                    (base_layer): Linear(in_features=2048, out_features=1408, bias=False)
+                    (lora_dropout): ModuleDict(
+                      (default): Dropout(p=0.1, inplace=False)
+                    )
+                    (lora_A): ModuleDict(
+                      (default): Linear(in_features=2048, out_features=32, bias=False)
+                    )
+                    (lora_B): ModuleDict(
+                      (default): Linear(in_features=32, out_features=1408, bias=False)
+                    )
+                    (lora_embedding_A): ParameterDict()
+                    (lora_embedding_B): ParameterDict()
+                  )
+                  (up_proj): lora.Linear(
+                    (base_layer): Linear(in_features=2048, out_features=1408, bias=False)
+                    (lora_dropout): ModuleDict(
+                      (default): Dropout(p=0.1, inplace=False)
+                    )
+                    (lora_A): ModuleDict(
+                      (default): Linear(in_features=2048, out_features=32, bias=False)
+                    )
+                    (lora_B): ModuleDict(
+                      (default): Linear(in_features=32, out_features=1408, bias=False)
+                    )
+                    (lora_embedding_A): ParameterDict()
+                    (lora_embedding_B): ParameterDict()
+                  )
+                  (down_proj): lora.Linear(
+                    (base_layer): Linear(in_features=1408, out_features=2048, bias=False)
+                    (lora_dropout): ModuleDict(
+                      (default): Dropout(p=0.1, inplace=False)
+                    )
+                    (lora_A): ModuleDict(
+                      (default): Linear(in_features=1408, out_features=32, bias=False)
+                    )
+                    (lora_B): ModuleDict(
+                      (default): Linear(in_features=32, out_features=2048, bias=False)
+                    )
+                    (lora_embedding_A): ParameterDict()
+                    (lora_embedding_B): ParameterDict()
+                  )
+                  (act_fn): SiLUActivation()
+                )
+              )
+              (gate): MoEGate()
+              (shared_experts): DeepseekV2MLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.1, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.1, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.1, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=32, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=32, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                )
+                (act_fn): SiLUActivation()
+              )
+            )
+            (input_layernorm): DeepseekV2RMSNorm()
+            (post_attention_layernorm): DeepseekV2RMSNorm()
+          )
+        )
+        (norm): DeepseekV2RMSNorm()
+      )
+      (lm_head): Linear(in_features=2048, out_features=102400, bias=False)
+    )
+  )
+)
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/ma-user/work/cxw/AFBM/Scripts/Train/batch_train.py", line 1373, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/ma-user/work/cxw/AFBM/Scripts/Train/batch_train.py", line 1348, in main
+[rank0]:     trainer = TrainerWithASAMR(
+[rank0]:               ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ma-user/work/cxw/AFBM/Scripts/Train/batch_train.py", line 1085, in __init__
+[rank0]:     super().__init__(**kwargs)
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/trainer.py", line 612, in __init__
+[rank0]:     self._move_model_to_device(model, args.device)
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/trainer.py", line 910, in _move_model_to_device
+[rank0]:     model = model.to(device)
+[rank0]:             ^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/contrib/transfer_to_npu.py", line 153, in decorated
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/_module.py", line 78, in to
+[rank0]:     return self._apply(convert)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 900, in _apply
+[rank0]:     module._apply(fn)
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 900, in _apply
+[rank0]:     module._apply(fn)
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 900, in _apply
+[rank0]:     module._apply(fn)
+[rank0]:   [Previous line repeated 7 more times]
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 927, in _apply
+[rank0]:     param_applied = fn(param)
+[rank0]:                     ^^^^^^^^^
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/_module.py", line 76, in convert
+[rank0]:     return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/contrib/transfer_to_npu.py", line 153, in decorated
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]: RuntimeError: NPU out of memory. Tried to allocate 20.00 MiB (NPU 0; 60.96 GiB total capacity; 28.01 GiB already allocated; 28.01 GiB current active; 103.73 MiB free; 28.08 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+[ERROR] 2026-07-09-16:40:09 (PID:375197, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+E0709 16:40:16.936000 374926 site-packages/torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 375197) of binary: /home/ma-user/anaconda3/envs/PyTorch-2.5.1/bin/python3.1
+Traceback (most recent call last):
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+Train/batch_train.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-07-09_16:40:16
+  host      : notebook-1412a60d-52c1-47e9-820e-4f5081f68db2.notebook-1412a60d-52c1-47e9-820e-4f5081f68db2-distributed.default.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 375197)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[ERROR] 2026-07-09-16:40:16 (PID:374926, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

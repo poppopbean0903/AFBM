@@ -1,0 +1,305 @@
+=== [16B 1/2] calibration + Exp1 + sweep ===
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[env] HF_ENDPOINT=https://hf-mirror.com devices=1 visible=0
+[models]
+  DeepSeek-MoE-16B|/home/ma-user/work/cxw/model_ckpt/DeepSeek-MoE-16B
+  Moonlight-16B-A3B|/home/ma-user/work/cxw/model_ckpt/Moonlight-16B-A3B
+=== [0/4] download / cache datasets (WikiText-2 + benchmarks) ===
+[prefetch] HF_ENDPOINT=https://hf-mirror.com
+[prefetch] HF_DATASETS_CACHE=/home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets
+[prefetch] openai/gsm8k (main) already cached (offline)
+[prefetch] cais/mmlu already cached (offline)
+[data] ready: ['mmlu', 'gsm8k']
+
+=== Model: DeepSeek-MoE-16B ===
+  Path: /home/ma-user/work/cxw/model_ckpt/DeepSeek-MoE-16B
+  Sweep/calib out: Investigation/results/DeepSeek-MoE-16B/sweep
+  Exp1 out: Investigation/results/DeepSeek-MoE-16B/exp1
+  Task5 out: Investigation/results/DeepSeek-MoE-16B/exp_geom/task5
+=== [1/4] calibration (activation_centroid / parameter_flow subspaces) ===
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[calib] load cached subspaces: Investigation/results/DeepSeek-MoE-16B/sweep/subspaces/calib_4d0f8a6667cd.pt
+=== [2/4] Exp1: per-token subspace-alignment vs loss/correctness ===
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[exp1] devices=1 rank=0
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:00<00:02,  2.17it/s]Loading checkpoint shards:  29%|██▊       | 2/7 [00:01<00:02,  1.90it/s]Loading checkpoint shards:  43%|████▎     | 3/7 [00:01<00:02,  1.83it/s]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:02<00:01,  1.82it/s]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:02<00:01,  1.79it/s]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:03<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 7/7 [00:03<00:00,  2.21it/s]Loading checkpoint shards: 100%|██████████| 7/7 [00:03<00:00,  1.98it/s]
+[W701 10:51:01.949252707 compiler_depend.ts:250] Warning: CAUTION: The operator 'aten::scatter_reduce.two_out' is not currently supported on the NPU backend and will fall back to run on the CPU. This may have performance implications. (function npu_cpu_fallback)
+[calib] load cached subspaces: Investigation/results/DeepSeek-MoE-16B/sweep/subspaces/calib_4d0f8a6667cd.pt
+[exp1] rank0 wrote 40437 rows -> Investigation/results/DeepSeek-MoE-16B/exp1/shard_0_0000.parquet
+[exp1] rank0 done. shards in Investigation/results/DeepSeek-MoE-16B/exp1
+=== [3/4] Exp1 analysis + plots ===
+[analyze] wrote Investigation/results/DeepSeek-MoE-16B/exp1/plots/correlation_summary.csv  (n_tokens=70763)
+[analyze] wrote Investigation/results/DeepSeek-MoE-16B/exp1/plots/heatmap_spearman_loss.png
+[analyze] wrote Investigation/results/DeepSeek-MoE-16B/exp1/plots/heatmap_spearman_correct.png
+[analyze] wrote Investigation/results/DeepSeek-MoE-16B/exp1/plots/bar_spearman_loss_subspace.png
+[analyze] wrote Investigation/results/DeepSeek-MoE-16B/exp1/plots/binned_score_vs_loss.png
+[analyze] wrote Investigation/results/DeepSeek-MoE-16B/exp1/plots/dist_correct_vs_incorrect.png
+=== [4/4] Exp2: routing-variant sweep (baseline + Signal-Rerank + base_plus_signal) ===
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[run_experiment] num_devices=1 (auto-detected) model=/home/ma-user/work/cxw/model_ckpt/DeepSeek-MoE-16B
+[prefetch] HF_ENDPOINT=https://hf-mirror.com
+[prefetch] HF_DATASETS_CACHE=/home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets
+[prefetch] openai/gsm8k (main) already cached (offline)
+[prefetch] cais/mmlu already cached (offline)
+[resume] 5 (config,task) pairs already in results.jsonl
+[sweep] total configs=161 tasks=['mmlu', 'gsm8k'] -> 322 eval runs
+
+>>> sweep [1/161] baseline/L4
+
+[run_one_setting] baseline/L4 slug=40ed6db98b devices=1
+[eval_lm] task=mmlu cfg=baseline/L4 tmp=Investigation/results/DeepSeek-MoE-16B/sweep/_tmp_mmlu/40ed6db98b
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:14<01:26, 14.42s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:28<01:11, 14.40s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:43<00:57, 14.35s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:57<00:43, 14.41s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [01:12<00:28, 14.42s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [01:26<00:14, 14.43s/it]Loading checkpoint shards: 100%|██████████| 7/7 [01:34<00:00, 12.27s/it]Loading checkpoint shards: 100%|██████████| 7/7 [01:34<00:00, 13.47s/it]
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+Overwriting default num_fewshot of mmlu_anatomy from None to 5
+Overwriting default num_fewshot of mmlu_astronomy from None to 5
+Overwriting default num_fewshot of mmlu_college_biology from None to 5
+Overwriting default num_fewshot of mmlu_college_chemistry from None to 5
+Overwriting default num_fewshot of mmlu_college_computer_science from None to 5
+Overwriting default num_fewshot of mmlu_college_mathematics from None to 5
+Overwriting default num_fewshot of mmlu_college_physics from None to 5
+Overwriting default num_fewshot of mmlu_computer_security from None to 5
+Overwriting default num_fewshot of mmlu_conceptual_physics from None to 5
+Overwriting default num_fewshot of mmlu_electrical_engineering from None to 5
+Overwriting default num_fewshot of mmlu_elementary_mathematics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_biology from None to 5
+Overwriting default num_fewshot of mmlu_high_school_chemistry from None to 5
+Overwriting default num_fewshot of mmlu_high_school_computer_science from None to 5
+Overwriting default num_fewshot of mmlu_high_school_mathematics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_physics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_statistics from None to 5
+Overwriting default num_fewshot of mmlu_machine_learning from None to 5
+Overwriting default num_fewshot of mmlu_business_ethics from None to 5
+Overwriting default num_fewshot of mmlu_clinical_knowledge from None to 5
+Overwriting default num_fewshot of mmlu_college_medicine from None to 5
+Overwriting default num_fewshot of mmlu_global_facts from None to 5
+Overwriting default num_fewshot of mmlu_human_aging from None to 5
+Overwriting default num_fewshot of mmlu_management from None to 5
+Overwriting default num_fewshot of mmlu_marketing from None to 5
+Overwriting default num_fewshot of mmlu_medical_genetics from None to 5
+Overwriting default num_fewshot of mmlu_miscellaneous from None to 5
+Overwriting default num_fewshot of mmlu_nutrition from None to 5
+Overwriting default num_fewshot of mmlu_professional_accounting from None to 5
+Overwriting default num_fewshot of mmlu_professional_medicine from None to 5
+Overwriting default num_fewshot of mmlu_virology from None to 5
+Overwriting default num_fewshot of mmlu_econometrics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_geography from None to 5
+Overwriting default num_fewshot of mmlu_high_school_government_and_politics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_macroeconomics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_microeconomics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_psychology from None to 5
+Overwriting default num_fewshot of mmlu_human_sexuality from None to 5
+Overwriting default num_fewshot of mmlu_professional_psychology from None to 5
+Overwriting default num_fewshot of mmlu_public_relations from None to 5
+Overwriting default num_fewshot of mmlu_security_studies from None to 5
+Overwriting default num_fewshot of mmlu_sociology from None to 5
+Overwriting default num_fewshot of mmlu_us_foreign_policy from None to 5
+Overwriting default num_fewshot of mmlu_formal_logic from None to 5
+Overwriting default num_fewshot of mmlu_high_school_european_history from None to 5
+Overwriting default num_fewshot of mmlu_high_school_us_history from None to 5
+Overwriting default num_fewshot of mmlu_high_school_world_history from None to 5
+Overwriting default num_fewshot of mmlu_international_law from None to 5
+Overwriting default num_fewshot of mmlu_jurisprudence from None to 5
+Overwriting default num_fewshot of mmlu_logical_fallacies from None to 5
+Overwriting default num_fewshot of mmlu_moral_disputes from None to 5
+Overwriting default num_fewshot of mmlu_moral_scenarios from None to 5
+Overwriting default num_fewshot of mmlu_philosophy from None to 5
+Overwriting default num_fewshot of mmlu_prehistory from None to 5
+Overwriting default num_fewshot of mmlu_professional_law from None to 5
+Overwriting default num_fewshot of mmlu_world_religions from None to 5
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.83it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.38it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.77it/s] 64%|██████▍   | 32/50 [00:00<00:00, 79.13it/s] 80%|████████  | 40/50 [00:00<00:00, 78.73it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.96it/s]100%|██████████| 50/50 [00:00<00:00, 78.94it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.21it/s] 34%|███▍      | 17/50 [00:00<00:00, 79.53it/s] 50%|█████     | 25/50 [00:00<00:00, 79.11it/s] 66%|██████▌   | 33/50 [00:00<00:00, 79.10it/s] 82%|████████▏ | 41/50 [00:00<00:00, 77.86it/s] 98%|█████████▊| 49/50 [00:00<00:00, 78.50it/s]100%|██████████| 50/50 [00:00<00:00, 78.60it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.71it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.02it/s] 48%|████▊     | 24/50 [00:00<00:00, 79.18it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.28it/s] 80%|████████  | 40/50 [00:00<00:00, 77.85it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.31it/s]100%|██████████| 50/50 [00:00<00:00, 78.33it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 76.09it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.80it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.55it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.08it/s] 80%|████████  | 40/50 [00:00<00:00, 78.01it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.34it/s]100%|██████████| 50/50 [00:00<00:00, 78.02it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.38it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.54it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.15it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.34it/s] 80%|████████  | 40/50 [00:00<00:00, 78.63it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.64it/s]100%|██████████| 50/50 [00:00<00:00, 78.48it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 73.82it/s] 32%|███▏      | 16/50 [00:00<00:00, 76.47it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.21it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.76it/s] 80%|████████  | 40/50 [00:00<00:00, 78.09it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.16it/s]100%|██████████| 50/50 [00:00<00:00, 77.05it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.73it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.31it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.64it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.57it/s] 80%|████████  | 40/50 [00:00<00:00, 77.23it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.70it/s]100%|██████████| 50/50 [00:00<00:00, 77.93it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.75it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.41it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.09it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.22it/s] 80%|████████  | 40/50 [00:00<00:00, 77.43it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.66it/s]100%|██████████| 50/50 [00:00<00:00, 77.54it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.21it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.05it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.26it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.27it/s] 80%|████████  | 40/50 [00:00<00:00, 78.42it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.34it/s]100%|██████████| 50/50 [00:00<00:00, 78.27it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.80it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.63it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.53it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.44it/s] 80%|████████  | 40/50 [00:00<00:00, 78.34it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.45it/s]100%|██████████| 50/50 [00:00<00:00, 78.41it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.65it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.59it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.71it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.41it/s] 80%|████████  | 40/50 [00:00<00:00, 78.41it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.36it/s]100%|██████████| 50/50 [00:00<00:00, 78.42it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.67it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.65it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.65it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.62it/s] 80%|████████  | 40/50 [00:00<00:00, 78.50it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.44it/s]100%|██████████| 50/50 [00:00<00:00, 78.52it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.61it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.61it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.58it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.40it/s] 80%|████████  | 40/50 [00:00<00:00, 77.78it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.92it/s]100%|██████████| 50/50 [00:00<00:00, 78.00it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.98it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.18it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.28it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.27it/s] 80%|████████  | 40/50 [00:00<00:00, 78.34it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.71it/s]100%|██████████| 50/50 [00:00<00:00, 78.00it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.83it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.56it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.43it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.48it/s] 80%|████████  | 40/50 [00:00<00:00, 77.17it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.36it/s]100%|██████████| 50/50 [00:00<00:00, 77.76it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 76.55it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.58it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.90it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.02it/s] 80%|████████  | 40/50 [00:00<00:00, 78.13it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.07it/s]100%|██████████| 50/50 [00:00<00:00, 77.91it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.41it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.50it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.53it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.59it/s] 80%|████████  | 40/50 [00:00<00:00, 78.70it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.65it/s]100%|██████████| 50/50 [00:00<00:00, 78.57it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.06it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.83it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.73it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.73it/s] 80%|████████  | 40/50 [00:00<00:00, 78.78it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.82it/s]100%|██████████| 50/50 [00:00<00:00, 78.70it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.76it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.78it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.99it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.79it/s] 80%|████████  | 40/50 [00:00<00:00, 78.76it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.50it/s]100%|██████████| 50/50 [00:00<00:00, 78.61it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.60it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.58it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.87it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.23it/s] 80%|████████  | 40/50 [00:00<00:00, 78.26it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.36it/s]100%|██████████| 50/50 [00:00<00:00, 78.32it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 77.21it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.11it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.36it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.53it/s] 80%|████████  | 40/50 [00:00<00:00, 78.19it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.26it/s]100%|██████████| 50/50 [00:00<00:00, 78.21it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.60it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.49it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.74it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.14it/s] 80%|████████  | 40/50 [00:00<00:00, 78.39it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.72it/s]100%|██████████| 50/50 [00:00<00:00, 78.37it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 76.42it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.72it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.38it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.55it/s] 80%|████████  | 40/50 [00:00<00:00, 77.95it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.23it/s]100%|██████████| 50/50 [00:00<00:00, 78.11it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.83it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.52it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.69it/s] 64%|██████▍   | 32/50 [00:00<00:00, 79.04it/s] 80%|████████  | 40/50 [00:00<00:00, 79.02it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.46it/s]100%|██████████| 50/50 [00:00<00:00, 78.64it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.75it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.88it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.87it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.24it/s] 80%|████████  | 40/50 [00:00<00:00, 78.52it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.56it/s]100%|██████████| 50/50 [00:00<00:00, 78.59it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.17it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.02it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.19it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.36it/s] 80%|████████  | 40/50 [00:00<00:00, 78.44it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.16it/s]100%|██████████| 50/50 [00:00<00:00, 78.23it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.57it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.56it/s] 48%|████▊     | 24/50 [00:00<00:00, 66.35it/s] 64%|██████▍   | 32/50 [00:00<00:00, 70.96it/s] 80%|████████  | 40/50 [00:00<00:00, 73.94it/s] 98%|█████████▊| 49/50 [00:00<00:00, 76.03it/s]100%|██████████| 50/50 [00:00<00:00, 74.33it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.49it/s] 32%|███▏      | 16/50 [00:00<00:00, 75.86it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.27it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.23it/s] 80%|████████  | 40/50 [00:00<00:00, 78.67it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.92it/s]100%|██████████| 50/50 [00:00<00:00, 78.39it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 76.17it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.79it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.49it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.82it/s] 80%|████████  | 40/50 [00:00<00:00, 78.35it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.53it/s]100%|██████████| 50/50 [00:00<00:00, 78.35it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.47it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.35it/s] 48%|████▊     | 24/50 [00:00<00:00, 79.01it/s] 64%|██████▍   | 32/50 [00:00<00:00, 79.04it/s] 80%|████████  | 40/50 [00:00<00:00, 78.60it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.96it/s]100%|██████████| 50/50 [00:00<00:00, 78.92it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.76it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.06it/s] 48%|████▊     | 24/50 [00:00<00:00, 79.39it/s] 64%|██████▍   | 32/50 [00:00<00:00, 79.38it/s] 80%|████████  | 40/50 [00:00<00:00, 79.03it/s] 96%|█████████▌| 48/50 [00:00<00:00, 79.08it/s]100%|██████████| 50/50 [00:00<00:00, 79.14it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.43it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.74it/s] 48%|████▊     | 24/50 [00:00<00:00, 79.80it/s] 66%|██████▌   | 33/50 [00:00<00:00, 79.99it/s] 84%|████████▍ | 42/50 [00:00<00:00, 80.16it/s]100%|██████████| 50/50 [00:00<00:00, 79.16it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.64it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.66it/s] 48%|████▊     | 24/50 [00:00<00:00, 79.76it/s] 64%|██████▍   | 32/50 [00:00<00:00, 79.83it/s] 82%|████████▏ | 41/50 [00:00<00:00, 79.96it/s] 98%|█████████▊| 49/50 [00:00<00:00, 79.81it/s]100%|██████████| 50/50 [00:00<00:00, 79.78it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.71it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.63it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.75it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.49it/s] 80%|████████  | 40/50 [00:00<00:00, 78.90it/s] 98%|█████████▊| 49/50 [00:00<00:00, 79.33it/s]100%|██████████| 50/50 [00:00<00:00, 78.98it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.39it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.52it/s] 50%|█████     | 25/50 [00:00<00:00, 79.74it/s] 66%|██████▌   | 33/50 [00:00<00:00, 79.64it/s] 82%|████████▏ | 41/50 [00:00<00:00, 79.71it/s] 98%|█████████▊| 49/50 [00:00<00:00, 78.34it/s]100%|██████████| 50/50 [00:00<00:00, 78.99it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.86it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.74it/s] 48%|████▊     | 24/50 [00:00<00:00, 79.69it/s] 64%|██████▍   | 32/50 [00:00<00:00, 79.78it/s] 80%|████████  | 40/50 [00:00<00:00, 79.57it/s] 96%|█████████▌| 48/50 [00:00<00:00, 79.48it/s]100%|██████████| 50/50 [00:00<00:00, 79.60it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.55it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.54it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.76it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.39it/s] 80%|████████  | 40/50 [00:00<00:00, 78.32it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.35it/s]100%|██████████| 50/50 [00:00<00:00, 78.56it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.87it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.56it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.66it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.62it/s] 80%|████████  | 40/50 [00:00<00:00, 78.65it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.67it/s]100%|██████████| 50/50 [00:00<00:00, 78.66it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.80it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.94it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.75it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.80it/s] 80%|████████  | 40/50 [00:00<00:00, 78.85it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.92it/s]100%|██████████| 50/50 [00:00<00:00, 78.87it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.04it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.70it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.90it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.88it/s] 80%|████████  | 40/50 [00:00<00:00, 78.90it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.45it/s]100%|██████████| 50/50 [00:00<00:00, 78.58it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.42it/s] 32%|███▏      | 16/50 [00:00<00:00, 79.33it/s] 48%|████▊     | 24/50 [00:00<00:00, 79.33it/s] 64%|██████▍   | 32/50 [00:00<00:00, 79.34it/s] 80%|████████  | 40/50 [00:00<00:00, 79.42it/s] 96%|█████████▌| 48/50 [00:00<00:00, 79.25it/s]100%|██████████| 50/50 [00:00<00:00, 79.30it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 79.00it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.93it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.55it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.82it/s] 80%|████████  | 40/50 [00:00<00:00, 77.93it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.20it/s]100%|██████████| 50/50 [00:00<00:00, 78.10it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.62it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.45it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.56it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.95it/s] 80%|████████  | 40/50 [00:00<00:00, 77.99it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.94it/s]100%|██████████| 50/50 [00:00<00:00, 78.10it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 77.83it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.82it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.71it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.08it/s] 80%|████████  | 40/50 [00:00<00:00, 78.19it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.41it/s]100%|██████████| 50/50 [00:00<00:00, 77.71it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.01it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.12it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.20it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.28it/s] 80%|████████  | 40/50 [00:00<00:00, 78.39it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.17it/s]100%|██████████| 50/50 [00:00<00:00, 78.18it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 77.69it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.75it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.87it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.83it/s] 80%|████████  | 40/50 [00:00<00:00, 77.92it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.85it/s]100%|██████████| 50/50 [00:00<00:00, 77.76it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 77.75it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.74it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.43it/s] 64%|██████▍   | 32/50 [00:00<00:00, 77.57it/s] 80%|████████  | 40/50 [00:00<00:00, 77.63it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.73it/s]100%|██████████| 50/50 [00:00<00:00, 77.63it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 77.92it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.86it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.04it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.20it/s] 80%|████████  | 40/50 [00:00<00:00, 77.92it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.99it/s]100%|██████████| 50/50 [00:00<00:00, 77.97it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.63it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.64it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.65it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.65it/s] 80%|████████  | 40/50 [00:00<00:00, 78.68it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.94it/s]100%|██████████| 50/50 [00:00<00:00, 78.29it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.59it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.44it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.33it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.32it/s] 80%|████████  | 40/50 [00:00<00:00, 78.33it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.42it/s]100%|██████████| 50/50 [00:00<00:00, 78.31it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.20it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.23it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.80it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.07it/s] 80%|████████  | 40/50 [00:00<00:00, 78.15it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.26it/s]100%|██████████| 50/50 [00:00<00:00, 78.06it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.44it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.32it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.67it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.05it/s] 80%|████████  | 40/50 [00:00<00:00, 78.06it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.13it/s]100%|██████████| 50/50 [00:00<00:00, 78.05it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 77.35it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.82it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.09it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.17it/s] 80%|████████  | 40/50 [00:00<00:00, 77.70it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.86it/s]100%|██████████| 50/50 [00:00<00:00, 77.85it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.43it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.28it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.28it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.43it/s] 80%|████████  | 40/50 [00:00<00:00, 78.57it/s] 96%|█████████▌| 48/50 [00:00<00:00, 77.83it/s]100%|██████████| 50/50 [00:00<00:00, 78.00it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.35it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.43it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.60it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.59it/s] 80%|████████  | 40/50 [00:00<00:00, 78.57it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.60it/s]100%|██████████| 50/50 [00:00<00:00, 78.55it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.21it/s] 32%|███▏      | 16/50 [00:00<00:00, 77.24it/s] 48%|████▊     | 24/50 [00:00<00:00, 77.79it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.26it/s] 80%|████████  | 40/50 [00:00<00:00, 78.38it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.43it/s]100%|██████████| 50/50 [00:00<00:00, 78.20it/s]
+  0%|          | 0/50 [00:00<?, ?it/s] 16%|█▌        | 8/50 [00:00<00:00, 78.80it/s] 32%|███▏      | 16/50 [00:00<00:00, 78.35it/s] 48%|████▊     | 24/50 [00:00<00:00, 78.18it/s] 64%|██████▍   | 32/50 [00:00<00:00, 78.48it/s] 80%|████████  | 40/50 [00:00<00:00, 78.69it/s] 96%|█████████▌| 48/50 [00:00<00:00, 78.66it/s]100%|██████████| 50/50 [00:00<00:00, 78.52it/s]
+Running loglikelihood requests:   0%|          | 0/11400 [00:00<?, ?it/s]past_key_values should not be None in from_legacy_cache()
+Traceback (most recent call last):
+  File "/home/ma-user/work/cxw/AFBM/Investigation/run_experiment.py", line 398, in <module>
+    main()
+  File "/home/ma-user/work/cxw/AFBM/Investigation/run_experiment.py", line 376, in main
+    run_one_setting(args, cfg, completed=completed)
+  File "/home/ma-user/work/cxw/AFBM/Investigation/run_experiment.py", line 288, in run_one_setting
+    m = eval_lm(args, cfg, task)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/work/cxw/AFBM/Investigation/run_experiment.py", line 203, in eval_lm
+    lm_results = run_lm_eval(
+                 ^^^^^^^^^^^^
+  File "/home/ma-user/work/cxw/AFBM/Investigation/eval/lm_eval_wrapper.py", line 91, in run_lm_eval
+    results = evaluator.simple_evaluate(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/utils.py", line 545, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/evaluator.py", line 351, in simple_evaluate
+    results = evaluate(
+              ^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/utils.py", line 545, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/evaluator.py", line 586, in evaluate
+    resps = getattr(lm, reqtype)(cloned_reqs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/api/model.py", line 442, in loglikelihood
+    return self._loglikelihood_tokens(new_reqs, disable_tqdm=disable_tqdm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/models/huggingface.py", line 1316, in _loglikelihood_tokens
+    self._model_call(batched_inps, **call_kwargs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/lm_eval/models/huggingface.py", line 983, in _model_call
+    return self.model(inps).logits
+           ^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/modules/transformers_modules/DeepSeek_hyphen_MoE_hyphen_16B/modeling_deepseek.py", line 1329, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/modules/transformers_modules/DeepSeek_hyphen_MoE_hyphen_16B/modeling_deepseek.py", line 1163, in forward
+    past_key_values_length = past_key_values.get_usable_length(seq_length)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DynamicCache' object has no attribute 'get_usable_length'. Did you mean: 'get_seq_length'?
+[ERROR] 2026-07-01-11:50:58 (PID:1400248, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+Running loglikelihood requests:   0%|          | 0/11400 [00:02<?, ?it/s]
+=== RESTART Wed Jul  1 02:19:43 PM CST 2026 ===
+=== [16B 1/2] calibration + Exp1 + sweep ===
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[env] HF_ENDPOINT=https://hf-mirror.com devices=1 visible=0
+[models]
+  DeepSeek-MoE-16B|/home/ma-user/work/cxw/model_ckpt/DeepSeek-MoE-16B
+  Moonlight-16B-A3B|/home/ma-user/work/cxw/model_ckpt/Moonlight-16B-A3B
+=== [0/4] download / cache datasets (WikiText-2 + benchmarks) ===
+[prefetch] HF_ENDPOINT=https://hf-mirror.com
+[prefetch] HF_DATASETS_CACHE=/home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets
+[prefetch] openai/gsm8k (main) already cached (offline)
+[prefetch] cais/mmlu already cached (offline)
+[data] ready: ['mmlu', 'gsm8k']
+
+=== Model: DeepSeek-MoE-16B ===
+  Path: /home/ma-user/work/cxw/model_ckpt/DeepSeek-MoE-16B
+  Sweep/calib out: Investigation/results/DeepSeek-MoE-16B/sweep
+  Exp1 out: Investigation/results/DeepSeek-MoE-16B/exp1
+  Task5 out: Investigation/results/DeepSeek-MoE-16B/exp_geom/task5
+=== [1/4] calibration (activation_centroid / parameter_flow subspaces) ===
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[calib] load cached subspaces: Investigation/results/DeepSeek-MoE-16B/sweep/subspaces/calib_4d0f8a6667cd.pt
+=== [2/4] Exp1: per-token subspace-alignment vs loss/correctness ===
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[exp1] devices=1 rank=0
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:09,  1.54s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:03<00:08,  1.64s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:04<00:06,  1.68s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:06<00:05,  1.71s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:08<00:03,  1.72s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:10<00:01,  1.72s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:10<00:00,  1.40s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:10<00:00,  1.56s/it]
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 30 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== PARALLEL RESTART Wed Jul  1 02:22:12 PM CST 2026 ===
+=== [16B parallel] DeepSeek-MoE-16B NPU=0 -> Investigation/run_16b_exp_DeepSeek-MoE-16B.log
+=== [16B parallel] Moonlight-16B-A3B NPU=1 -> Investigation/run_16b_exp_Moonlight-16B-A3B.log
+=== [16B parallel] DeepSeek-MoE-16B NPU=0 -> Investigation/run_16b_exp_DeepSeek-MoE-16B.log
+=== [16B parallel] Moonlight-16B-A3B NPU=1 -> Investigation/run_16b_exp_Moonlight-16B-A3B.log
+=== [16B parallel] DeepSeek-MoE-16B NPU=0 -> Investigation/run_16b_exp_DeepSeek-MoE-16B.log
+=== [16B parallel] Moonlight-16B-A3B NPU=1 -> Investigation/run_16b_exp_Moonlight-16B-A3B.log
+Investigation/run_16b_exp.sh: line 98: 1788064 Killed                  run_one_model_workflow DeepSeek-MoE-16B "$EVAL_NPUS_DS" "$log_ds" "${SKIP_EXP1_DS:-${SKIP_EXP1:-false}}"
+=== 16B parallel workflow failed (exit=1) ===

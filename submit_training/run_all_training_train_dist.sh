@@ -8,7 +8,7 @@
 #   flan   -> multi-domain
 #
 # 用法:
-#   bash run_all_training_train_dist.sh
+#   DATASETS="numina" bash run_all_training_train_dist.sh
 #   DRY_RUN=1 bash run_all_training_train_dist.sh
 #   DATASETS="numina glue" ALGOS="DeepSeekV2_AFBM DeepSeekV2_ASAMWR" bash run_all_training_train_dist.sh
 #   INCLUDE_COMBINED=1 bash run_all_training_train_dist.sh   # 额外提交 flan,numina,glue -> all
@@ -28,6 +28,7 @@ INCLUDE_COMBINED=${INCLUDE_COMBINED:-0}
 DRY_RUN=${DRY_RUN:-0}
 UPLOAD_ONCE=${UPLOAD_ONCE:-true}
 SUBMIT_DELAY=${SUBMIT_DELAY:-5}
+MAX_LEN=${MAX_LEN:-512}
 
 aspect_for_dataset() {
   case "$1" in
@@ -90,7 +91,7 @@ for job in "${JOBS[@]}"; do
   if [ "$UPLOAD_ONCE" = "true" ] && [ "$first_job" -eq 0 ]; then
     cmd+=(--no-upload --no-upload-model)
   fi
-  ARCH="$ARCH" "${cmd[@]}"
+  ARCH="$ARCH" MAX_LEN="$MAX_LEN" "${cmd[@]}"
 
   first_job=0
   i=$((i + 1))

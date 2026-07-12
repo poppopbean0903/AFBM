@@ -41,15 +41,28 @@ class BaseMoEGate(nn.Module):
         self.seq_aux = config.seq_aux
         self.norm_topk_prob = config.norm_topk_prob
         self.gating_dim = config.hidden_size
-        
-        # 标准路由权重
-        self.weight = nn.Parameter(torch.empty((self.n_routed_experts, self.gating_dim)))
+        # nn.Linear for PEFT LoRA (target_modules=["router_proj"]); keep gate.weight compat
+        self.router_proj = nn.Linear(self.gating_dim, self.n_routed_experts, bias=False)
         self.reset_parameters()
-    
+        self._register_load_state_dict_pre_hook(self._remap_legacy_gate_weight)
+
+    @property
+    def weight(self):
+        return self.router_proj.weight
+
+    @staticmethod
+    def _remap_legacy_gate_weight(
+        state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs
+    ):
+        old_key = prefix + "weight"
+        new_key = prefix + "router_proj.weight"
+        if old_key in state_dict and new_key not in state_dict:
+            state_dict[new_key] = state_dict.pop(old_key)
+
     def reset_parameters(self):
         import torch.nn.init as init
-        init.kaiming_uniform_(self.weight, a=math.sqrt(5))
-    
+        init.kaiming_uniform_(self.router_proj.weight, a=math.sqrt(5))
+
     def compute_aux_loss(self, scores, topk_idx, bsz, seq_len, hidden_states):
         """计算标准 aux loss (load balancing loss)"""
         if not self.training or self.alpha <= 0.0:

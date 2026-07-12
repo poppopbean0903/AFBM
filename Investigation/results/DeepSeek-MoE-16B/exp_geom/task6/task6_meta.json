@@ -1,0 +1,36 @@
+{
+  "model_path": "/home/ma-user/work/cxw/model_ckpt/DeepSeek-MoE-16B",
+  "dataset": "wikitext-2-raw-v1/test",
+  "max_samples": 500,
+  "max_length": 512,
+  "top_k": 6,
+  "ridge": 0.0001,
+  "layers": [
+    19,
+    23
+  ],
+  "selectors": [
+    "pf_row_alignment",
+    "rv_row_alignment",
+    "ac_row_alignment",
+    "pc_row_alignment",
+    "pf_greedy_all64",
+    "rv_greedy_all64",
+    "ac_greedy_all64",
+    "pc_greedy_all64",
+    "pf_greedy_router16",
+    "rv_greedy_router16",
+    "ac_greedy_router16",
+    "pc_greedy_router16"
+  ],
+  "interventions": [
+    "replace_selected_experts",
+    "keep_router_top3_plus_recon_tail"
+  ],
+  "weight_policies": [
+    "router_logits_restricted_softmax",
+    "ridge_alpha_pos_norm"
+  ],
+  "gate_temperature": 1.0,
+  "seed": 0
+}

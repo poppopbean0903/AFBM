@@ -24,6 +24,7 @@ NPUS=${NPUS:-"0,1,2,3,4,5,6,7"}
 IFS=',' read -r -a NPU_ARR <<< "$NPUS"
 N_NPU=${#NPU_ARR[@]}
 DRY_RUN=${DRY_RUN:-0}
+MAX_LEN=${MAX_LEN:-512}
 
 RUN_ID="$(date +%Y%m%d_%H%M%S)"
 LOG_DIR="${SCRIPT_DIR}/../Eval/results/run_${RUN_ID}/logs"
@@ -75,7 +76,7 @@ worker() {
     IFS='|' read -r arch algo bench <<< "$job"
     local tag="${arch}_${algo:-sft}_${bench}"
     echo "[npu${npu}] START $tag"
-    ARCH="$arch" ALGO="$algo" BENCH="$bench" NPU="$npu" \
+    ARCH="$arch" ALGO="$algo" BENCH="$bench" NPU="$npu" MAX_LEN="$MAX_LEN" \
       bash "${SCRIPT_DIR}/run_experiment.sh" > "${LOG_DIR}/${tag}.npu${npu}.log" 2>&1 \
       && echo "[npu${npu}] OK   $tag" \
       || echo "[npu${npu}] FAIL $tag (see ${LOG_DIR}/${tag}.npu${npu}.log)"

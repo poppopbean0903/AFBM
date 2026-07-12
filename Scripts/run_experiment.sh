@@ -22,10 +22,9 @@
 #                          |   0.001 (= beta/gamma)                             |
 #  DeepSeekV2_AWR          | 权重派生路由, router_temperature=1.0               | repo 扩展
 #  DeepSeekV2_ASAMR        | asamr_rho=0.01, asamr_tau=1e-6,                    | repo 扩展
-#                          |   weak_center_mode=tokenwise_top2k (token 级)      |
+#                          |   weak_center_mode=batch_accum_top2k (batch-wise)  |
 #  DeepSeekV2_ASAMWR       | AWR 路由 + 扰动; asamr_rho=0.01, asamr_tau=1e-6,   | repo 扩展
-#                          |   weak_center_mode=activation_count_topk_2k        |
-#                          |   (batch-wise 激活计数选弱专家)                    |
+#                          |   weak_center_mode=batch_accum_top2k (batch-wise)  |
 # 覆盖示例: ASAMR_RHO / ASAMR_TAU / ASAMR_MODE / AUX_ALPHA
 #
 # 用法:
@@ -104,11 +103,8 @@ algo_sets() {
       echo "--set model_config.aux_loss_alpha=0.0" ;;
     DeepSeekV2_AWR)
       echo "" ;;
-    DeepSeekV2_ASAMR)
-      echo "--set model_config.asamr_rho=${ASAMR_RHO:-0.01} --set model_config.asamr_tau=${ASAMR_TAU:-1e-6} --set model_config.asamr_weak_center_mode=${ASAMR_MODE:-tokenwise_top2k}" ;;
-    DeepSeekV2_ASAMWR)
-      # batch-wise 激活专家选择: 用整个 batch 的 selected_experts 激活计数挑弱专家
-      echo "--set model_config.asamr_rho=${ASAMR_RHO:-0.01} --set model_config.asamr_tau=${ASAMR_TAU:-1e-6} --set model_config.asamr_weak_center_mode=${ASAMR_MODE:-activation_count_topk_2k}" ;;
+    DeepSeekV2_ASAMR|DeepSeekV2_ASAMWR)
+      echo "--set model_config.asamr_rho=${ASAMR_RHO:-0.01} --set model_config.asamr_tau=${ASAMR_TAU:-1e-6} --set model_config.asamr_weak_center_mode=${ASAMR_MODE:-batch_accum_top2k}" ;;
     *) echo "" ;;
   esac
 }
@@ -126,6 +122,10 @@ export PYTHONPATH="${PYTHONPATH}:$(pwd):${PROJECT_DIR}"
 
 ensure_custom_code() {
   local dst="$1" src="${PROJECT_DIR}/Model/${ARCH}"
+  if [ "${EVAL_BASE_MODEL:-0}" = "1" ]; then
+    bash "${PROJECT_DIR}/Scripts/restore_official_model_code.sh" "$dst" "$ARCH"
+    return
+  fi
   for f in modeling_deepseek.py configuration_deepseek.py; do
     [ -f "$src/$f" ] && cp -f "$src/$f" "$dst/$f"
   done

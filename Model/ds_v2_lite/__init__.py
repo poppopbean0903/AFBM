@@ -13,7 +13,10 @@ from .configuration_deepseek import (
     DeepseekV2Config_LossFree,
 )
 
-# AFBM (原始算法 - modeling_deepseek.py)
+# AFBM (训练时 runtime patch)
+from .AFBM import MoEGate_AFBM, apply_afbm_to_model
+
+# 基础模型 (官方 MoEGate fp32 + NPU 补丁)
 from .modeling_deepseek import (
     DeepseekV2ForCausalLM,
     DeepseekV2Model,
@@ -81,7 +84,10 @@ __all__ = [
     "DeepseekV2Config_GShard",
     "DeepseekV2Config_STMoE",
     "DeepseekV2Config_LossFree",
-    # AFBM (原始)
+    # AFBM
+    "MoEGate_AFBM",
+    "apply_afbm_to_model",
+    # Base model
     "DeepseekV2ForCausalLM",
     "DeepseekV2Model",
     "DeepseekV2MoE",

@@ -435,8 +435,15 @@ def gen_judgments(
         nltk.download('punkt_tab')
         nltk.download('averaged_perceptron_tagger')
         
-        # Get questions for this category
-        if_questions = list(set([m.question for m in old_instruction_following_matches]))
+        # Get questions for this category (dedupe by question_id; question is an
+        # unhashable dict so set() over dicts raises TypeError).
+        _seen_qids = set()
+        if_questions = []
+        for m in old_instruction_following_matches:
+            _qid = m.question['question_id']
+            if _qid not in _seen_qids:
+                _seen_qids.add(_qid)
+                if_questions.append(m.question)
         task_name = if_questions[0]['task']
 
         for m in model_answers:
@@ -484,29 +491,36 @@ def gen_judgments(
     # Process normal matches if any
     if normal_matches:
         print(f'Processing {len(normal_matches)} normal matches')
-        # Check if any match has task that requires sequential processing
-        has_lcb = any(m.question.get('task') in ['coding_completion', 'LCB_generation'] for m in normal_matches)
-        
-        # Play matches
-        if parallel == 1 or has_lcb:
-            for match in tqdm(normal_matches):
-                # Use question's output file if available
-                question_output_file = match.question.get('_output_file', output_file)
-                results = play_a_match_func(match, output_file=question_output_file, debug=debug)
-        else:
-            def play_a_match_wrapper(match):
-                # Use question's output file if available
-                question_output_file = match.question.get('_output_file', output_file)
-                return play_a_match_func(match, output_file=question_output_file, debug=debug)
+        # LCB/coding_completion need sequential grading, but must NOT force the
+        # entire mixed live_bench batch to serial (otherwise parallel_grading is a no-op).
+        _lcb_tasks = {"coding_completion", "LCB_generation"}
+        lcb_matches = [m for m in normal_matches if m.question.get("task") in _lcb_tasks]
+        other_matches = [m for m in normal_matches if m.question.get("task") not in _lcb_tasks]
 
-            np.random.seed(0)
-            np.random.shuffle(normal_matches)
+        def play_a_match_wrapper(match):
+            question_output_file = match.question.get("_output_file", output_file)
+            return play_a_match_func(match, output_file=question_output_file, debug=debug)
 
-            with ThreadPoolExecutor(parallel) as executor:
-                for match in tqdm(
-                    executor.map(play_a_match_wrapper, normal_matches), total=len(normal_matches)
-                ):
-                    pass
+        if other_matches:
+            if parallel == 1:
+                for match in tqdm(other_matches, desc="grade_non_lcb"):
+                    play_a_match_wrapper(match)
+            else:
+                print(f"Grading {len(other_matches)} non-LCB matches with parallel={parallel}")
+                np.random.seed(0)
+                np.random.shuffle(other_matches)
+                with ThreadPoolExecutor(parallel) as executor:
+                    for _ in tqdm(
+                        executor.map(play_a_match_wrapper, other_matches),
+                        total=len(other_matches),
+                        desc="grade_non_lcb",
+                    ):
+                        pass
+
+        if lcb_matches:
+            print(f"Grading {len(lcb_matches)} LCB/coding matches sequentially")
+            for match in tqdm(lcb_matches, desc="grade_lcb"):
+                play_a_match_wrapper(match)
     
     # De-duplicate and sort all judgment files
     print(f"Reorganizing {len(output_files)} output files")

@@ -58,9 +58,20 @@ from .configuration_deepseek import DeepseekV2Config
 import torch.distributed as dist
 import numpy as np
 
+from transformers.utils import is_torch_npu_available
+
 if is_flash_attn_2_available():
     from flash_attn import flash_attn_func, flash_attn_varlen_func
     from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
+
+elif is_torch_npu_available():
+    from transformers.integrations.npu_flash_attention import (
+        npu_flash_attn_varlen_func as flash_attn_varlen_func,
+        npu_flash_attn_func as flash_attn_func,
+    )
+    from transformers.modeling_flash_attention_utils import _index_first_axis as index_first_axis
+    from transformers.modeling_flash_attention_utils import _pad_input as pad_input
+    from transformers.modeling_flash_attention_utils import _unpad_input as unpad_input
 
 
 # This makes `_prepare_4d_causal_attention_mask` a leaf function in the FX graph.
@@ -82,7 +93,7 @@ def _get_unpad_data(attention_mask):
     indices = torch.nonzero(attention_mask.flatten(), as_tuple=False).flatten()
     max_seqlen_in_batch = seqlens_in_batch.max().item()
     cu_seqlens = F.pad(
-        torch.cumsum(seqlens_in_batch, dim=0, dtype=torch.torch.int32), (1, 0)
+        torch.cumsum(seqlens_in_batch, dim=0, dtype=torch.int32), (1, 0)
     )
     return (
         indices,
@@ -391,8 +402,9 @@ class DeepseekV2MLP(nn.Module):
 
 
 class MoEGate(nn.Module):
-    def __init__(self, config):
+    def __init__(self, config, idx=0):
         super().__init__()
+        self.layer_idx = idx
         self.config = config
         self.top_k = config.num_experts_per_tok
         self.n_routed_experts = config.n_routed_experts
@@ -523,9 +535,10 @@ class DeepseekV2MoE(nn.Module):
     A mixed expert module containing shared experts.
     """
 
-    def __init__(self, config):
+    def __init__(self, config, idx=0):
         super().__init__()
         self.config = config
+        self.layer_idx = idx
         self.num_experts_per_tok = config.num_experts_per_tok
 
         if hasattr(config, "ep_size") and config.ep_size > 1:
@@ -558,7 +571,7 @@ class DeepseekV2MoE(nn.Module):
                     for i in range(config.n_routed_experts)
                 ]
             )
-        self.gate = MoEGate(config)
+        self.gate = MoEGate(config, idx)
         if config.n_shared_experts is not None:
             intermediate_size = config.moe_intermediate_size * config.n_shared_experts
             self.shared_experts = DeepseekV2MLP(
@@ -850,7 +863,7 @@ class DeepseekV2Attention(nn.Module):
                     "for auto-regressive decoding with k/v caching, please make sure to initialize the attention class "
                     "with a layer index."
                 )
-            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
+            kv_seq_len += past_key_value.get_seq_length(self.layer_idx)
         cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)
 
         q_pe, k_pe = apply_rotary_pos_emb(q_pe, k_pe, cos, sin, position_ids)
@@ -879,10 +892,13 @@ class DeepseekV2Attention(nn.Module):
             )
         assert attention_mask is not None
         if attention_mask is not None:
-            if attention_mask.size() != (bsz, 1, q_len, kv_seq_len):
-                raise ValueError(
-                    f"Attention mask should be of size {(bsz, 1, q_len, kv_seq_len)}, but is {attention_mask.size()}"
-                )
+            if attention_mask.size(-1) != kv_seq_len:
+                if attention_mask.size(-1) > kv_seq_len:
+                    attention_mask = attention_mask[..., -kv_seq_len:]
+                else:
+                    attention_mask = torch.nn.functional.pad(
+                        attention_mask, (kv_seq_len - attention_mask.size(-1), 0)
+                    )
             attn_weights = attn_weights + attention_mask
 
         # upcast attention to fp32
@@ -981,7 +997,7 @@ class DeepseekV2FlashAttention2(DeepseekV2Attention):
 
         kv_seq_len = value_states.shape[-2]
         if past_key_value is not None:
-            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)
+            kv_seq_len += past_key_value.get_seq_length(self.layer_idx)
 
         cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)
         q_pe, k_pe = apply_rotary_pos_emb(q_pe, k_pe, cos, sin, position_ids)
@@ -1205,7 +1221,7 @@ class DeepseekV2DecoderLayer(nn.Module):
         )
 
         self.mlp = (
-            DeepseekV2MoE(config)
+            DeepseekV2MoE(config, layer_idx)
             if (
                 config.n_routed_experts is not None
                 and layer_idx >= config.first_k_dense_replace
@@ -1487,7 +1503,7 @@ class DeepseekV2Model(DeepseekV2PreTrainedModel):
             use_legacy_cache = not isinstance(past_key_values, Cache)
             if use_legacy_cache:
                 past_key_values = DynamicCache.from_legacy_cache(past_key_values)
-            past_key_values_length = past_key_values.get_usable_length(seq_length)
+            past_key_values_length = past_key_values.get_seq_length()
 
         if position_ids is None:
             device = input_ids.device if input_ids is not None else inputs_embeds.device
@@ -1724,8 +1740,10 @@ class DeepseekV2ForCausalLM(DeepseekV2PreTrainedModel):
         if past_key_values is not None:
             if isinstance(past_key_values, Cache):
                 cache_length = past_key_values.get_seq_length()
-                past_length = past_key_values.seen_tokens
-                max_cache_length = past_key_values.get_max_length()
+                past_length = cache_length
+                max_cache_length = getattr(past_key_values, "get_max_length", lambda: None)()
+                if max_cache_length is None:
+                    max_cache_length = getattr(self.config, "max_position_embeddings", None)
             else:
                 cache_length = past_length = past_key_values[0][0].shape[2]
                 max_cache_length = None

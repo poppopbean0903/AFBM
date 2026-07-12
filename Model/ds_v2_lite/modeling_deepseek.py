@@ -57,19 +57,18 @@ from transformers.utils.import_utils import is_torch_fx_available
 from .configuration_deepseek import DeepseekV2Config
 import torch.distributed as dist
 import numpy as np
+
 from transformers.utils import is_torch_npu_available
 
-if is_flash_attn_2_available():    
+if is_flash_attn_2_available():
     from flash_attn import flash_attn_func, flash_attn_varlen_func
     from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
 
 elif is_torch_npu_available():
-    # Ascend NPU: flash kernels 用 transformers 自带的 npu wrapper
     from transformers.integrations.npu_flash_attention import (
         npu_flash_attn_varlen_func as flash_attn_varlen_func,
         npu_flash_attn_func as flash_attn_func,
     )
-    # pad/unpad/index 用 transformers 的本地实现
     from transformers.modeling_flash_attention_utils import _index_first_axis as index_first_axis
     from transformers.modeling_flash_attention_utils import _pad_input as pad_input
     from transformers.modeling_flash_attention_utils import _unpad_input as unpad_input
@@ -86,22 +85,6 @@ if is_torch_fx_available():
 
 logger = logging.get_logger(__name__)
 
-time_stamp_path = './timestamp'
-
-try:
-    with open(time_stamp_path, 'r') as f:
-        lines = f.readlines()
-        timestamp = lines[0].strip()
-        logging_dir = lines[1].strip()
-except FileNotFoundError:
-    import datetime as _dt
-    timestamp = _dt.datetime.now().strftime("%Y%m%d%H%M%S")
-    logging_dir = f"./Output/Tensorboard/default/{timestamp}"
-logging_steps=1                   
-step_cnt = 0
-oloss_w = -1
-vloss_w = -1
-
 _CONFIG_FOR_DOC = "DeepseekV2Config"
 
 
@@ -110,7 +93,7 @@ def _get_unpad_data(attention_mask):
     indices = torch.nonzero(attention_mask.flatten(), as_tuple=False).flatten()
     max_seqlen_in_batch = seqlens_in_batch.max().item()
     cu_seqlens = F.pad(
-        torch.cumsum(seqlens_in_batch, dim=0, dtype=torch.torch.int32), (1, 0)
+        torch.cumsum(seqlens_in_batch, dim=0, dtype=torch.int32), (1, 0)
     )
     return (
         indices,
@@ -418,157 +401,101 @@ class DeepseekV2MLP(nn.Module):
         return down_proj
 
 
-from torch.utils.tensorboard import SummaryWriter
 class MoEGate(nn.Module):
-    def __init__(self, config, idx):
+    def __init__(self, config, idx=0):
         super().__init__()
+        self.layer_idx = idx
         self.config = config
         self.top_k = config.num_experts_per_tok
         self.n_routed_experts = config.n_routed_experts
-
+        self.routed_scaling_factor = config.routed_scaling_factor
         self.scoring_func = config.scoring_func
         self.alpha = config.aux_loss_alpha
         self.seq_aux = config.seq_aux
-        self.variance_loss_target = getattr(config, 'variance_loss_weight', 0.01)
-        self.variance_loss_weight = -1
-        self.ortho_loss_target = getattr(config, 'ortho_loss_weight', 0.0001)
-        self.ortho_loss_weight = -1
-        print("------------------variance_loss_target------------------")
-        print(self.variance_loss_target)
-        print("------------------ortho_loss_target------------------")
-        print(self.ortho_loss_target)
-
-        # tensorboard logging
-        self.layer_idx = idx
-        aaa=f'{self.alpha}'.split('.')[0] + f'{self.alpha}'.split('.')[1] if len(f'{self.alpha}'.split('.')) > 1 else f'{self.alpha}'
-        vvv=f'{self.variance_loss_weight}'.split('.')[0] + f'{self.variance_loss_weight}'.split('.')[1] if len(f'{self.variance_loss_weight}'.split('.')) > 1 else f'{self.variance_loss_weight}'
-        ooo=f'{self.ortho_loss_weight}'.split('.')[0] + f'{self.ortho_loss_weight}'.split('.')[1] if len(f'{self.ortho_loss_weight}'.split('.')) > 1 else f'{self.ortho_loss_weight}'
-        # logging_dir='/home/u2022211776/NIPS_new/Output/Tensorboard/deepseek_new_data_3k/deepseek-moe-16b-chat-test/Test_a_'+aaa+'_v_'+vvv+'_o_'+ooo+f'/{timestamp}'      
-        print("logging_dir:", logging_dir)
-        self.writer = SummaryWriter(log_dir=logging_dir)
+        self.topk_method = config.topk_method
+        self.n_group = config.n_group
+        self.topk_group = config.topk_group
 
         # topk selection algorithm
         self.norm_topk_prob = config.norm_topk_prob
         self.gating_dim = config.hidden_size
-        self.weight = nn.Parameter(torch.empty((self.n_routed_experts, self.gating_dim)))
+        # nn.Linear so PEFT can attach LoRA via target_modules=["router_proj"]
+        # (name must not be "proj" — that would also match q_proj/gate_proj/...)
+        self.router_proj = nn.Linear(
+            self.gating_dim, self.n_routed_experts, bias=False
+        )
         self.reset_parameters()
+        self._register_load_state_dict_pre_hook(self._remap_legacy_gate_weight)
+
+    @property
+    def weight(self):
+        """Compat: pretrained / algo code still use gate.weight ([E, D])."""
+        return self.router_proj.weight
+
+    @staticmethod
+    def _remap_legacy_gate_weight(
+        state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs
+    ):
+        old_key = prefix + "weight"
+        new_key = prefix + "router_proj.weight"
+        if old_key in state_dict and new_key not in state_dict:
+            state_dict[new_key] = state_dict.pop(old_key)
 
     def reset_parameters(self) -> None:
         import torch.nn.init as init
-        init.kaiming_uniform_(self.weight, a=math.sqrt(5))
-    
-    def compute_ortho_loss(self, expert_outputs):
-        """
-        Compute orthogonality loss for expert outputs
-        Args:
-            expert_outputs: [batch*seq_len, top_k, hidden_dim]
-        Returns:
-            ortho_loss: scalar tensor
-        """
-        total_loss = 0.0
-        for i in range(self.top_k):
-            # Select all experts except the i-th one
-            other_experts = torch.cat([expert_outputs[:, :i], expert_outputs[:, i+1:]], dim=1)
-            
-            # Compute orthogonal basis for other experts (Gram-Schmidt)
-            u = []  # will store orthogonal basis
-            for j in range(other_experts.size(1)):
-                v = other_experts[:, j]
-                for u_vec in u:
-                    proj = (u_vec * v).sum(dim=-1, keepdim=True) * u_vec
-                    v = v - proj
-                v_norm = torch.norm(v, dim=-1, keepdim=True)
-                v = v / (v_norm + 1e-6)
-                u.append(v)
-            
-            # Compute projection of current expert on this basis
-            current_expert = expert_outputs[:, i]
-            proj_loss = 0.0
-            for u_vec in u:
-                proj = (u_vec * current_expert).sum(dim=-1, keepdim=True) * u_vec
-                proj_loss = proj_loss + torch.sum(proj**2)
-            
-            total_loss = total_loss + proj_loss
-        
-        return total_loss / (self.top_k * expert_outputs.size(0))
-    
-    def compute_weight(self, hidden_states):
-        """
-        Compute the weight of the gating function based on the hidden states.
-        Args:
-            hidden_states: [batch_size, seq_len, hidden_dim]
-        Returns:
-            None
-        """
-        global oloss_w, vloss_w
-        
-        if oloss_w == -1 and vloss_w == -1:
-            with torch.no_grad():
-                # Compute orthogonality loss
-                expert_outputs = self.weight.unsqueeze(0).expand(hidden_states.size(0), -1, -1)
-                ortho_loss = self.compute_ortho_loss(expert_outputs)
 
-                # Compute variance loss (consistent with forward)
-                logits = F.linear(hidden_states.view(-1, hidden_states.size(-1)), self.weight, None)
-                scores = logits.softmax(dim=-1)
-                variance_loss = torch.var(scores, dim=-1).mean()
-                variance_loss_weight = self.variance_loss_target / (variance_loss)
+        init.kaiming_uniform_(self.router_proj.weight, a=math.sqrt(5))
 
-                if self.ortho_loss_weight != 0:
-                    ortho_loss_weight = self.ortho_loss_target / (ortho_loss)
-                    ortho_loss_weight = 10 ** torch.round(torch.log10(ortho_loss_weight))
-                else:
-                    ortho_loss_weight = 0
-
-                if self.variance_loss_target != 0:
-                    variance_loss_weight = self.variance_loss_target / (variance_loss)
-                    variance_loss_weight = 10 ** torch.round(torch.log10(variance_loss_weight))
-                else:
-                    variance_loss_weight = 0
-
-                # Update weights
-                self.ortho_loss_weight = ortho_loss_weight
-                self.variance_loss_weight = variance_loss_weight
-                oloss_w = ortho_loss_weight
-                vloss_w = variance_loss_weight
-
-        else:
-            # Use the pre-defined weights
-            self.ortho_loss_weight = oloss_w
-            self.variance_loss_weight = vloss_w
-
-
-    def forward(self, hidden_states, step=None):
-        global step_cnt
+    def forward(self, hidden_states):
         bsz, seq_len, h = hidden_states.shape
-
-        if self.variance_loss_weight == -1 and self.ortho_loss_weight == -1:
-            self.compute_weight(hidden_states)
-        
         ### compute gating score
         hidden_states = hidden_states.view(-1, h)
-        logits = F.linear(hidden_states, self.weight, None)
-        
-        # Variance loss (before topk)
-        if self.scoring_func == 'softmax':
-            scores = logits.softmax(dim=-1)
-            device = scores.device
-            variance_loss_value = torch.var(scores, dim=-1).mean()
-            if self.variance_loss_weight==0:
-                variance_loss = torch.var(scores, dim=-1).mean() * self.variance_loss_weight
-            else:
-                variance_loss = torch.var(scores, dim=-1).mean() * self.variance_loss_weight.to(device)
+        logits = F.linear(
+            hidden_states.type(torch.float32),
+            self.router_proj.weight.type(torch.float32),
+            None,
+        )
+        if self.scoring_func == "softmax":
+            scores = logits.softmax(dim=-1, dtype=torch.float32)
         else:
-            raise NotImplementedError(f'insupportable scoring function for MoE gating: {self.scoring_func}')
-        
+            raise NotImplementedError(
+                f"insupportable scoring function for MoE gating: {self.scoring_func}"
+            )
+
         ### select top-k experts
-        topk_weight, topk_idx = torch.topk(scores, k=self.top_k, dim=-1, sorted=False)
-        
+        if self.topk_method == "greedy":
+            topk_weight, topk_idx = torch.topk(
+                scores, k=self.top_k, dim=-1, sorted=False
+            )
+        elif self.topk_method == "group_limited_greedy":
+            group_scores = (
+                scores.view(bsz * seq_len, self.n_group, -1).max(dim=-1).values
+            )  # [n, n_group]
+            group_idx = torch.topk(
+                group_scores, k=self.topk_group, dim=-1, sorted=False
+            )[
+                1
+            ]  # [n, top_k_group]
+            group_mask = torch.zeros_like(group_scores)  # [n, n_group]
+            group_mask.scatter_(1, group_idx, 1)  # [n, n_group]
+            score_mask = (
+                group_mask.unsqueeze(-1)
+                .expand(
+                    bsz * seq_len, self.n_group, self.n_routed_experts // self.n_group
+                )
+                .reshape(bsz * seq_len, -1)
+            )  # [n, e]
+            tmp_scores = scores.masked_fill(~score_mask.bool(), 0.0)  # [n, e]
+            topk_weight, topk_idx = torch.topk(
+                tmp_scores, k=self.top_k, dim=-1, sorted=False
+            )
+
         ### norm gate to sum 1
         if self.top_k > 1 and self.norm_topk_prob:
             denominator = topk_weight.sum(dim=-1, keepdim=True) + 1e-20
             topk_weight = topk_weight / denominator
-
+        else:
+            topk_weight = topk_weight * self.routed_scaling_factor
         ### expert-level computation auxiliary loss
         if self.training and self.alpha > 0.0:
             scores_for_aux = scores
@@ -577,54 +504,36 @@ class MoEGate(nn.Module):
             topk_idx_for_aux_loss = topk_idx.view(bsz, -1)
             if self.seq_aux:
                 scores_for_seq_aux = scores_for_aux.view(bsz, seq_len, -1)
-                ce = torch.zeros(bsz, self.n_routed_experts, device=hidden_states.device)
-                ce.scatter_add_(1, topk_idx_for_aux_loss, torch.ones(bsz, seq_len * aux_topk, device=hidden_states.device)).div_(seq_len * aux_topk / self.n_routed_experts)
-                aux_loss = (ce * scores_for_seq_aux.mean(dim=1)).sum(dim=1).mean() * self.alpha
+                ce = torch.zeros(
+                    bsz, self.n_routed_experts, device=hidden_states.device
+                )
+                ce.scatter_add_(
+                    1,
+                    topk_idx_for_aux_loss,
+                    torch.ones(bsz, seq_len * aux_topk, device=hidden_states.device),
+                ).div_(seq_len * aux_topk / self.n_routed_experts)
+                aux_loss = (ce * scores_for_seq_aux.mean(dim=1)).sum(
+                    dim=1
+                ).mean() * self.alpha
             else:
-                mask_ce = F.one_hot(topk_idx_for_aux_loss.view(-1), num_classes=self.n_routed_experts)
+                mask_ce = F.one_hot(
+                    topk_idx_for_aux_loss.view(-1), num_classes=self.n_routed_experts
+                )
                 ce = mask_ce.float().mean(0)
                 Pi = scores_for_aux.mean(0)
                 fi = ce * self.n_routed_experts
                 aux_loss = (Pi * fi).sum() * self.alpha
         else:
-            aux_loss = torch.tensor(0.0, device=hidden_states.device)
+            aux_loss = None
+        return topk_idx, topk_weight, aux_loss
 
-        # Orthogonality loss (will be computed in DeepseekMoE after getting expert outputs)
-        ortho_loss = torch.tensor(0.0, device=hidden_states.device)
 
-        # Combine all losses
-        total_loss = aux_loss - variance_loss + ortho_loss
-
-        # Log losses to TensorBoard
-        if self.training and self.layer_idx == 1:
-            step_cnt += 1
-        if step_cnt % logging_steps == 0 and self.training:    
-            self.writer.add_scalar(f"Loss/aux_loss/MoElayer_{self.layer_idx}", aux_loss.item() , step_cnt)
-            self.writer.add_scalar(f"Variance/MoElayer_{self.layer_idx}", variance_loss_value.item(), step_cnt)
-            # self.writer.add_scalar(f"Loss/ortho_loss/MoElayer_{self.layer_idx}", ortho_loss.item(), step_cnt)
-            # self.writer.add_scalar(f"Loss/total_loss/MoElayer_{self.layer_idx}", total_loss.item(), step_cnt)
-        # MaxVloglobal
-        if self.training and self.alpha > 0.0:
-            with torch.no_grad():
-                total_tokens = bsz * seq_len
-                ideal_load = self.top_k * total_tokens / self.n_routed_experts  
-                
-                assigned_expert_idx = topk_idx.view(-1)  # shape: [total_tokens * top_k]
-                load_count = torch.bincount(assigned_expert_idx, minlength=self.n_routed_experts).float()
-
-                diff = torch.abs(load_count - ideal_load)
-                max_diff = diff.max()
-                maxvloglobal = (max_diff / ideal_load).item()
-
-                if step_cnt % logging_steps == 0:
-                    self.writer.add_scalar(f"Gating/MaxVloglobal/MoElayer_{self.layer_idx}", maxvloglobal, step_cnt)
-
-        return topk_idx, topk_weight, total_loss
 class AddAuxiliaryLoss(torch.autograd.Function):
     """
-    The trick function of adding auxiliary (aux) loss, 
+    The trick function of adding auxiliary (aux) loss,
     which includes the gradient of the aux loss during backpropagation.
     """
+
     @staticmethod
     def forward(ctx, x, loss):
         assert loss.numel() == 1
@@ -645,9 +554,10 @@ class DeepseekV2MoE(nn.Module):
     A mixed expert module containing shared experts.
     """
 
-    def __init__(self, config, idx):
+    def __init__(self, config, idx=0):
         super().__init__()
         self.config = config
+        self.layer_idx = idx
         self.num_experts_per_tok = config.num_experts_per_tok
 
         if hasattr(config, "ep_size") and config.ep_size > 1:
@@ -681,7 +591,6 @@ class DeepseekV2MoE(nn.Module):
                 ]
             )
         self.gate = MoEGate(config, idx)
-        self.layer_idx = idx
         if config.n_shared_experts is not None:
             intermediate_size = config.moe_intermediate_size * config.n_shared_experts
             self.shared_experts = DeepseekV2MLP(
@@ -691,42 +600,24 @@ class DeepseekV2MoE(nn.Module):
     def forward(self, hidden_states):
         identity = hidden_states
         orig_shape = hidden_states.shape
-        topk_idx, topk_weight, gate_loss = self.gate(hidden_states)
+        topk_idx, topk_weight, aux_loss = self.gate(hidden_states)
         hidden_states = hidden_states.view(-1, hidden_states.shape[-1])
         flat_topk_idx = topk_idx.view(-1)
         if self.training:
-            hidden_states = hidden_states.repeat_interleave(self.num_experts_per_tok, dim=0)
+            hidden_states = hidden_states.repeat_interleave(
+                self.num_experts_per_tok, dim=0
+            )
             y = torch.empty_like(hidden_states)
-            expert_outputs = []
             for i, expert in enumerate(self.experts):
-                mask = flat_topk_idx == i
-                if mask.any():
-                    expert_out = expert(hidden_states[mask])
-                    y[mask] = expert_out
-                    expert_outputs.append(expert_out)
-            
-            # Compute orthogonality loss
-            if len(expert_outputs) > 1:
-                # Stack all expert outputs [num_tokens*top_k, hidden_dim]
-                stacked_outputs = torch.cat(expert_outputs, dim=0)
-                # Reshape to [num_tokens, top_k, hidden_dim]
-                expert_outputs_reshaped = stacked_outputs.view(-1, self.num_experts_per_tok, stacked_outputs.size(-1))
-                ortho_loss_value = self.gate.compute_ortho_loss(expert_outputs_reshaped)
-                device = ortho_loss_value.device
-                ortho_loss = ortho_loss_value * self.gate.ortho_loss_weight.to(device)
-                gate_loss = gate_loss + ortho_loss
-                self.gate.writer.add_scalar(f"Loss/ortho/MoElayer_{self.gate.layer_idx}", ortho_loss_value.item() , step_cnt)
-                self.gate.writer.add_scalar(f"Loss/gate_loss/MoElayer_{self.gate.layer_idx}", gate_loss.item(), step_cnt)
-            
+                y[flat_topk_idx == i] = expert(hidden_states[flat_topk_idx == i])
             y = (y.view(*topk_weight.shape, -1) * topk_weight.unsqueeze(-1)).sum(dim=1)
-            y = y.view(*orig_shape)
-            y = AddAuxiliaryLoss.apply(y, gate_loss)
+            y = y.to(hidden_states.dtype).view(*orig_shape)
+            y = AddAuxiliaryLoss.apply(y, aux_loss)
         else:
             y = self.moe_infer(hidden_states, topk_idx, topk_weight).view(*orig_shape)
         if self.config.n_shared_experts is not None:
             y = y + self.shared_experts(identity)
         return y
-
 
     @torch.no_grad()
     def moe_infer(self, x, topk_ids, topk_weight):
@@ -1866,7 +1757,9 @@ class DeepseekV2ForCausalLM(DeepseekV2PreTrainedModel):
             if isinstance(past_key_values, Cache):
                 cache_length = past_key_values.get_seq_length()
                 past_length = cache_length
-                max_cache_length = 10000
+                max_cache_length = getattr(past_key_values, "get_max_length", lambda: None)()
+                if max_cache_length is None:
+                    max_cache_length = getattr(self.config, "max_position_embeddings", None)
             else:
                 cache_length = past_length = past_key_values[0][0].shape[2]
                 max_cache_length = None

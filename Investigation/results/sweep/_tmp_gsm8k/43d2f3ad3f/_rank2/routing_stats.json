@@ -1,0 +1,9 @@
+{
+  "route_topk_overlap": 0.14183071299218808,
+  "expert_load_entropy": 3.7865645829729733,
+  "active_expert_count": 64,
+  "signal_mean": 0.06797005932121877,
+  "signal_var": 0.001747800976558586,
+  "runtime_sec": 1941.5583718791604,
+  "n_routing_tokens": 73790
+}

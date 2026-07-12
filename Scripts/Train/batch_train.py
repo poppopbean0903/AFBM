@@ -44,7 +44,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.join(SCRIPT_DIR, "../..")
 sys.path.insert(0, PROJECT_ROOT)
 
-# ---------- 分布式初始化 (必须在 TrainingArguments 之前) ----------
+# ---------- 分布式初始化 (必须在 TrainingArguments 之前; 仅 main 调用) ----------
 def _init_dist_npu():
     """NPU distributed init: hccl backend, no device_id (avoids PyTorch cuda-only check)."""
     rank = int(os.environ.get('RANK', 0))
@@ -59,9 +59,8 @@ def _init_dist_npu():
             world_size=world_size,
             timeout=datetime.timedelta(seconds=1800),
         )
+    # With ASCEND_RT_VISIBLE_DEVICES set, use remapped local_rank (0..N-1).
     torch.npu.set_device(local_rank)
-
-_init_dist_npu()
 
 from transformers import (
     AutoTokenizer,
@@ -102,8 +101,8 @@ def parse_args():
     parser.add_argument("--max_length", type=int, default=512)
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--batch_size", type=int, default=18)
-    parser.add_argument("--data_source", type=str, choices=["json", "hf"], default="json",
-                        help="json: load from exported JSONL; hf: load from local HF cache")
+    parser.add_argument("--data_source", type=str, choices=["json", "hf", "mixed"], default="json",
+                        help="json: exported JSONL; hf: local HF cache; mixed: mixed_dataset mixtures")
     parser.add_argument("--datasets", type=str, default="flan,numina,glue",
                         help="Comma-separated: flan,numina,glue (or subset)")
     
@@ -232,6 +231,44 @@ def _resolve_model_path(cfg):
     return os.path.join(MODEL_CKPT_ROOT, ckpt_name)
 
 
+def _load_legacy_gate_weights(model, model_path: str) -> int:
+    """Copy checkpoint `mlp.gate.weight` -> `gate.router_proj.weight` when remap hook was skipped."""
+    import glob
+    from safetensors import safe_open
+
+    fixed = 0
+    shard_paths = sorted(glob.glob(os.path.join(model_path, "*.safetensors")))
+    if not shard_paths:
+        return 0
+    # build map of needed keys
+    needed = {}
+    for layer_idx, moe in enumerate(getattr(getattr(model, "model", model), "layers", [])):
+        mlp = getattr(moe, "mlp", None)
+        if mlp is None or not hasattr(mlp, "gate"):
+            continue
+        gate = mlp.gate
+        if not hasattr(gate, "router_proj"):
+            continue
+        key = f"model.layers.{layer_idx}.mlp.gate.weight"
+        needed[key] = gate.router_proj.weight
+
+    if not needed:
+        return 0
+
+    for sp in shard_paths:
+        with safe_open(sp, framework="pt", device="cpu") as f:
+            for key in list(needed.keys()):
+                if key in f.keys():
+                    tensor = f.get_tensor(key)
+                    with torch.no_grad():
+                        needed[key].copy_(tensor.to(dtype=needed[key].dtype))
+                    del needed[key]
+                    fixed += 1
+        if not needed:
+            break
+    return fixed
+
+
 def get_model_and_tokenizer(cfg):
     """
     根据配置加载模型和 tokenizer
@@ -258,9 +295,13 @@ def get_model_and_tokenizer(cfg):
         torch_dtype=torch.bfloat16,
         low_cpu_mem_usage=True,
     )
+    n_fixed = _load_legacy_gate_weights(model, model_path)
+    if n_fixed:
+        rprint(f"[Model] remapped {n_fixed} legacy gate.weight -> router_proj.weight")
     if not _ZERO3_INIT_ACTIVE:
         model = model.cpu()
-    torch.npu.empty_cache()
+    if hasattr(torch, "npu") and torch.npu.is_available():
+        torch.npu.empty_cache()
     rprint(f"[Model] architecture={architecture}, loaded pretrained from: {model_path}")
     
     # 如果指定了自定义模型类型，替换 MoE 相关组件
@@ -271,14 +312,33 @@ def get_model_and_tokenizer(cfg):
     return model, tokenizer
 
 
+def _add_afbm_to_model(model, architecture="ds_v2_lite", model_config=None):
+    apply_afbm_to_model = _import_algo_attr(architecture, "AFBM", "apply_afbm_to_model")
+    model_config = model_config or {}
+    variance_target = model_config.get("variance_loss_weight", 0.001)
+    ortho_target = model_config.get("ortho_loss_weight", 0.001)
+    apply_afbm_to_model(model, variance_target, ortho_target)
+
+
 def apply_custom_routing(model, model_type, model_config, architecture="ds_v2_lite"):
     """
     将自定义路由逻辑应用到已加载的模型
     通过 monkey-patch MoE 层的 forward/gate 来实现不同路由算法
+
+    重建路由 (reconstruction router) 作为与损失算法正交的插件:
+    - model_type 以 `_Recon` 结尾 (如 DeepSeekV2_AuxLoss_Recon), 或
+    - model_config.router_mode == "reconstruction"
+    先按 base 损失算法打补丁, 再叠加重建路由。
     """
+    recon_on = False
+    if model_type and model_type.endswith("_Recon"):
+        recon_on = True
+        model_type = model_type[: -len("_Recon")]
+    if model_config.get("router_mode") == "reconstruction":
+        recon_on = True
+
     if model_type == "DeepSeekV2_AFBM":
-        model.config.variance_loss_weight = model_config.get("variance_loss_weight", 0.01)
-        model.config.ortho_loss_weight = model_config.get("ortho_loss_weight", 0.0001)
+        _add_afbm_to_model(model, architecture, model_config)
         rprint(f"  - variance_loss_weight: {model.config.variance_loss_weight}")
         rprint(f"  - ortho_loss_weight: {model.config.ortho_loss_weight}")
         
@@ -286,7 +346,7 @@ def apply_custom_routing(model, model_type, model_config, architecture="ds_v2_li
         model.config.asamr_enabled = model_config.get("asamr_enabled", True)
         model.config.asamr_rho = model_config.get("asamr_rho", 0.01)
         model.config.asamr_tau = model_config.get("asamr_tau", 1e-6)
-        model.config.asamr_weak_center_mode = model_config.get("asamr_weak_center_mode", "tokenwise_top2k")
+        model.config.asamr_weak_center_mode = model_config.get("asamr_weak_center_mode", "batch_accum_top2k")
         model.config.asamr_activation_n = model_config.get("asamr_activation_n", None)
         model.config.asamr_activation_m = model_config.get("asamr_activation_m", None)
         rprint(f"  - asamr_enabled: {model.config.asamr_enabled}")
@@ -304,7 +364,7 @@ def apply_custom_routing(model, model_type, model_config, architecture="ds_v2_li
         model.config.asamr_enabled = model_config.get("asamr_enabled", True)
         model.config.asamr_rho = model_config.get("asamr_rho", 0.01)
         model.config.asamr_tau = model_config.get("asamr_tau", 1e-6)
-        model.config.asamr_weak_center_mode = model_config.get("asamr_weak_center_mode", "tokenwise_top2k")
+        model.config.asamr_weak_center_mode = model_config.get("asamr_weak_center_mode", "batch_accum_top2k")
         model.config.asamr_activation_n = model_config.get("asamr_activation_n", None)
         model.config.asamr_activation_m = model_config.get("asamr_activation_m", None)
         _set_awr_config_defaults(model.config, model_config)
@@ -313,14 +373,14 @@ def apply_custom_routing(model, model_type, model_config, architecture="ds_v2_li
         _add_asamwr_to_model(model, architecture)
 
     elif model_type == "DeepSeekV2_AuxLoss":
-        model.config.aux_loss_alpha = model_config.get("aux_loss_alpha", 0.01)
+        model.config.aux_loss_alpha = model_config.get("aux_loss_alpha", 0.001)
         model.config.seq_aux = model_config.get("seq_aux", True)
         rprint(f"  - aux_loss_alpha: {model.config.aux_loss_alpha}")
         rprint(f"  - seq_aux: {model.config.seq_aux}")
         _add_auxloss_to_model(model)
 
     elif model_type == "DeepSeekV2_GShard":
-        model.config.aux_loss_alpha = model_config.get("aux_loss_alpha", 0.01)
+        model.config.aux_loss_alpha = model_config.get("aux_loss_alpha", 0.001)
         model.config.capacity_factor = model_config.get("capacity_factor", 1.25)
         model.config.second_expert_policy = model_config.get("second_expert_policy", "sampling")
         model.config.drop_tokens = model_config.get("drop_tokens", True)
@@ -344,6 +404,13 @@ def apply_custom_routing(model, model_type, model_config, architecture="ds_v2_li
         rprint(f"  - lfb_update_rate: {model.config.lfb_update_rate}")
         rprint(f"  - lfb_update_rule: {model.config.lfb_update_rule}")
         _add_lossfree_to_model(model)
+
+    if recon_on:
+        _set_recon_config_defaults(model.config, model_config)
+        _add_recon_router_to_model(model, architecture)
+        rprint(f"  - router_mode: reconstruction "
+               f"(prototype={model.config.recon_prototype}, candidate={model.config.recon_candidate}, "
+               f"topm={model.config.recon_topm}, ridge={model.config.recon_ridge})")
 
     return model
 
@@ -477,11 +544,15 @@ def _auxloss_moe_forward(self, hidden_states):
     bsz, seq_len, h = hidden_states.shape
     h_flat = hidden_states.view(-1, h)
 
-    logits = F.linear(h_flat, self.gate.weight, None)
-    scores = logits.softmax(dim=-1)
-    topk_weight, topk_idx = torch.topk(scores, k=self._lb_top_k, dim=-1, sorted=False)
-    if self._lb_top_k > 1 and self.gate.norm_topk_prob:
-        topk_weight = topk_weight / (topk_weight.sum(dim=-1, keepdim=True) + 1e-20)
+    if getattr(self, "_router_mode", "topk_alignment") == "reconstruction":
+        from Model.ds_v2_lite.recon_router import route_reconstruction
+        topk_idx, topk_weight, scores, logits = route_reconstruction(self, h_flat)
+    else:
+        logits = F.linear(h_flat, self.gate.weight, None)
+        scores = logits.softmax(dim=-1)
+        topk_weight, topk_idx = torch.topk(scores, k=self._lb_top_k, dim=-1, sorted=False)
+        if self._lb_top_k > 1 and self.gate.norm_topk_prob:
+            topk_weight = topk_weight / (topk_weight.sum(dim=-1, keepdim=True) + 1e-20)
 
     if self.training and self._lb_alpha > 0.0:
         aux_loss = _switch_aux_loss(scores, topk_idx, bsz, seq_len, self._lb_alpha,
@@ -543,14 +614,17 @@ def _lossfree_moe_forward(self, hidden_states):
     h = hidden_states.shape[-1]
     h_flat = hidden_states.view(-1, h)
 
-    logits = F.linear(h_flat, self.gate.weight, None)
-    scores = logits.softmax(dim=-1)
-
-    biased_scores = scores + self._lfb_bias.unsqueeze(0).to(scores.dtype)
-    _, topk_idx = torch.topk(biased_scores, k=self._lb_top_k, dim=-1, sorted=False)
-    topk_weight = torch.gather(scores, dim=-1, index=topk_idx)
-    if self._lb_top_k > 1 and self.gate.norm_topk_prob:
-        topk_weight = topk_weight / (topk_weight.sum(dim=-1, keepdim=True) + 1e-20)
+    if getattr(self, "_router_mode", "topk_alignment") == "reconstruction":
+        from Model.ds_v2_lite.recon_router import route_reconstruction
+        topk_idx, topk_weight, scores, logits = route_reconstruction(self, h_flat)
+    else:
+        logits = F.linear(h_flat, self.gate.weight, None)
+        scores = logits.softmax(dim=-1)
+        biased_scores = scores + self._lfb_bias.unsqueeze(0).to(scores.dtype)
+        _, topk_idx = torch.topk(biased_scores, k=self._lb_top_k, dim=-1, sorted=False)
+        topk_weight = torch.gather(scores, dim=-1, index=topk_idx)
+        if self._lb_top_k > 1 and self.gate.norm_topk_prob:
+            topk_weight = topk_weight / (topk_weight.sum(dim=-1, keepdim=True) + 1e-20)
 
     if self.training and self._lfb_rate > 0.0:
         with torch.no_grad():
@@ -606,6 +680,7 @@ def _set_lb_common(moe, config):
     moe._lb_n_experts = config.n_routed_experts
     moe._lb_alpha = getattr(config, 'aux_loss_alpha', 0.0)
     moe._lb_seq_aux = getattr(config, 'seq_aux', True)
+    moe._router_mode = getattr(config, 'router_mode', 'topk_alignment')
 
 
 def _add_auxloss_to_model(model):
@@ -643,6 +718,52 @@ def _add_gshard_to_model(model):
         moe._gshard_policy = model.config.second_expert_policy
         moe._gshard_drop = model.config.drop_tokens
         moe.forward = types.MethodType(_gshard_moe_forward, moe)
+
+
+def _set_recon_config_defaults(config, model_config):
+    """重建路由所需的 config 属性 (可插拔, 与损失算法正交)。"""
+    config.router_mode = "reconstruction"
+    config.recon_prototype = model_config.get("recon_prototype", "rv_trained")  # rv_trained | batch_pf
+    config.recon_candidate = model_config.get("recon_candidate", "all")          # all | router_topm
+    config.recon_topm = model_config.get("recon_topm", 16)
+    config.recon_ridge = model_config.get("recon_ridge", 1e-4)
+    config.recon_pf_ema = model_config.get("recon_pf_ema", 0.99)
+
+
+def _add_recon_router_to_model(model, architecture="ds_v2_lite"):
+    """把重建路由挂到已应用损失算法的 MoE 层上; 损失 forward 按 _router_mode 分支。"""
+    cfg = model.config
+    E = cfg.n_routed_experts
+    D = cfg.hidden_size
+    for _, moe in _iter_moe_layers(model):
+        moe._router_mode = "reconstruction"
+        moe._recon_prototype = getattr(cfg, "recon_prototype", "rv_trained")
+        moe._recon_candidate = getattr(cfg, "recon_candidate", "all")
+        moe._recon_topm = getattr(cfg, "recon_topm", 16)
+        moe._recon_ridge = getattr(cfg, "recon_ridge", 1e-4)
+        moe._recon_ema = getattr(cfg, "recon_pf_ema", 0.99)
+        if moe._recon_prototype == "batch_pf" and not hasattr(moe, "_pf"):
+            device = next(moe.parameters()).device
+            moe.register_buffer("_pf", torch.zeros(E, D, device=device))
+            moe.register_buffer("_pf_inited", torch.zeros(1, dtype=torch.bool, device=device))
+
+
+def _unfreeze_recon_router_params(model):
+    """LoRA (PEFT) 会冻结非 LoRA 参数; rv_trained 变体需重新解冻路由 prototype。"""
+    n = 0
+    for m in model.modules():
+        if getattr(m, "_router_mode", None) == "reconstruction" \
+                and getattr(m, "_recon_prototype", "rv_trained") == "rv_trained" \
+                and hasattr(m, "gate"):
+            w = getattr(m.gate, "weight", None)
+            if w is None and hasattr(m.gate, "router_proj"):
+                w = m.gate.router_proj.weight
+            if w is not None:
+                w.requires_grad_(True)
+                n += 1
+    if n:
+        rprint(f"[Recon] unfroze {n} router prototype matrices (rv_trained)")
+    return n
 
 
 def _add_asamr_to_model(model, architecture="ds_v2_lite"):
@@ -984,45 +1105,78 @@ def load_data_from_hf(datasets_list, tokenizer, max_length):
     return concatenate_datasets(datasets_to_merge)
 
 
+def load_data_from_mixed(dc, tokenizer, max_length):
+    """从 mixed_dataset mixtures 加载 canonical JSONL"""
+    from load_mixed_dataset import load_mixed_dataset
+
+    mixture = dc.get("mixture") or dc.get("mixture_path")
+    if not mixture:
+        raise ValueError("data_config.mixture is required when data_source=mixed")
+    max_samples = dc.get("max_samples")
+    num_proc = int(dc.get("num_proc", 4))
+    return load_mixed_dataset(
+        mixture,
+        tokenizer,
+        max_length=max_length,
+        num_proc=num_proc,
+        max_samples=max_samples,
+    )
+
+
 class TrainerWithASAMR(Trainer):
-    """支持 ASAMR 参数恢复的 Trainer"""
-    
-    def __init__(self, model_type=None, **kwargs):
+    """ASAMR restore + MoE metrics logging."""
+
+    def __init__(self, model_type=None, moe_logger=None, **kwargs):
         super().__init__(**kwargs)
         self.model_type = model_type
         self._needs_restore = model_type in ["DeepSeekV2_ASAMR", "DeepSeekV2_ASAMWR"]
-    
+        self.moe_logger = moe_logger
+
     def training_step(self, model, inputs, num_items_in_batch=None):
-        """Override to add ASAMR restore after backward"""
         loss = super().training_step(model, inputs, num_items_in_batch)
-        
-        # ASAMR/ASAMWR: backward 后恢复参数
+
         if self._needs_restore:
             self._restore_asamr_params(model)
-        
+
+        if self.moe_logger is not None and self.is_world_process_zero:
+            step = int(self.state.global_step)
+            # AFBM loss scalars if present
+            loss_scalars = {}
+            try:
+                from Model._algorithms.moe_metrics import iter_moe_layers, collect_router_stats
+
+                for _, moe in iter_moe_layers(model):
+                    gate = getattr(moe, "gate", None)
+                    sc = getattr(gate, "_last_loss_scalars", None) if gate is not None else None
+                    if sc:
+                        for k, v in sc.items():
+                            loss_scalars[k] = v
+                        break
+                self.moe_logger.update_from_model(model)
+                if loss_scalars:
+                    self.moe_logger.log_losses(step, loss_scalars)
+                self.moe_logger.maybe_log_light(step)
+            except Exception as e:
+                if step <= 1 or step % 200 == 0:
+                    rprint(f"[MoEMetrics] skip step={step}: {e}")
+
         return loss
-    
+
     def _restore_asamr_params(self, model):
         """恢复 ASAMR 扰动的参数"""
-        # 获取原始模型（可能被 DDP 或 PEFT 包装）
         base_model = model
-        
-        # 解包 DDP
+
         if hasattr(base_model, 'module'):
             base_model = base_model.module
-        
-        # 解包 PEFT
+
         if hasattr(base_model, 'base_model'):
             base_model = base_model.base_model
         if hasattr(base_model, 'model') and hasattr(base_model.model, 'model'):
-            # PEFT 包装后的结构: PeftModel -> base_model -> model
             base_model = base_model.model
-        
-        # 调用恢复方法
+
         if hasattr(base_model, 'restore_asamr_params'):
             base_model.restore_asamr_params()
         else:
-            # 手动遍历恢复
             model_core = base_model.model if hasattr(base_model, 'model') else base_model
             if hasattr(model_core, 'layers'):
                 for layer in model_core.layers:
@@ -1100,6 +1254,8 @@ _ALGO_TAGS = {
     "deepseekv2_gshard": "gshard",
     "deepseekv2_stmoe": "stmoe",
     "deepseekv2_lossfree": "lossfree",
+    "deepseekv2_auxloss_recon": "auxloss_recon",
+    "deepseekv2_lossfree_recon": "lossfree_recon",
 }
 
 
@@ -1107,6 +1263,51 @@ def _algo_tag(model_type) -> str:
     if not model_type:
         return "sft"
     return _ALGO_TAGS.get(str(model_type).lower(), _sanitize_run_name(model_type))
+
+
+def _short_model_tag(architecture: str) -> str:
+    mapping = {
+        "ds_v2_lite": "dsv2lite",
+        "ds": "ds16b",
+        "kimi": "moon16b",
+        "DeepSeek-V2-Lite": "dsv2lite",
+        "DeepSeek-MoE-16B": "ds16b",
+        "Moonlight-16B-A3B": "moon16b",
+    }
+    return mapping.get(architecture, _sanitize_run_name(architecture)[:12])
+
+
+def _build_hparams_tag(cfg) -> str:
+    tc = cfg.get("training_config", {})
+    lc = cfg.get("lora_config", {})
+    lr = tc.get("lr", 5e-5)
+    # prefer env GLOBAL_BATCH if set (train_dist), else per-device * ga approx
+    gbs = os.environ.get("GLOBAL_BATCH")
+    if gbs is None:
+        bs = int(tc.get("batch_size", tc.get("per_device_train_batch_size", 1)))
+        ga = int(tc.get("gradient_accumulate_steps", 1))
+        world = int(os.environ.get("WORLD_SIZE", "1"))
+        gbs = str(bs * ga * world)
+    ga = tc.get("gradient_accumulate_steps", 1)
+    epochs = tc.get("epochs", 1)
+    max_steps = tc.get("max_steps", -1)
+    max_len = tc.get("max_length", 512)
+    lora_r = lc.get("r", 8)
+    lora_alpha = lc.get("lora_alpha", 32)
+    if max_steps is None or int(max_steps) < 0:
+        return f"lr{_fmt_lr(lr)}_gbs{gbs}_ga{ga}_ep{epochs}_len{max_len}_r{lora_r}_a{lora_alpha}"
+    return f"lr{_fmt_lr(lr)}_gbs{gbs}_ga{ga}_ms{max_steps}_len{max_len}_r{lora_r}_a{lora_alpha}"
+
+
+def _resolve_tb_logging_dir(cfg, architecture, algo_tag) -> str:
+    env_dir = os.environ.get("TB_LOGGING_DIR", "").strip()
+    if env_dir:
+        return env_dir
+    dc = cfg.get("data_config", {})
+    data_tag = _sanitize_run_name(str(dc.get("datasets", dc.get("mixture", "data"))).replace(",", "_"))
+    model_tag = _short_model_tag(architecture)
+    hparams = os.environ.get("HPARAMS") or _build_hparams_tag(cfg)
+    return f"./Output/Tensorboard/{model_tag}/{data_tag}/{algo_tag}/{hparams}"
 
 
 def _resolve_output_dir(saved_models_root, architecture, algo_tag, ref, run_name):
@@ -1121,6 +1322,7 @@ def _resolve_output_dir(saved_models_root, architecture, algo_tag, ref, run_name
 
 
 def main():
+    _init_dist_npu()
     args = parse_args()
     cfg = load_config(args)
     
@@ -1144,12 +1346,29 @@ def main():
     architecture = _resolve_architecture(cfg)
     algo_tag = _algo_tag(model_type)
     run_name = _build_run_name(cfg)
-    timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
 
     saved_models_root = os.environ.get("SAVED_MODELS_ROOT", "/cache/SavedModels")
     os.makedirs(saved_models_root, exist_ok=True)
-    logging_dir = f"./Output/Tensorboard/{architecture}/{algo_tag}/{ref}/{run_name}"
+    logging_dir = _resolve_tb_logging_dir(cfg, architecture, algo_tag)
+    os.makedirs(logging_dir, exist_ok=True)
     output_dir = _resolve_output_dir(saved_models_root, architecture, algo_tag, ref, run_name)
+    # persist for upload scripts
+    os.environ["TB_LOGGING_DIR"] = logging_dir
+    with open(os.path.join(logging_dir, "hparams.json"), "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "architecture": architecture,
+                "algo_tag": algo_tag,
+                "run_name": run_name,
+                "training_config": tc,
+                "data_config": dc,
+                "lora_config": cfg.get("lora_config", {}),
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+            default=str,
+        )
 
     rprint(f"=" * 60)
     rprint(f"[Config] model_name: {model_name}")
@@ -1181,6 +1400,8 @@ def main():
     # 加载数据
     if data_source == "json":
         tokenized_ds = load_data_from_json(datasets_list, tokenizer, max_length)
+    elif data_source == "mixed":
+        tokenized_ds = load_data_from_mixed(dc, tokenizer, max_length)
     else:
         tokenized_ds = load_data_from_hf(datasets_list, tokenizer, max_length)
     rprint(f"[DATA] Total samples: {len(tokenized_ds)}")
@@ -1191,17 +1412,27 @@ def main():
     if use_lora:
         from peft import LoraConfig, TaskType, get_peft_model
         lora_cfg = cfg.get("lora_config", {})
+        target_modules = list(lora_cfg.get("target_modules",
+            ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+        # MoE router LoRA: MoEGate.router_proj (nn.Linear); base gate weights stay frozen
+        train_router = lora_cfg.get("train_router", True)
+        if isinstance(train_router, str):
+            train_router = train_router.lower() in ("1", "true", "yes")
+        if train_router and "router_proj" not in target_modules:
+            target_modules.append("router_proj")
+            rprint("[LoRA] train_router=1: adding target_modules+=router_proj")
         lora_config = LoraConfig(
             task_type=TaskType.CAUSAL_LM,
-            target_modules=lora_cfg.get("target_modules", 
-                ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]),
-            inference_mode=False, 
-            r=lora_cfg.get("r", 8), 
-            lora_alpha=lora_cfg.get("lora_alpha", 32), 
+            target_modules=target_modules,
+            inference_mode=False,
+            r=lora_cfg.get("r", 8),
+            lora_alpha=lora_cfg.get("lora_alpha", 32),
             lora_dropout=lora_cfg.get("lora_dropout", 0.1)
         )
         model = get_peft_model(model, lora_config)
         model.enable_input_require_grads()
+        # 重建路由 rv_trained: PEFT 冻结了非 LoRA 参数, 重新解冻路由 prototype 使其可训练
+        _unfreeze_recon_router_params(model)
         rprint("[LoRA] Applied LoRA configuration")
         rprint(model)
 
@@ -1216,6 +1447,9 @@ def main():
     
     # 训练参数
     max_steps = int(tc.get("max_steps", -1))
+    logging_steps = int(tc.get("logging_steps", 1))
+    moe_metrics_steps = int(tc.get("moe_metrics_steps", os.environ.get("MOE_METRICS_STEPS", 50)))
+    moe_eval_max_samples = int(tc.get("moe_eval_max_samples", os.environ.get("MOE_EVAL_MAX_SAMPLES", 1024)))
     training_args = TrainingArguments(
         output_dir=output_dir,
         num_train_epochs=epochs,
@@ -1224,7 +1458,7 @@ def main():
         warmup_steps=tc.get("warmup_steps", 500),
         weight_decay=tc.get("weight_decay", 0.01),
         logging_dir=logging_dir,
-        logging_steps=tc.get("logging_steps", 1),
+        logging_steps=logging_steps,
         save_steps=tc.get("save_steps", 1000),
         save_total_limit=tc.get("save_total_limit", 2),
         report_to="tensorboard",
@@ -1244,9 +1478,29 @@ def main():
     if deepspeed_config:
         rprint(f"[DeepSpeed] Using config: {deepspeed_config}")
 
+    # MoE metrics logger (rank0)
+    moe_logger = None
+    try:
+        from Model._algorithms.moe_metrics import MoEMetricsLogger, install_router_stats_hooks
+
+        num_experts = int(getattr(model.config, "n_routed_experts", getattr(model.config, "num_experts", 64)))
+        top_k = int(getattr(model.config, "num_experts_per_tok", 6))
+        moe_logger = MoEMetricsLogger(
+            logging_dir=logging_dir,
+            num_experts=num_experts,
+            top_k=top_k,
+            moe_metrics_steps=moe_metrics_steps,
+            enabled=is_rank0(),
+        )
+        install_router_stats_hooks(model)
+        rprint(f"[MoEMetrics] enabled={is_rank0()} steps={moe_metrics_steps} dir={logging_dir}")
+    except Exception as e:
+        rprint(f"[MoEMetrics] init failed: {e}")
+
     # 创建 Trainer
     trainer = TrainerWithASAMR(
         model_type=model_type,
+        moe_logger=moe_logger,
         model=model,
         args=training_args,
         train_dataset=tokenized_ds,
@@ -1267,6 +1521,45 @@ def main():
         rprint(f"[Save] Config saved to: {config_save_path}")
     
     rprint(f"[Save] Model saved to: {output_dir}")
+
+    # End-of-train full MoE metrics (rank0)
+    if is_rank0() and moe_logger is not None:
+        try:
+            from torch.utils.data import DataLoader, Subset
+            from Model._algorithms.moe_metrics import save_metrics_json
+
+            n = min(len(tokenized_ds), moe_eval_max_samples)
+            subset = Subset(tokenized_ds, list(range(n)))
+            loader = DataLoader(
+                subset,
+                batch_size=min(batch_size, 4),
+                collate_fn=DataCollatorForSeq2Seq(tokenizer=tokenizer, padding=True),
+                shuffle=False,
+            )
+            device = None
+            try:
+                device = trainer.model.device
+            except Exception:
+                device = None
+            rprint(f"[MoEMetrics] full eval on n={n} samples...")
+            result = moe_logger.compute_full(trainer.model, loader, max_samples=n, device=device)
+            moe_logger.write_full_to_tb(result, step=int(trainer.state.global_step))
+            metrics_path = os.path.join(logging_dir, "moe_metrics_final.json")
+            # also under output_dir for upload convenience
+            payload = {
+                "source_tag": os.environ.get("TRAIN_TAG", ""),
+                "logging_dir": logging_dir,
+                **result,
+            }
+            save_metrics_json(metrics_path, payload)
+            save_metrics_json(os.path.join(output_dir, "moe_metrics_final.json"), payload)
+            os.environ["MOE_METRICS_JSON"] = metrics_path
+            rprint(f"[MoEMetrics] saved {metrics_path}")
+            rprint(f"[MoEMetrics] aggregate={result.get('aggregate')}")
+        except Exception as e:
+            rprint(f"[MoEMetrics] full eval failed: {e}")
+        finally:
+            moe_logger.close()
 
 
 if __name__ == "__main__":

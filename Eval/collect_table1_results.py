@@ -103,6 +103,10 @@ def _load_json(path: Path) -> dict[str, Any]:
         return json.load(f)
 
 
+def _has_diagnostics_failure(bench_dir: Path) -> bool:
+    return (bench_dir / "diagnostics_failure.json").is_file()
+
+
 def _stderr_for(task_res: dict[str, Any], key: str) -> float | None:
     if "," in key:
         base, filt = key.split(",", 1)
@@ -179,7 +183,7 @@ def _parse_lm_eval(bench_dir: Path, col: str) -> Score:
         "MMLU": ["acc,none", "acc_norm,none"],
         "MMLU-pro": ["exact_match,custom-extract", "exact_match,strict-match"],
         "BBH": ["exact_match,get-answer", "exact_match,strict-match"],
-        "GSM8K": ["exact_match,strict-match", "exact_match,flexible-extract"],
+        "GSM8K": ["exact_match,flexible-extract", "exact_match,strict-match"],
     }[col]
     v, s = _pick_metric(task_res, preferred)
     return Score(value=v, stderr=s)
@@ -230,14 +234,44 @@ def _parse_evalscope(bench_dir: Path, col: str) -> Score:
     return Score()
 
 
+def _parse_math500(bench_dir: Path) -> Score:
+    """Read MATH-500 score: prefer math500_dp_merged.json (DP mode), fall back to evalscope report."""
+    if _has_diagnostics_failure(bench_dir):
+        return Score()
+    merged = bench_dir / "math500_dp_merged.json"
+    if merged.is_file():
+        try:
+            data = _load_json(merged)
+            acc = (data.get("overall") or {}).get("acc")
+            if acc is not None:
+                return Score(value=float(acc))
+        except Exception:
+            pass
+    return _parse_evalscope(bench_dir, "MATH500")
+
+
+def _parse_numina(bench_dir: Path) -> Score:
+    preferred = [bench_dir / "numina_results.json"]
+    files = preferred + list(bench_dir.rglob("*results*.json"))
+    path = _latest([p for p in files if p.is_file()])
+    if not path:
+        return Score()
+    data = _load_json(path)
+    acc = data.get("accuracy")
+    if acc is None:
+        return Score()
+    return Score(value=float(acc))
+
+
 def _parse_livebench(bench_dir: Path) -> Score:
-    files = [p for p in bench_dir.rglob("*.jsonl") if "model_judgment" in str(p) and "ground_truth" not in p.name]
+    files = list(bench_dir.rglob("**/model_judgment/ground_truth_judgment.jsonl"))
     if not files:
         files = list(bench_dir.rglob("**/model_judgment/*.jsonl"))
-        files = [p for p in files if "ground_truth" not in p.name]
     if not files:
         return Score()
-    scores: list[float] = []
+
+    task_scores: dict[str, list[float]] = {}
+    task_categories: dict[str, str] = {}
     for path in files:
         with path.open(encoding="utf-8") as f:
             for line in f:
@@ -246,11 +280,25 @@ def _parse_livebench(bench_dir: Path) -> Score:
                     continue
                 row = json.loads(line)
                 sc = row.get("score")
-                if sc is not None and sc != -1:
-                    scores.append(float(sc))
-    if not scores:
+                if sc is None or sc == -1:
+                    continue
+                task = str(row.get("task") or path.parent.parent.name)
+                category = str(row.get("category") or path.parent.parent.parent.name)
+                task_scores.setdefault(task, []).append(float(sc))
+                task_categories.setdefault(task, category)
+    if not task_scores:
         return Score()
-    return Score(value=sum(scores) / len(scores))
+
+    category_to_task_means: dict[str, list[float]] = {}
+    for task, scores in task_scores.items():
+        if not scores:
+            continue
+        category = task_categories.get(task, "unknown")
+        category_to_task_means.setdefault(category, []).append(sum(scores) / len(scores))
+    category_means = [sum(vals) / len(vals) for vals in category_to_task_means.values() if vals]
+    if not category_means:
+        return Score()
+    return Score(value=sum(category_means) / len(category_means))
 
 
 ALGO_TAG_TO_METHOD = {
@@ -318,7 +366,11 @@ def collect_run(result_root: Path, method: str | None = None, model: str | None 
         elif col == "Livebench":
             sc = _parse_evalscope(bench_dir, col)
             run.scores[col] = sc if sc.value is not None else _parse_livebench(bench_dir)
-        elif col in {"GPQA", "MATH500", "NuminaTest"}:
+        elif col == "NuminaTest":
+            run.scores[col] = _parse_numina(bench_dir)
+        elif col == "MATH500":
+            run.scores[col] = _parse_math500(bench_dir)
+        elif col == "GPQA":
             run.scores[col] = _parse_evalscope(bench_dir, col)
         else:
             run.scores[col] = _parse_lm_eval(bench_dir, col)

@@ -6,9 +6,9 @@
 #   AFBM/Dataset/json_dataset/{flan,numina,glue,gsm8k}/*_train.jsonl  <- batch_train.py json 训练源
 #
 # 策略:
-#   1) 复用已有的 ~/.cache/huggingface (gsm8k/glue 已下) -> 软链进 repo 缓存, 避免重复下载;
-#   2) 导出训练集为 JSONL (列名保持原始, batch_train.normalize_fields 可直接解析);
-#   3) 预取评测 benchmark 到同一缓存 (lm_eval/evalscope/evalplus 首次运行即命中)。
+#   1) 复用 ~/.cache/huggingface -> 默认软链; MATERIALIZE_CACHE=1 时 rsync 实体化 (OBS 上传用);
+#   2) 导出训练集为 JSONL;
+#   3) 预取评测 benchmark 到同一 HF 缓存。
 #
 # 用法:
 #   bash Scripts/prepare_data.sh                 # 全部 (train+eval)
@@ -26,6 +26,7 @@ JSON_DIR="${DATA_ROOT}/json_dataset"
 
 TASKS=${TASKS:-all}                 # train | eval | all
 MAX_PER_SET=${MAX_PER_SET:-6000}    # 训练集每个 source 的样本上限; 0 = 全量
+MATERIALIZE_CACHE=${MATERIALIZE_CACHE:-0}  # 1=软链改实体复制 (提交 ModelArts 前执行)
 GLOBAL_HF="${HOME}/.cache/huggingface"
 
 export HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com}
@@ -39,12 +40,23 @@ echo "=== prepare_data | TASKS=$TASKS  MAX_PER_SET=$MAX_PER_SET  cache=$HF_CACHE
 
 # -------- 0. 目录 + 复用已有全局缓存 --------
 mkdir -p "${HF_CACHE}/transformers" "${JSON_DIR}/flan" "${JSON_DIR}/numina" "${JSON_DIR}/glue" "${JSON_DIR}/gsm8k"
-for sub in hub datasets; do
+materialize_hf_subdir() {
+  local sub="$1" dst="${HF_CACHE}/${sub}" src="${GLOBAL_HF}/${sub}"
   mkdir -p "${GLOBAL_HF}/${sub}"
-  if [ ! -e "${HF_CACHE}/${sub}" ]; then
-    ln -s "${GLOBAL_HF}/${sub}" "${HF_CACHE}/${sub}"   # repo 缓存 -> 全局缓存 (共享, 不重复下载)
-    echo "[link] ${HF_CACHE}/${sub} -> ${GLOBAL_HF}/${sub}"
+  if [ "${MATERIALIZE_CACHE}" = "1" ]; then
+    if [ -L "${dst}" ]; then rm -f "${dst}"; fi
+    mkdir -p "${dst}"
+    echo "[materialize] ${src} -> ${dst}"
+    rsync -a "${src}/" "${dst}/"
+    return
   fi
+  if [ ! -e "${dst}" ]; then
+    ln -s "${src}" "${dst}"
+    echo "[link] ${dst} -> ${src}"
+  fi
+}
+for sub in hub datasets; do
+  materialize_hf_subdir "$sub"
 done
 # 已有的 gsm8k_train.json 直接落到 json_dataset (它已是 JSONL)
 if [ -f "${DATA_ROOT}/gsm8k_train.json" ] && [ ! -f "${JSON_DIR}/gsm8k/gsm8k_train.jsonl" ]; then
@@ -140,6 +152,28 @@ for repo, cfg, split in ITEMS:
         print(f"[WARN] {repo}: {str(e)[:160]}")
 PY
 echo "[note] lm_eval/evalplus/evalscope 仍会按各自任务 id 在首次运行时补拉到同一缓存"
+
+# bbh(SaylorTwift/bbh) + glue(nyu-mll/glue): hf-mirror 无这两个 repo, 必须走 huggingface.co。
+# 离线评测 (bbh/glue) 依赖这些子集已落到 HF 缓存, 否则 OfflineModeIsEnabled 报 ConnectionError。
+echo "=== [EVAL] prefetching bbh + glue (via huggingface.co) ==="
+HF_ENDPOINT=https://huggingface.co python - <<'PY'
+from datasets import load_dataset
+BBH = ["boolean_expressions","causal_judgement","date_understanding","disambiguation_qa",
+"dyck_languages","formal_fallacies","geometric_shapes","hyperbaton","logical_deduction_five_objects",
+"logical_deduction_seven_objects","logical_deduction_three_objects","movie_recommendation",
+"multistep_arithmetic_two","navigate","object_counting","penguins_in_a_table",
+"reasoning_about_colored_objects","ruin_names","salient_translation_error_detection","snarks",
+"sports_understanding","temporal_sequences","tracking_shuffled_objects_five_objects",
+"tracking_shuffled_objects_seven_objects","tracking_shuffled_objects_three_objects",
+"web_of_lies","word_sorting"]
+GLUE = ["cola","sst2","mrpc","qqp","mnli","qnli","rte","wnli"]
+for c in BBH:
+    try: load_dataset("SaylorTwift/bbh", c); print(f"[ok] bbh/{c}")
+    except Exception as e: print(f"[WARN] bbh/{c}: {str(e)[:120]}")
+for c in GLUE:
+    try: load_dataset("nyu-mll/glue", c); print(f"[ok] glue/{c}")
+    except Exception as e: print(f"[WARN] glue/{c}: {str(e)[:120]}")
+PY
 fi
 
 # ================= LiveBench (可选) =================
@@ -158,3 +192,6 @@ fi
 echo "=== prepare_data done. 训练源: ${JSON_DIR}  评测缓存: ${HF_CACHE} ==="
 echo "训练用:  data_source=json datasets=gsm8k|glue|numina|flan"
 echo "评测用:  eval_*.sh / run_experiment.sh 会读取 ${HF_CACHE}"
+if [ "${MATERIALIZE_CACHE}" != "1" ]; then
+  echo "[hint] 提交 ModelArts 前: MATERIALIZE_CACHE=1 TASKS=eval bash Scripts/prepare_data.sh"
+fi

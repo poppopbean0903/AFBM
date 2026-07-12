@@ -1,0 +1,66 @@
+{
+  "model_path": "/home/ma-user/work/cxw/model_ckpt/DeepSeek-V2-Lite",
+  "dataset": "wikitext-2-raw-v1/test",
+  "max_samples": 500,
+  "max_length": 512,
+  "calib_samples": 500,
+  "calib_file": "",
+  "top_k": 6,
+  "layers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "greedy_layers": [
+    19,
+    23
+  ],
+  "counterfactual_layers": [
+    19,
+    23
+  ],
+  "counterfactual_interventions": [
+    "replace_row_topk",
+    "add_row_top3",
+    "keep_top3_plus_pf_tail",
+    "swap1",
+    "swap2",
+    "alpha_blend_0.1",
+    "alpha_blend_0.2"
+  ],
+  "weight_policies": [
+    "native_mass",
+    "renormalized"
+  ],
+  "router_candidate_m": 16,
+  "trigger_overlap_threshold": 1.0,
+  "trigger_missing_quantile": 0.75,
+  "trigger_entropy_quantile": 0.75,
+  "trigger_margin_quantile": 0.25,
+  "skip_distribution_metrics": false,
+  "seed": 0,
+  "prototype": "expert_pca"
+}

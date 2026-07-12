@@ -35,13 +35,27 @@ class MoEGate_LossFree(nn.Module):
         self.lfb_update_rate = config.lfb_update_rate
         self.lfb_update_rule = config.lfb_update_rule
 
-        self.weight = nn.Parameter(torch.empty((self.n_routed_experts, self.gating_dim)))
+        self.router_proj = nn.Linear(self.gating_dim, self.n_routed_experts, bias=False)
         self.register_buffer("expert_bias", torch.zeros(self.n_routed_experts))
         self.reset_parameters()
+        self._register_load_state_dict_pre_hook(self._remap_legacy_gate_weight)
+
+    @property
+    def weight(self):
+        return self.router_proj.weight
+
+    @staticmethod
+    def _remap_legacy_gate_weight(
+        state_dict, prefix, local_metadata, strict, missing_keys, unexpected_keys, error_msgs
+    ):
+        old_key = prefix + "weight"
+        new_key = prefix + "router_proj.weight"
+        if old_key in state_dict and new_key not in state_dict:
+            state_dict[new_key] = state_dict.pop(old_key)
 
     def reset_parameters(self):
         import torch.nn.init as init
-        init.kaiming_uniform_(self.weight, a=math.sqrt(5))
+        init.kaiming_uniform_(self.router_proj.weight, a=math.sqrt(5))
 
     def forward(self, hidden_states):
         h = hidden_states.shape[-1]

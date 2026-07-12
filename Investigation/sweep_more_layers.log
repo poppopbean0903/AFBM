@@ -1,0 +1,121 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+=== Routing Intervention Sweep + Geometry (DP x2) ===
+  HF:      https://hf-mirror.com
+  Devices: 2,3 (count=2)
+[models]
+  DeepSeek-V2-Lite|/home/ma-user/work/cxw/model_ckpt/DeepSeek-V2-Lite
+[prefetch] HF_ENDPOINT=https://hf-mirror.com
+[prefetch] HF_DATASETS_CACHE=/home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets
+[prefetch] openai/gsm8k (main) already cached (offline)
+[prefetch] cais/mmlu already cached (offline)
+[data] ready: ['mmlu', 'gsm8k']
+
+=== Model: DeepSeek-V2-Lite ===
+  Path: /home/ma-user/work/cxw/model_ckpt/DeepSeek-V2-Lite
+  Sweep/calib out: Investigation/results/DeepSeek-v2-Lite/sweep
+  Geometry out: Investigation/results/exp_geom
+  Exp1 reference: Investigation/results/exp1
+  Task5 out: Investigation/results/exp_geom/task5
+[sweep] L4 -> Investigation/results/DeepSeek-v2-Lite/sweep_layer4
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[run_experiment] num_devices=2 (auto-detected) model=/home/ma-user/work/cxw/model_ckpt/DeepSeek-V2-Lite
+[prefetch] HF_ENDPOINT=https://hf-mirror.com
+[prefetch] HF_DATASETS_CACHE=/home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets
+[prefetch] openai/gsm8k (main) already cached (offline)
+[prefetch] cais/mmlu already cached (offline)
+[sweep] total configs=17 tasks=['mmlu', 'gsm8k'] -> 34 eval runs
+
+>>> sweep [1/17] baseline/L4
+
+[run_one_setting] baseline/L4 slug=40ed6db98b devices=2
+[eval_lm] task=mmlu cfg=baseline/L4 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/40ed6db98b
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/40ed6db98b/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/40ed6db98b/_rank1/worker.log
+[eval_lm] task=gsm8k cfg=baseline/L4 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/40ed6db98b
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/40ed6db98b/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/40ed6db98b/_rank1/worker.log
+[results] appended 2 row(s) -> Investigation/results/DeepSeek-v2-Lite/sweep_layer4/results.jsonl
+
+>>> sweep [2/17] base_topm_signal_rerank/L4/top_m/next_router_confidence
+
+[run_one_setting] base_topm_signal_rerank/L4/top_m/next_router_confidence slug=d5736e8e7a devices=2
+[eval_lm] task=mmlu cfg=base_topm_signal_rerank/L4/top_m/next_router_confidence tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/d5736e8e7a
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/d5736e8e7a/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/d5736e8e7a/_rank1/worker.log
+[eval_lm] task=gsm8k cfg=base_topm_signal_rerank/L4/top_m/next_router_confidence tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/d5736e8e7a
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/d5736e8e7a/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/d5736e8e7a/_rank1/worker.log
+[results] appended 2 row(s) -> Investigation/results/DeepSeek-v2-Lite/sweep_layer4/results.jsonl
+
+>>> sweep [3/17] base_plus_signal/L4/top_m/next_router_confidence/a0.3
+
+[run_one_setting] base_plus_signal/L4/top_m/next_router_confidence/a0.3 slug=25b021ce86 devices=2
+[eval_lm] task=mmlu cfg=base_plus_signal/L4/top_m/next_router_confidence/a0.3 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/25b021ce86
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/25b021ce86/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/25b021ce86/_rank1/worker.log
+[eval_lm] task=gsm8k cfg=base_plus_signal/L4/top_m/next_router_confidence/a0.3 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/25b021ce86
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/25b021ce86/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/25b021ce86/_rank1/worker.log
+[results] appended 2 row(s) -> Investigation/results/DeepSeek-v2-Lite/sweep_layer4/results.jsonl
+
+>>> sweep [4/17] base_topm_signal_rerank/L4/top_m/subspace_align/router_visible/subspace
+
+[run_one_setting] base_topm_signal_rerank/L4/top_m/subspace_align/router_visible/subspace slug=a6b6bf5406 devices=2
+[eval_lm] task=mmlu cfg=base_topm_signal_rerank/L4/top_m/subspace_align/router_visible/subspace tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/a6b6bf5406
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/a6b6bf5406/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/a6b6bf5406/_rank1/worker.log
+[eval_lm] task=gsm8k cfg=base_topm_signal_rerank/L4/top_m/subspace_align/router_visible/subspace tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/a6b6bf5406
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/a6b6bf5406/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/a6b6bf5406/_rank1/worker.log
+[results] appended 2 row(s) -> Investigation/results/DeepSeek-v2-Lite/sweep_layer4/results.jsonl
+
+>>> sweep [5/17] base_plus_signal/L4/top_m/subspace_align/router_visible/subspace/a0.3
+
+[run_one_setting] base_plus_signal/L4/top_m/subspace_align/router_visible/subspace/a0.3 slug=07d69a8f0d devices=2
+[eval_lm] task=mmlu cfg=base_plus_signal/L4/top_m/subspace_align/router_visible/subspace/a0.3 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/07d69a8f0d
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/07d69a8f0d/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/07d69a8f0d/_rank1/worker.log
+[eval_lm] task=gsm8k cfg=base_plus_signal/L4/top_m/subspace_align/router_visible/subspace/a0.3 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/07d69a8f0d
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/07d69a8f0d/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/07d69a8f0d/_rank1/worker.log
+[results] appended 2 row(s) -> Investigation/results/DeepSeek-v2-Lite/sweep_layer4/results.jsonl
+
+>>> sweep [6/17] base_topm_signal_rerank/L4/top_m/subspace_align/activation_centroid/subspace
+
+[run_one_setting] base_topm_signal_rerank/L4/top_m/subspace_align/activation_centroid/subspace slug=d646663f3e devices=2
+[eval_lm] task=mmlu cfg=base_topm_signal_rerank/L4/top_m/subspace_align/activation_centroid/subspace tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/d646663f3e
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/d646663f3e/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/d646663f3e/_rank1/worker.log
+[eval_lm] task=gsm8k cfg=base_topm_signal_rerank/L4/top_m/subspace_align/activation_centroid/subspace tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/d646663f3e
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/d646663f3e/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/d646663f3e/_rank1/worker.log
+[results] appended 2 row(s) -> Investigation/results/DeepSeek-v2-Lite/sweep_layer4/results.jsonl
+
+>>> sweep [7/17] base_plus_signal/L4/top_m/subspace_align/activation_centroid/subspace/a0.3
+
+[run_one_setting] base_plus_signal/L4/top_m/subspace_align/activation_centroid/subspace/a0.3 slug=aebc7e4073 devices=2
+[eval_lm] task=mmlu cfg=base_plus_signal/L4/top_m/subspace_align/activation_centroid/subspace/a0.3 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/aebc7e4073
+[dist] rank0 dev=2 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/aebc7e4073/_rank0/worker.log
+[dist] stagger 30s before rank1 (avoid concurrent model load OOM)
+[dist] rank1 dev=3 log=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_mmlu/aebc7e4073/_rank1/worker.log
+[eval_lm] task=gsm8k cfg=base_plus_signal/L4/top_m/subspace_align/activation_centroid/subspace/a0.3 tmp=Investigation/results/DeepSeek-v2-Lite/sweep_layer4/_tmp_gsm8k/aebc7e4073Terminated

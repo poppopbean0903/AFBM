@@ -1,0 +1,145 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622155958
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:37<01:53, 37.80s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:41<00:35, 17.82s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:52<00:14, 14.77s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:19<00:00, 19.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:19<00:00, 19.78s/it]
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Tue Jun 16 00:07:07 2026).
+Overwriting default num_fewshot of gsm8k from 5 to 5
+  0%|          | 0/25 [00:00<?, ?it/s] 56%|█████▌    | 14/25 [00:00<00:00, 134.85it/s]100%|██████████| 25/25 [00:00<00:00, 134.75it/s]
+Running generate_until requests:   0%|          | 0/25 [00:00<?, ?it/s]The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   4%|▍         | 1/25 [00:19<07:57, 19.90s/it]Running generate_until requests:   8%|▊         | 2/25 [00:46<09:12, 24.04s/it]Running generate_until requests:  12%|█▏        | 3/25 [01:51<15:40, 42.76s/it]Running generate_until requests:  16%|█▌        | 4/25 [02:20<13:03, 37.30s/it]Running generate_until requests:  20%|██        | 5/25 [02:40<10:22, 31.12s/it]Running generate_until requests:  24%|██▍       | 6/25 [03:13<09:57, 31.45s/it]Running generate_until requests:  28%|██▊       | 7/25 [03:27<07:47, 25.98s/it]Running generate_until requests:  32%|███▏      | 8/25 [03:49<06:57, 24.54s/it]Running generate_until requests:  36%|███▌      | 9/25 [04:31<08:03, 30.23s/it]Running generate_until requests:  40%|████      | 10/25 [05:28<09:36, 38.42s/it]Running generate_until requests:  44%|████▍     | 11/25 [06:08<09:02, 38.74s/it]Running generate_until requests:  48%|████▊     | 12/25 [06:26<07:04, 32.67s/it]Running generate_until requests:  52%|█████▏    | 13/25 [06:44<05:37, 28.10s/it]Running generate_until requests:  56%|█████▌    | 14/25 [07:07<04:51, 26.54s/it]Running generate_until requests:  60%|██████    | 15/25 [08:09<06:11, 37.16s/it]Running generate_until requests:  64%|██████▍   | 16/25 [08:52<05:51, 39.07s/it]Running generate_until requests:  68%|██████▊   | 17/25 [09:15<04:34, 34.29s/it]Running generate_until requests:  72%|███████▏  | 18/25 [09:50<04:01, 34.48s/it]Running generate_until requests:  76%|███████▌  | 19/25 [10:04<02:49, 28.30s/it]Running generate_until requests:  80%|████████  | 20/25 [10:26<02:10, 26.20s/it]Running generate_until requests:  84%|████████▍ | 21/25 [10:58<01:52, 28.02s/it]Running generate_until requests:  88%|████████▊ | 22/25 [11:09<01:08, 22.95s/it]Running generate_until requests:  92%|█████████▏| 23/25 [11:55<00:59, 29.91s/it]Running generate_until requests:  96%|█████████▌| 24/25 [12:16<00:27, 27.23s/it]Running generate_until requests: 100%|██████████| 25/25 [12:26<00:00, 21.98s/it]Running generate_until requests: 100%|██████████| 25/25 [12:26<00:00, 29.85s/it]
+[worker rank=3] saved -> Investigation/results/sweep/_tmp_gsm8k/4b800d98cf/_rank3 samples=25

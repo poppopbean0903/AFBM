@@ -54,9 +54,6 @@ class DeepseekV2Config(PretrainedConfig):
         rope_scaling=None,
         attention_bias=False,
         attention_dropout=0.0,
-        # AFBM specific
-        variance_loss_weight=0.01,
-        ortho_loss_weight=0.0001,
         **kwargs,
     ):
         self.vocab_size = vocab_size
@@ -85,9 +82,7 @@ class DeepseekV2Config(PretrainedConfig):
         self.scoring_func = scoring_func
         self.aux_loss_alpha = aux_loss_alpha
         self.seq_aux = seq_aux
-        self.variance_loss_weight = variance_loss_weight
-        self.ortho_loss_weight = ortho_loss_weight
-        
+
         if num_key_value_heads is None:
             num_key_value_heads = num_attention_heads
         self.num_key_value_heads = num_key_value_heads
@@ -116,8 +111,8 @@ class DeepseekV2Config_AFBM(DeepseekV2Config):
     
     def __init__(
         self,
-        variance_loss_weight=0.01,
-        ortho_loss_weight=0.0001,
+        variance_loss_weight=0.001,
+        ortho_loss_weight=0.001,
         **kwargs,
     ):
         super().__init__(**kwargs)

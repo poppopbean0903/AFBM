@@ -1,0 +1,2 @@
+=== [16B parallel] DeepSeek-MoE-16B NPU=0 -> Investigation/run_16b_exp_DeepSeek-MoE-16B.log
+=== [16B parallel] Moonlight-16B-A3B NPU=1 -> Investigation/run_16b_exp_Moonlight-16B-A3B.log

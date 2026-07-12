@@ -1,0 +1,16 @@
+{
+  "aggregate": {
+    "maxvio_global": 0.25,
+    "hard_gini": 0.140625,
+    "hard_cv": 0.3061862289905548,
+    "hard_min_max_ratio": 0.5,
+    "soft_gini": 0.039998847991228104,
+    "soft_cv": 0.0927249938249588,
+    "utilization": 1.0,
+    "dead_experts": 0.0,
+    "routing_variance": 0.0004030276881755168,
+    "silhouette": 0.6253299389109952,
+    "expert_overlap": 0.0,
+    "n_samples": 32
+  }
+}

@@ -1020,10 +1020,13 @@ class DeepseekV2Attention(nn.Module):
             )
         assert attention_mask is not None
         if attention_mask is not None:
-            if attention_mask.size() != (bsz, 1, q_len, kv_seq_len):
-                raise ValueError(
-                    f"Attention mask should be of size {(bsz, 1, q_len, kv_seq_len)}, but is {attention_mask.size()}"
-                )
+            if attention_mask.size(-1) != kv_seq_len:
+                if attention_mask.size(-1) > kv_seq_len:
+                    attention_mask = attention_mask[..., -kv_seq_len:]
+                else:
+                    attention_mask = torch.nn.functional.pad(
+                        attention_mask, (kv_seq_len - attention_mask.size(-1), 0)
+                    )
             attn_weights = attn_weights + attention_mask
 
         # upcast attention to fp32

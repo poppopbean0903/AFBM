@@ -1,6 +1,10 @@
 # Shared helpers for debug.sh / train_dist.sh
 SAVED_MODELS_ROOT=${SAVED_MODELS_ROOT:-/cache/SavedModels}
 
+_TRAIN_COMMON_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=../submit_training/naming.sh
+source "${_TRAIN_COMMON_DIR}/../submit_training/naming.sh"
+
 algo_config_suffix() {
   case "$(echo "${1:-}" | tr '[:upper:]' '[:lower:]')" in
     ""|sft)              echo "SFT" ;;
@@ -12,6 +16,8 @@ algo_config_suffix() {
     deepseekv2_gshard)   echo "GShard" ;;
     deepseekv2_stmoe)   echo "STMoE" ;;
     deepseekv2_lossfree) echo "LossFree" ;;
+    deepseekv2_auxloss_recon)  echo "AuxLoss_Recon" ;;
+    deepseekv2_lossfree_recon) echo "LossFree_Recon" ;;
     *) echo "!!! unknown ALGO=$1"; return 1 ;;
   esac
 }
@@ -32,31 +38,13 @@ resolve_train_config() {
   echo "config/${prefix}_${suffix}.yaml"
 }
 
-short_algo_tag() {
-  case "$(echo "${1:-}" | tr '[:upper:]' '[:lower:]')" in
-    ""|sft) echo "sft" ;;
-    deepseekv2_asamwr)   echo "asamwr" ;;
-    deepseekv2_asamr)    echo "asamr" ;;
-    deepseekv2_awr)      echo "awr" ;;
-    deepseekv2_afbm)     echo "afbm" ;;
-    deepseekv2_auxloss)  echo "auxloss" ;;
-    deepseekv2_gshard)   echo "gshard" ;;
-    deepseekv2_stmoe)    echo "stmoe" ;;
-    deepseekv2_lossfree) echo "lossfree" ;;
-    *) echo "$(echo "$1" | tr '[:upper:]' '[:lower:]')" ;;
+# Infer data_source: mixture names -> mixed; else json
+infer_data_source() {
+  local ds="$1"
+  case "$ds" in
+    balanced_*|math_heavy_*|code_heavy_*|general_heavy_*) echo "mixed" ;;
+    *) echo "json" ;;
   esac
-}
-
-# d-numina_lr1e-4_bs1_ga16_ms1_len256_r32_a128
-build_run_name() {
-  local datasets="$1" lr="$2" bs="$3" ga="$4" epochs="$5" max_steps="$6" max_len="$7" lora_r="$8" lora_alpha="$9"
-  local ds_tag
-  ds_tag=$(echo "${datasets//,/_}" | tr '[:upper:]' '[:lower:]')
-  if [ "${max_steps}" = "-1" ] || [ -z "${max_steps}" ]; then
-    echo "d-${ds_tag}_lr${lr}_bs${bs}_ga${ga}_ep${epochs}_len${max_len}_r${lora_r}_a${lora_alpha}"
-  else
-    echo "d-${ds_tag}_lr${lr}_bs${bs}_ga${ga}_ms${max_steps}_len${max_len}_r${lora_r}_a${lora_alpha}"
-  fi
 }
 
 latest_saved_under_ref() {

@@ -1,6 +1,6 @@
 # AFBM — MoE 路由算法的训练与评测框架
 
-面向 MoE 研究：对预训练 MoE 模型做 **LoRA 微调**（4 种路由算法），并在一组 **下游 benchmark** 上评测。配置驱动（YAML + `--set` 覆盖），架构与算法解耦，便于切换架构、扫超参、快速调试。
+面向 MoE 研究：对预训练 MoE 模型做 **LoRA 微调**（8 种路由算法），并在一组 **下游 benchmark** 上评测。配置驱动（YAML + `--set` 覆盖），架构与算法解耦，便于切换架构、扫超参、快速调试。支持华为 Ascend NPU + ModelArts 分布式训练/评测。
 
 ## 算法 × 架构
 
@@ -33,7 +33,7 @@
 
 ```
 AFBM/
-├── config/                       # 4 个算法的 YAML 配置 (DeepSeekV2Lite_*.yaml)
+├── config/                       # 各算法 YAML 配置 (DeepSeekV2Lite_*.yaml)
 ├── Model/
 │   ├── _algorithms/              # 架构无关算法核 (AWR 路由 / ASAMR 扰动), 供新架构 adapter 复用
 │   ├── ds_v2_lite/               # DeepSeek-V2-Lite: 完整实现 (参考范式)
@@ -57,7 +57,11 @@ AFBM/
 │   ├── install_eval_fram.sh      #   评测框架安装
 │   └── LiveBench/ NUMINA/ aimo-progress-prize/
 ├── Dataset/                      # 训练/评测数据 (用户自备, 见下)
-└── Docs/                         # NUMINA 评测文档
+├── Investigation/                # MoE 子空间/路由机制分析实验
+├── Process_Results/              # 评测结果汇总表
+├── submit_training/              # ModelArts 训练/评测任务提交
+├── Docs/                         # 实验管理、评测、监控文档
+└── Scripts/                      # 训练、推理、评测、OBS 同步脚本
 ```
 
 ## 准备
@@ -71,7 +75,7 @@ AFBM/
 
 > **drop-in 替换**：下载后，用本仓库 `Model/<arch>/{config.json, modeling_deepseek.py}` 覆盖所下载模型目录中的同名文件，以绕过远程代码的 NPU 兼容问题、并启用本地算法逻辑。
 
-数据：`batch_train.py` 默认 `--data_source json --datasets flan,numina,glue`，从 `Dataset/json_dataset` / `Dataset/hf_dataset` 读取；评测脚本用 `Dataset/hf_dataset` 作为 HF 缓存根。路径自备。
+数据：`batch_train.py` 默认 `--data_source json --datasets flan,numina,glue`，从 `Dataset/json_dataset` / `Dataset/hf_dataset` 读取；也支持 `mixed_dataset` 混合数据（`balanced_20k/50k/150k/300k` 等，见 `Docs/experiment_management.md`）。评测脚本用 `Dataset/hf_dataset` 作为 HF 缓存根。**大文件（>50MB）已在 `.gitignore` 中排除，需自行准备。**
 
 ## 训练
 
@@ -171,4 +175,31 @@ python Scripts/Eval/evaluate.py --checkpoint_path SavedModels/.../saved_model_xx
 3. 在 `Model/<arch>/__init__.py` 注册：`MODEL_REGISTRY["<Arch>_<ALGO>"] = (ConfigCls, ForCausalLMCls)`，并提供 `get_model_class`。
 
 随后即可 `--set architecture=<arch> --set model_type=<Arch>_<ALGO>` 使用，无需改训练脚本。
+
+## ModelArts 分布式训练/评测
+
+```bash
+# 提交分布式训练
+bash submit_training/run_training_train_dist.sh config/DeepSeekV2Lite_AFBM.yaml
+
+# 批量提交评测
+bash submit_training/submit_eval_groups.sh
+
+# 从 OBS 拉取 checkpoint 本地评测
+bash submit_training/run_eval_from_obs.sh
 ```
+
+命名规范、OBS 路径、TensorBoard 监控见 `Docs/experiment_management.md` 与 `Docs/tensorboard_and_modelarts_monitoring.md`。
+
+## Investigation（路由机制分析）
+
+`Investigation/` 包含 MoE 专家子空间几何分析、路由-激活对齐、反事实路由等实验。入口索引：`Investigation/results/INDEX.md`；论文候选图：`Investigation/results/curated/paper_figures/`。
+
+```bash
+python Investigation/scripts/curate_results.py --results-root Investigation/results
+python Investigation/scripts/make_paper_figures.py --results-root Investigation/results
+```
+
+## 结果汇总
+
+`Process_Results/tables/` 存放跨模型评测汇总（`eval_results.csv`、`table1_results.csv`）。

@@ -275,6 +275,12 @@ def submit_training_job(config, config_file=None, job_name=None, use_custom_imag
                     stage = stage_match.group(1)
                 elif re.search(r'train_dist\.sh', user_command):
                     stage = "train_dist"
+                elif re.search(r'eval_model_suite\.sh', user_command):
+                    stage = "eval_suite"
+                elif re.search(r'eval_vllm_probe\.sh', user_command):
+                    stage = "eval_vllm_probe"
+                elif re.search(r'test_ma_submit_from_container\.py', user_command):
+                    stage = "incontainer_submit_test"
                 else:
                     raise ValueError(f"从 user_command 中提取 --stage 参数失败，配置文件路径格式不符合预期: {config_path}")
 
@@ -310,14 +316,17 @@ def submit_training_job(config, config_file=None, job_name=None, use_custom_imag
                     zero_stage_suffix = f"z{stage_match.group(1)}"
 
         # 生成 job_name（ModelArts: 1-64 chars, [A-Za-z0-9_-]）
-        timestamp = datetime.now().strftime('%m%d%H%M%S')
-        ts_suffix = f"_{timestamp}"
+        # AFBM 规范名 Eval/Train_Model-...-{MMDD}_{HHMM} 不再追加后缀
+        if job_name and re.match(r'^(Eval|Train)_Model-', job_name) and re.search(r'-[0-9]{4}_[0-9]{4}$', job_name):
+            ts_suffix = ""
+        else:
+            ts_suffix = f"_{datetime.now().strftime('%m%d%H%M%S')}"
 
         def _fit_job_name(base: str) -> str:
             max_base = 64 - len(ts_suffix)
             if len(base) > max_base:
                 base = base[:max_base].rstrip('-_')
-            return f"{base}{ts_suffix}"
+            return f"{base}{ts_suffix}" if ts_suffix else base
 
         if not job_name:
             # 默认格式: IVL3.5-{model_size}-{stage}-{data_file}-{zero_stage}-{experimenter}_{timestamp}

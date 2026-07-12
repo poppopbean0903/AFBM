@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Ascend / NPU build artifacts
+kernel_meta/
+fusion_result.json
+
+# Logs & runtime outputs
+logs/
+ascend_training_work_logs/
+Output/Tensorboard/
+
+# HF dataset cache (large)
+Dataset/hf_dataset/datasets/
+Dataset/hf_dataset/hub/
+Dataset/hf_dataset/xet/
+Dataset/hf_dataset/local_datasets/
+
+# Mixed training data (large)
+Dataset/mixed_dataset/
+
+# Files >50MB (scanned 2026-07-12)
+Dataset/hf_dataset/datasets/cais___mmlu/all/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe/mmlu-auxiliary_train.arrow
+Dataset/hf_dataset/datasets/cais___mmlu/auxiliary_train/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe/mmlu-train.arrow
+Dataset/hf_dataset/datasets/code_generation_lite/release_latest/0.0.0/4c038560f391c4c05fdf7fd7ae61ae0e6dbd8672f8fe5b95597b78a8dc40a417/code_generation_lite-test-00000-of-00002.arrow
+Dataset/hf_dataset/datasets/livebench___coding/default/0.0.0/a958549fdd8aa57be0a3fafe7b205ffc160ed5f4/coding-test.arrow
+Dataset/hf_dataset/datasets/nyu-mll___glue/mnli/0.0.0/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue-train.arrow
+Dataset/hf_dataset/datasets/nyu-mll___glue/qqp/0.0.0/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue-test.arrow
+Dataset/hf_dataset/hub/datasets--livebench--coding/blobs/5f02d01fb21672f5d84169f940adab46ff3ca09b9159fd42fdd289bc9be23502
+Dataset/mixed_dataset/data/canonical/all_canonical.jsonl
+Dataset/mixed_dataset/data/canonical/code.jsonl
+Dataset/mixed_dataset/data/canonical/format_following.jsonl
+Dataset/mixed_dataset/data/canonical/general_instruction.jsonl
+Dataset/mixed_dataset/data/canonical/math.jsonl
+Dataset/mixed_dataset/data/canonical/symbolic_logic_multichoice.jsonl
+Dataset/mixed_dataset/data/mixtures/balanced_150k/train.jsonl
+Dataset/mixed_dataset/data/mixtures/balanced_300k/train.jsonl
+Dataset/mixed_dataset/data/mixtures/balanced_50k/train.jsonl
+Dataset/mixed_dataset/data/mixtures/code_heavy_150k/train.jsonl
+Dataset/mixed_dataset/data/mixtures/general_heavy_150k/train.jsonl
+Dataset/mixed_dataset/data/mixtures/math_heavy_150k/train.jsonl
+Eval/LiveBench/livebench/data/live_bench/coding/LCB_generation/question.jsonl
+Investigation/results/DeepSeek-MoE-16B/exp_geom/shard_0_0000.parquet
+Investigation/results/DeepSeek-v2-Lite/exp_geom/plots/task6/task6_counterfactual_samplewise.csv
+Investigation/results/DeepSeek-V2-Lite/exp_geom/shard_0_0000.parquet
+Investigation/results/Moonlight-16B-A3B/exp_geom_pc/shard_0_0000.parquet
+Investigation/svd_probe_matrices/
+
+# Investigation large shards (catch-all)
+Investigation/results/**/shard_*.parquet
+
+# Saved models & checkpoints (user-provided)
+SavedModels/
+Models/
+STAR

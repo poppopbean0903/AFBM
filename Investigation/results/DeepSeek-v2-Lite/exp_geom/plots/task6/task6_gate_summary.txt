@@ -1,0 +1,19 @@
+Best config by layer:
+ layer           selector prototype candidate_range                     intervention        weight_policy  improved_frac  mean_delta_loss
+    19 rv_greedy_router16        rv        router16 keep_router_top3_plus_recon_tail ridge_alpha_pos_norm       0.449687         0.027096
+    23   pf_row_alignment        pf           all64 keep_router_top3_plus_recon_tail ridge_alpha_pos_norm       0.449786         0.059472
+
+Rule test eval:
+ layer        rule  t_overlap   t_loss  t_cov_low  t_cov_high  count  trigger_rate  improved_frac  mean_delta_loss  flip_to_wrong_rate
+    19 three_stage        4.0 6.266727   0.168835    0.404602    508      0.062778       0.450787         0.059705                 0.0
+    23 three_stage        4.0 1.543674   0.467810    0.713546     13      0.001607       0.538462        -0.106041                 0.0
+
+Learned gate test eval:
+ layer             model  threshold  count  trigger_rate  improved_frac  mean_delta_loss  flip_to_wrong_rate
+    19 logistic+isotonic   0.464847   2249      0.277929       0.483771         0.020176            0.004446
+    23 logistic+isotonic   0.535769    725      0.089595       0.513103        -0.021796            0.005517
+
+Conformal test eval:
+ layer  threshold  harm_rate_test  count  trigger_rate  improved_frac  mean_delta_loss  flip_to_wrong_rate
+    19   0.591246        0.334884    215      0.026569       0.665116        -0.054683            0.000000
+    23   0.548493        0.498975    976      0.120613       0.501025        -0.011413            0.009221

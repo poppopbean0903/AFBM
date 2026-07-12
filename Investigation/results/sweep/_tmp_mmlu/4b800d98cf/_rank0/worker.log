@@ -1,0 +1,369 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Detected kernel version 4.19.90, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+------------------variance_loss_target------------------
+0.01
+------------------ortho_loss_target------------------
+0.0001
+logging_dir: ./Output/Tensorboard/default/20260622154952
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:24<01:14, 24.68s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:58<01:00, 30.10s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:39<00:34, 34.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:05<00:00, 31.49s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:05<00:00, 31.36s/it]
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'abstract_algebra' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/abstract_algebra/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:19 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'anatomy' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/anatomy/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:28 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'astronomy' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/astronomy/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:32 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'college_biology' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/college_biology/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:52 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'college_chemistry' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/college_chemistry/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:55 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'college_computer_science' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/college_computer_science/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:58 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'college_mathematics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/college_mathematics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:02 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'college_physics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/college_physics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:13 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'computer_security' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/computer_security/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:18 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'conceptual_physics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/conceptual_physics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:23 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'electrical_engineering' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/electrical_engineering/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:30 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'elementary_mathematics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/elementary_mathematics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:36 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_biology' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_biology/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:50 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_chemistry' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_chemistry/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:54 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_computer_science' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_computer_science/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:57 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_mathematics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_mathematics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:17 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_physics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_physics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:24 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_statistics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_statistics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:31 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'machine_learning' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/machine_learning/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:04 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'business_ethics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/business_ethics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:42 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'clinical_knowledge' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/clinical_knowledge/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:19:47 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'college_medicine' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/college_medicine/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:05 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'global_facts' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/global_facts/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:45 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'human_aging' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/human_aging/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:42 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'management' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/management/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:07 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'marketing' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/marketing/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:10 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'medical_genetics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/medical_genetics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:15 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'miscellaneous' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/miscellaneous/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:20 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'nutrition' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/nutrition/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:30 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'professional_accounting' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/professional_accounting/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:43 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'professional_medicine' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/professional_medicine/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:54 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'virology' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/virology/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:23:18 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'econometrics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/econometrics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:27 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_geography' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_geography/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:04 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_government_and_politics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_government_and_politics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:08 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_macroeconomics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_macroeconomics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:13 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_microeconomics' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_microeconomics/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:20 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_psychology' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_psychology/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:27 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'human_sexuality' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/human_sexuality/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:46 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'professional_psychology' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/professional_psychology/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:58 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'public_relations' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/public_relations/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:23:02 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'security_studies' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/security_studies/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:23:06 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'sociology' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/sociology/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:23:10 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'us_foreign_policy' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/us_foreign_policy/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:23:15 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'formal_logic' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/formal_logic/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:20:40 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_european_history' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_european_history/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:01 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_us_history' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_us_history/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:34 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'high_school_world_history' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/high_school_world_history/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:38 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'international_law' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/international_law/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:49 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'jurisprudence' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/jurisprudence/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:21:53 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'logical_fallacies' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/logical_fallacies/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:00 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'moral_disputes' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/moral_disputes/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:23 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'moral_scenarios' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/moral_scenarios/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:27 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'philosophy' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/philosophy/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:36 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'prehistory' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/prehistory/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:39 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'professional_law' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/professional_law/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:22:48 2026).
+Using the latest cached version of the dataset since cais/mmlu couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'world_religions' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/cais___mmlu/world_religions/0.0.0/c30699e8356da336a370243923dbaf21066bb9fe (last modified on Mon Jun 22 00:23:22 2026).
+Overwriting default num_fewshot of mmlu_abstract_algebra from None to 5
+Overwriting default num_fewshot of mmlu_anatomy from None to 5
+Overwriting default num_fewshot of mmlu_astronomy from None to 5
+Overwriting default num_fewshot of mmlu_college_biology from None to 5
+Overwriting default num_fewshot of mmlu_college_chemistry from None to 5
+Overwriting default num_fewshot of mmlu_college_computer_science from None to 5
+Overwriting default num_fewshot of mmlu_college_mathematics from None to 5
+Overwriting default num_fewshot of mmlu_college_physics from None to 5
+Overwriting default num_fewshot of mmlu_computer_security from None to 5
+Overwriting default num_fewshot of mmlu_conceptual_physics from None to 5
+Overwriting default num_fewshot of mmlu_electrical_engineering from None to 5
+Overwriting default num_fewshot of mmlu_elementary_mathematics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_biology from None to 5
+Overwriting default num_fewshot of mmlu_high_school_chemistry from None to 5
+Overwriting default num_fewshot of mmlu_high_school_computer_science from None to 5
+Overwriting default num_fewshot of mmlu_high_school_mathematics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_physics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_statistics from None to 5
+Overwriting default num_fewshot of mmlu_machine_learning from None to 5
+Overwriting default num_fewshot of mmlu_business_ethics from None to 5
+Overwriting default num_fewshot of mmlu_clinical_knowledge from None to 5
+Overwriting default num_fewshot of mmlu_college_medicine from None to 5
+Overwriting default num_fewshot of mmlu_global_facts from None to 5
+Overwriting default num_fewshot of mmlu_human_aging from None to 5
+Overwriting default num_fewshot of mmlu_management from None to 5
+Overwriting default num_fewshot of mmlu_marketing from None to 5
+Overwriting default num_fewshot of mmlu_medical_genetics from None to 5
+Overwriting default num_fewshot of mmlu_miscellaneous from None to 5
+Overwriting default num_fewshot of mmlu_nutrition from None to 5
+Overwriting default num_fewshot of mmlu_professional_accounting from None to 5
+Overwriting default num_fewshot of mmlu_professional_medicine from None to 5
+Overwriting default num_fewshot of mmlu_virology from None to 5
+Overwriting default num_fewshot of mmlu_econometrics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_geography from None to 5
+Overwriting default num_fewshot of mmlu_high_school_government_and_politics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_macroeconomics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_microeconomics from None to 5
+Overwriting default num_fewshot of mmlu_high_school_psychology from None to 5
+Overwriting default num_fewshot of mmlu_human_sexuality from None to 5
+Overwriting default num_fewshot of mmlu_professional_psychology from None to 5
+Overwriting default num_fewshot of mmlu_public_relations from None to 5
+Overwriting default num_fewshot of mmlu_security_studies from None to 5
+Overwriting default num_fewshot of mmlu_sociology from None to 5
+Overwriting default num_fewshot of mmlu_us_foreign_policy from None to 5
+Overwriting default num_fewshot of mmlu_formal_logic from None to 5
+Overwriting default num_fewshot of mmlu_high_school_european_history from None to 5
+Overwriting default num_fewshot of mmlu_high_school_us_history from None to 5
+Overwriting default num_fewshot of mmlu_high_school_world_history from None to 5
+Overwriting default num_fewshot of mmlu_international_law from None to 5
+Overwriting default num_fewshot of mmlu_jurisprudence from None to 5
+Overwriting default num_fewshot of mmlu_logical_fallacies from None to 5
+Overwriting default num_fewshot of mmlu_moral_disputes from None to 5
+Overwriting default num_fewshot of mmlu_moral_scenarios from None to 5
+Overwriting default num_fewshot of mmlu_philosophy from None to 5
+Overwriting default num_fewshot of mmlu_prehistory from None to 5
+Overwriting default num_fewshot of mmlu_professional_law from None to 5
+Overwriting default num_fewshot of mmlu_world_religions from None to 5
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 76.75it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.44it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.36it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.62it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.75it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.34it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.64it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.60it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.60it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.80it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.92it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.69it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.77it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.21it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.84it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.70it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.67it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.78it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.92it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.65it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 79.12it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.70it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.87it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.32it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.46it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.23it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.96it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.19it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.72it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.78it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.90it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.49it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.91it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.75it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.92it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.71it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.66it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.79it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.40it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.94it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.59it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.91it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.91it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.74it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.43it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.31it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.59it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.86it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.51it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 77.30it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.62it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.48it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 76.50it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.24it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.44it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 76.95it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 78.35it/s]
+Running loglikelihood requests:   0%|          | 0/684 [00:00<?, ?it/s]past_key_values should not be None in from_legacy_cache()
+Running loglikelihood requests:   0%|          | 1/684 [00:04<50:31,  4.44s/it]Running loglikelihood requests:   1%|          | 5/684 [00:06<11:55,  1.05s/it]Running loglikelihood requests:   1%|▏         | 9/684 [00:08<08:26,  1.33it/s]Running loglikelihood requests:   2%|▏         | 13/684 [00:10<07:25,  1.51it/s]Running loglikelihood requests:   2%|▏         | 17/684 [00:12<06:50,  1.62it/s]Running loglikelihood requests:   3%|▎         | 21/684 [00:14<06:27,  1.71it/s]Running loglikelihood requests:   4%|▎         | 25/684 [00:16<06:09,  1.78it/s]Running loglikelihood requests:   4%|▍         | 29/684 [00:18<06:00,  1.82it/s]Running loglikelihood requests:   5%|▍         | 33/684 [00:20<05:49,  1.86it/s]Running loglikelihood requests:   5%|▌         | 37/684 [00:22<05:38,  1.91it/s]Running loglikelihood requests:   6%|▌         | 41/684 [00:24<05:27,  1.96it/s]Running loglikelihood requests:   7%|▋         | 45/684 [00:26<05:22,  1.98it/s]Running loglikelihood requests:   7%|▋         | 49/684 [00:28<05:15,  2.02it/s]Running loglikelihood requests:   8%|▊         | 53/684 [00:30<05:08,  2.04it/s]Running loglikelihood requests:   8%|▊         | 57/684 [00:32<05:03,  2.07it/s]Running loglikelihood requests:   9%|▉         | 61/684 [00:34<05:05,  2.04it/s]Running loglikelihood requests:  10%|▉         | 65/684 [00:36<05:00,  2.06it/s]Running loglikelihood requests:  10%|█         | 69/684 [00:38<04:57,  2.07it/s]Running loglikelihood requests:  11%|█         | 73/684 [00:40<04:52,  2.09it/s]Running loglikelihood requests:  11%|█▏        | 77/684 [00:42<04:46,  2.12it/s]Running loglikelihood requests:  12%|█▏        | 81/684 [00:43<04:47,  2.10it/s]Running loglikelihood requests:  12%|█▏        | 85/684 [00:46<04:50,  2.06it/s]Running loglikelihood requests:  13%|█▎        | 89/684 [00:47<04:47,  2.07it/s]Running loglikelihood requests:  14%|█▎        | 93/684 [00:49<04:40,  2.11it/s]Running loglikelihood requests:  14%|█▍        | 97/684 [00:51<04:33,  2.14it/s]Running loglikelihood requests:  15%|█▍        | 101/684 [00:53<04:28,  2.17it/s]Running loglikelihood requests:  15%|█▌        | 105/684 [00:55<04:26,  2.17it/s]Running loglikelihood requests:  16%|█▌        | 109/684 [00:57<04:25,  2.16it/s]Running loglikelihood requests:  17%|█▋        | 113/684 [00:58<04:22,  2.18it/s]Running loglikelihood requests:  17%|█▋        | 117/684 [01:00<04:19,  2.19it/s]Running loglikelihood requests:  18%|█▊        | 121/684 [01:02<04:16,  2.19it/s]Running loglikelihood requests:  18%|█▊        | 125/684 [01:04<04:14,  2.20it/s]Running loglikelihood requests:  19%|█▉        | 129/684 [01:06<04:12,  2.20it/s]Running loglikelihood requests:  19%|█▉        | 133/684 [01:07<04:09,  2.21it/s]Running loglikelihood requests:  20%|██        | 137/684 [01:09<04:07,  2.21it/s]Running loglikelihood requests:  21%|██        | 141/684 [01:11<04:05,  2.21it/s]Running loglikelihood requests:  21%|██        | 145/684 [01:13<04:02,  2.22it/s]Running loglikelihood requests:  22%|██▏       | 149/684 [01:15<03:59,  2.23it/s]Running loglikelihood requests:  22%|██▏       | 153/684 [01:16<03:59,  2.21it/s]Running loglikelihood requests:  23%|██▎       | 157/684 [01:18<03:58,  2.21it/s]Running loglikelihood requests:  24%|██▎       | 161/684 [01:20<03:56,  2.22it/s]Running loglikelihood requests:  24%|██▍       | 165/684 [01:22<03:54,  2.21it/s]Running loglikelihood requests:  25%|██▍       | 169/684 [01:24<03:54,  2.20it/s]Running loglikelihood requests:  25%|██▌       | 173/684 [01:26<03:54,  2.18it/s]Running loglikelihood requests:  26%|██▌       | 177/684 [01:27<03:52,  2.18it/s]Running loglikelihood requests:  26%|██▋       | 181/684 [01:29<03:49,  2.19it/s]Running loglikelihood requests:  27%|██▋       | 185/684 [01:31<03:47,  2.20it/s]Running loglikelihood requests:  28%|██▊       | 189/684 [01:33<03:44,  2.21it/s]Running loglikelihood requests:  28%|██▊       | 193/684 [01:35<03:41,  2.22it/s]Running loglikelihood requests:  29%|██▉       | 197/684 [01:36<03:39,  2.21it/s]Running loglikelihood requests:  29%|██▉       | 201/684 [01:38<03:39,  2.20it/s]Running loglikelihood requests:  30%|██▉       | 205/684 [01:40<03:39,  2.19it/s]Running loglikelihood requests:  31%|███       | 209/684 [01:42<03:39,  2.17it/s]Running loglikelihood requests:  31%|███       | 213/684 [01:44<03:37,  2.16it/s]Running loglikelihood requests:  32%|███▏      | 217/684 [01:46<03:43,  2.09it/s]Running loglikelihood requests:  32%|███▏      | 221/684 [01:48<03:45,  2.05it/s]Running loglikelihood requests:  33%|███▎      | 225/684 [01:50<03:40,  2.08it/s]Running loglikelihood requests:  33%|███▎      | 229/684 [01:52<03:35,  2.11it/s]Running loglikelihood requests:  34%|███▍      | 233/684 [01:53<03:31,  2.13it/s]Running loglikelihood requests:  35%|███▍      | 237/684 [01:55<03:26,  2.17it/s]Running loglikelihood requests:  35%|███▌      | 241/684 [01:57<03:22,  2.19it/s]Running loglikelihood requests:  36%|███▌      | 245/684 [01:59<03:18,  2.21it/s]Running loglikelihood requests:  36%|███▋      | 249/684 [02:01<03:14,  2.23it/s]Running loglikelihood requests:  37%|███▋      | 253/684 [02:02<03:12,  2.24it/s]Running loglikelihood requests:  38%|███▊      | 257/684 [02:04<03:11,  2.23it/s]Running loglikelihood requests:  38%|███▊      | 261/684 [02:06<03:11,  2.21it/s]Running loglikelihood requests:  39%|███▊      | 265/684 [02:08<03:11,  2.19it/s]Running loglikelihood requests:  39%|███▉      | 269/684 [02:10<03:09,  2.19it/s]Running loglikelihood requests:  40%|███▉      | 273/684 [02:11<03:08,  2.18it/s]Running loglikelihood requests:  40%|████      | 277/684 [02:13<03:07,  2.17it/s]Running loglikelihood requests:  41%|████      | 281/684 [02:15<03:05,  2.17it/s]Running loglikelihood requests:  42%|████▏     | 285/684 [02:17<03:03,  2.17it/s]Running loglikelihood requests:  42%|████▏     | 289/684 [02:19<03:00,  2.19it/s]Running loglikelihood requests:  43%|████▎     | 293/684 [02:21<02:59,  2.18it/s]Running loglikelihood requests:  43%|████▎     | 297/684 [02:23<02:57,  2.17it/s]Running loglikelihood requests:  44%|████▍     | 301/684 [02:24<02:55,  2.18it/s]Running loglikelihood requests:  45%|████▍     | 305/684 [02:26<02:54,  2.17it/s]Running loglikelihood requests:  45%|████▌     | 309/684 [02:28<02:56,  2.13it/s]Running loglikelihood requests:  46%|████▌     | 313/684 [02:30<02:57,  2.10it/s]Running loglikelihood requests:  46%|████▋     | 317/684 [02:32<02:54,  2.10it/s]Running loglikelihood requests:  47%|████▋     | 321/684 [02:34<02:48,  2.15it/s]Running loglikelihood requests:  48%|████▊     | 325/684 [02:36<02:44,  2.19it/s]Running loglikelihood requests:  48%|████▊     | 329/684 [02:37<02:41,  2.20it/s]Running loglikelihood requests:  49%|████▊     | 333/684 [02:39<02:39,  2.20it/s]Running loglikelihood requests:  49%|████▉     | 337/684 [02:41<02:36,  2.21it/s]Running loglikelihood requests:  50%|████▉     | 341/684 [02:43<02:34,  2.21it/s]Running loglikelihood requests:  50%|█████     | 345/684 [02:44<02:31,  2.24it/s]Running loglikelihood requests:  51%|█████     | 349/684 [02:46<02:28,  2.25it/s]Running loglikelihood requests:  52%|█████▏    | 353/684 [02:48<02:27,  2.25it/s]Running loglikelihood requests:  52%|█████▏    | 357/684 [02:50<02:25,  2.25it/s]Running loglikelihood requests:  53%|█████▎    | 361/684 [02:52<02:22,  2.26it/s]Running loglikelihood requests:  53%|█████▎    | 365/684 [02:53<02:21,  2.25it/s]Running loglikelihood requests:  54%|█████▍    | 369/684 [02:55<02:19,  2.26it/s]Running loglikelihood requests:  55%|█████▍    | 373/684 [02:57<02:24,  2.16it/s]Running loglikelihood requests:  55%|█████▌    | 377/684 [02:59<02:24,  2.12it/s]Running loglikelihood requests:  56%|█████▌    | 381/684 [03:01<02:20,  2.16it/s]Running loglikelihood requests:  56%|█████▋    | 385/684 [03:03<02:16,  2.19it/s]Running loglikelihood requests:  57%|█████▋    | 389/684 [03:04<02:12,  2.22it/s]Running loglikelihood requests:  57%|█████▋    | 393/684 [03:06<02:10,  2.24it/s]Running loglikelihood requests:  58%|█████▊    | 397/684 [03:08<02:08,  2.23it/s]Running loglikelihood requests:  59%|█████▊    | 401/684 [03:10<02:07,  2.23it/s]Running loglikelihood requests:  59%|█████▉    | 405/684 [03:12<02:05,  2.21it/s]Running loglikelihood requests:  60%|█████▉    | 409/684 [03:13<02:03,  2.22it/s]Running loglikelihood requests:  60%|██████    | 413/684 [03:15<02:01,  2.23it/s]Running loglikelihood requests:  61%|██████    | 417/684 [03:17<01:58,  2.25it/s]Running loglikelihood requests:  62%|██████▏   | 421/684 [03:19<01:57,  2.25it/s]Running loglikelihood requests:  62%|██████▏   | 425/684 [03:21<01:57,  2.20it/s]Running loglikelihood requests:  63%|██████▎   | 429/684 [03:22<01:57,  2.18it/s]Running loglikelihood requests:  63%|██████▎   | 433/684 [03:24<01:55,  2.17it/s]Running loglikelihood requests:  64%|██████▍   | 437/684 [03:26<01:53,  2.18it/s]Running loglikelihood requests:  64%|██████▍   | 441/684 [03:28<01:51,  2.18it/s]Running loglikelihood requests:  65%|██████▌   | 445/684 [03:30<01:49,  2.19it/s]Running loglikelihood requests:  66%|██████▌   | 449/684 [03:32<01:46,  2.21it/s]Running loglikelihood requests:  66%|██████▌   | 453/684 [03:33<01:43,  2.23it/s]Running loglikelihood requests:  67%|██████▋   | 457/684 [03:35<01:41,  2.24it/s]Running loglikelihood requests:  67%|██████▋   | 461/684 [03:37<01:41,  2.21it/s]Running loglikelihood requests:  68%|██████▊   | 465/684 [03:39<01:39,  2.20it/s]Running loglikelihood requests:  69%|██████▊   | 469/684 [03:41<01:37,  2.20it/s]Running loglikelihood requests:  69%|██████▉   | 473/684 [03:42<01:34,  2.24it/s]Running loglikelihood requests:  70%|██████▉   | 477/684 [03:44<01:31,  2.27it/s]Running loglikelihood requests:  70%|███████   | 481/684 [03:46<01:29,  2.26it/s]Running loglikelihood requests:  71%|███████   | 485/684 [03:48<01:27,  2.28it/s]Running loglikelihood requests:  71%|███████▏  | 489/684 [03:49<01:25,  2.29it/s]Running loglikelihood requests:  72%|███████▏  | 493/684 [03:51<01:23,  2.28it/s]Running loglikelihood requests:  73%|███████▎  | 497/684 [03:53<01:26,  2.16it/s]Running loglikelihood requests:  73%|███████▎  | 501/684 [03:55<01:24,  2.17it/s]Running loglikelihood requests:  74%|███████▍  | 505/684 [03:57<01:20,  2.22it/s]Running loglikelihood requests:  74%|███████▍  | 509/684 [03:58<01:18,  2.22it/s]Running loglikelihood requests:  75%|███████▌  | 513/684 [04:00<01:17,  2.20it/s]Running loglikelihood requests:  76%|███████▌  | 517/684 [04:02<01:15,  2.21it/s]Running loglikelihood requests:  76%|███████▌  | 521/684 [04:04<01:13,  2.22it/s]Running loglikelihood requests:  77%|███████▋  | 525/684 [04:06<01:10,  2.25it/s]Running loglikelihood requests:  77%|███████▋  | 529/684 [04:07<01:08,  2.27it/s]Running loglikelihood requests:  78%|███████▊  | 533/684 [04:09<01:06,  2.26it/s]Running loglikelihood requests:  79%|███████▊  | 537/684 [04:11<01:04,  2.27it/s]Running loglikelihood requests:  79%|███████▉  | 541/684 [04:13<01:02,  2.28it/s]Running loglikelihood requests:  80%|███████▉  | 545/684 [04:14<01:00,  2.29it/s]Running loglikelihood requests:  80%|████████  | 549/684 [04:16<00:58,  2.30it/s]Running loglikelihood requests:  81%|████████  | 553/684 [04:18<00:56,  2.32it/s]Running loglikelihood requests:  81%|████████▏ | 557/684 [04:19<00:54,  2.34it/s]Running loglikelihood requests:  82%|████████▏ | 561/684 [04:21<00:52,  2.34it/s]Running loglikelihood requests:  83%|████████▎ | 565/684 [04:23<00:50,  2.34it/s]Running loglikelihood requests:  83%|████████▎ | 569/684 [04:25<00:49,  2.34it/s]Running loglikelihood requests:  84%|████████▍ | 573/684 [04:26<00:47,  2.33it/s]Running loglikelihood requests:  84%|████████▍ | 577/684 [04:28<00:46,  2.32it/s]Running loglikelihood requests:  85%|████████▍ | 581/684 [04:30<00:44,  2.31it/s]Running loglikelihood requests:  86%|████████▌ | 585/684 [04:31<00:42,  2.31it/s]Running loglikelihood requests:  86%|████████▌ | 589/684 [04:33<00:41,  2.29it/s]Running loglikelihood requests:  87%|████████▋ | 593/684 [04:35<00:39,  2.30it/s]Running loglikelihood requests:  87%|████████▋ | 597/684 [04:37<00:37,  2.30it/s]Running loglikelihood requests:  88%|████████▊ | 601/684 [04:38<00:35,  2.31it/s]Running loglikelihood requests:  88%|████████▊ | 605/684 [04:40<00:34,  2.30it/s]Running loglikelihood requests:  89%|████████▉ | 609/684 [04:42<00:32,  2.30it/s]Running loglikelihood requests:  90%|████████▉ | 613/684 [04:44<00:30,  2.31it/s]Running loglikelihood requests:  90%|█████████ | 617/684 [04:45<00:28,  2.34it/s]Running loglikelihood requests:  91%|█████████ | 621/684 [04:47<00:26,  2.36it/s]Running loglikelihood requests:  91%|█████████▏| 625/684 [04:49<00:24,  2.36it/s]Running loglikelihood requests:  92%|█████████▏| 629/684 [04:50<00:23,  2.35it/s]Running loglikelihood requests:  93%|█████████▎| 633/684 [04:52<00:21,  2.35it/s]Running loglikelihood requests:  93%|█████████▎| 637/684 [04:54<00:19,  2.37it/s]Running loglikelihood requests:  94%|█████████▎| 641/684 [04:55<00:18,  2.36it/s]Running loglikelihood requests:  94%|█████████▍| 645/684 [04:57<00:16,  2.35it/s]Running loglikelihood requests:  95%|█████████▍| 649/684 [04:59<00:14,  2.34it/s]Running loglikelihood requests:  95%|█████████▌| 653/684 [05:01<00:13,  2.33it/s]Running loglikelihood requests:  96%|█████████▌| 657/684 [05:02<00:11,  2.34it/s]Running loglikelihood requests:  97%|█████████▋| 661/684 [05:04<00:09,  2.36it/s]Running loglikelihood requests:  97%|█████████▋| 665/684 [05:06<00:07,  2.38it/s]Running loglikelihood requests:  98%|█████████▊| 669/684 [05:07<00:06,  2.36it/s]Running loglikelihood requests:  98%|█████████▊| 673/684 [05:09<00:04,  2.35it/s]Running loglikelihood requests:  99%|█████████▉| 677/684 [05:11<00:02,  2.38it/s]Running loglikelihood requests: 100%|█████████▉| 681/684 [05:12<00:01,  2.38it/s]Running loglikelihood requests: 100%|██████████| 684/684 [05:12<00:00,  2.19it/s]
+[worker rank=0] saved -> Investigation/results/sweep/_tmp_mmlu/4b800d98cf/_rank0 samples=3

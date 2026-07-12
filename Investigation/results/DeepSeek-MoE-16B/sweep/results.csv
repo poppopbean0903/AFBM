@@ -1,0 +1,3 @@
+dataset,candidate_scope,routing_mode,signal,subspace_def,score_type,intervene_layer,top_m,top_k,alpha,num_devices,sample_count,nll,ppl,accuracy,acc_norm,route_topk_overlap,expert_load_entropy,active_expert_count,signal_mean,signal_var,runtime_sec
+mmlu,na,baseline,na,na,na,4,16,6,0.3,1,,,,0.5031578947368421,,0.0,0,0,0.0,0.0,47912.06219911575
+gsm8k,na,baseline,na,na,na,4,16,6,0.3,1,,,,0.456,,0.0,0,0,0.0,0.0,34746.04362670332

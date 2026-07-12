@@ -26,7 +26,7 @@ EPOCHS=${EPOCHS:-3}
 LR=${LR:-1e-4}
 PER_DEVICE_BATCH=${PER_DEVICE_BATCH:-1}   # 单卡 16B MoE 显存吃紧, debug 用 1
 GRAD_ACC=${GRAD_ACC:-16}            # 有效 batch = 16
-MAX_LEN=${MAX_LEN:-256}             # 单卡显存吃紧, debug 缩短序列
+MAX_LEN=${MAX_LEN:-512}
 LORA_R=${LORA_R:-32}
 LORA_ALPHA=${LORA_ALPHA:-128}
 LORA_DROPOUT=${LORA_DROPOUT:-0.1}
@@ -77,6 +77,10 @@ export PYTHONPATH="${PYTHONPATH}:$(pwd):${PROJECT_DIR}"
 
 ensure_custom_code() {
   local dst="$1" src="${PROJECT_DIR}/Model/${ARCH}"
+  if [ "${EVAL_BASE_MODEL:-0}" = "1" ]; then
+    bash "${PROJECT_DIR}/Scripts/restore_official_model_code.sh" "$dst" "$ARCH"
+    return
+  fi
   for f in modeling_deepseek.py configuration_deepseek.py; do
     [ -f "$src/$f" ] && cp -f "$src/$f" "$dst/$f"
   done

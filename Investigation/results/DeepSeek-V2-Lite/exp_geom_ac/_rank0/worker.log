@@ -1,0 +1,27 @@
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.2.RC2/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/PyTorch-2.5.1/lib/python3.11/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[geom] worker rank=0/4 device=cpu:0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.98s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.21s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:09<00:03,  3.29s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:11<00:00,  2.82s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:11<00:00,  2.96s/it]
+'(MaxRetryError('HTTPSConnectionPool(host=\'hf-mirror.com\', port=443): Max retries exceeded with url: /datasets/wikitext/resolve/main/README.md (Caused by ProxyError(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=17890): Failed to establish a new connection: [Errno 111] Connection refused")))'), '(Request ID: 42b2c3af-d9ad-4bdd-b365-9f5e228b7f72)')' thrown while requesting HEAD https://hf-mirror.com/datasets/wikitext/resolve/main/README.md
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'hf-mirror.com\', port=443): Max retries exceeded with url: /datasets/wikitext/resolve/main/README.md (Caused by ProxyError(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=17890): Failed to establish a new connection: [Errno 111] Connection refused")))'), '(Request ID: 5fbf2f06-ee23-424b-bdb1-6c12d2b853ea)')' thrown while requesting HEAD https://hf-mirror.com/datasets/wikitext/resolve/main/README.md
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'hf-mirror.com\', port=443): Max retries exceeded with url: /datasets/wikitext/resolve/main/README.md (Caused by ProxyError(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=17890): Failed to establish a new connection: [Errno 111] Connection refused")))'), '(Request ID: c34bd83d-0afe-4ab0-807d-bd38933a3994)')' thrown while requesting HEAD https://hf-mirror.com/datasets/wikitext/resolve/main/README.md
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'hf-mirror.com\', port=443): Max retries exceeded with url: /datasets/wikitext/resolve/main/README.md (Caused by ProxyError(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=17890): Failed to establish a new connection: [Errno 111] Connection refused")))'), '(Request ID: a30699d7-a660-4a20-9264-2778a7ac3d13)')' thrown while requesting HEAD https://hf-mirror.com/datasets/wikitext/resolve/main/README.md
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'hf-mirror.com\', port=443): Max retries exceeded with url: /datasets/wikitext/resolve/main/README.md (Caused by ProxyError(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=17890): Failed to establish a new connection: [Errno 111] Connection refused")))'), '(Request ID: 5787b16d-e688-4e46-b089-6270dce6d596)')' thrown while requesting HEAD https://hf-mirror.com/datasets/wikitext/resolve/main/README.md
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'hf-mirror.com\', port=443): Max retries exceeded with url: /datasets/wikitext/resolve/main/README.md (Caused by ProxyError(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=17890): Failed to establish a new connection: [Errno 111] Connection refused")))'), '(Request ID: f9f52c82-629e-4ab4-a609-a3571c0ad311)')' thrown while requesting HEAD https://hf-mirror.com/datasets/wikitext/resolve/main/README.md
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/ma-user/work/cxw/AFBM/Dataset/hf_dataset/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Thu Jul  2 00:02:15 2026).
+[calib] running calibration (max_samples=500) ...
+[calib] saved -> Investigation/results/DeepSeek-V2-Lite/sweep/subspaces/calib_e1efb499ddd5.pt
+[exp1] rank0 wrote 10111 rows -> Investigation/results/DeepSeek-V2-Lite/exp_geom_ac/shard_0_0000.parquet
+[geom] wrote Investigation/results/DeepSeek-V2-Lite/exp_geom_ac/geom_meta.json
+[geom] rank0 done. shards in Investigation/results/DeepSeek-V2-Lite/exp_geom_ac (local tokens=10111)

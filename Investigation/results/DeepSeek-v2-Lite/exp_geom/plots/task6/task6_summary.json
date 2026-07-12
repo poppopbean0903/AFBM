@@ -1,0 +1,15 @@
+{
+  "offline_selectors": [
+    "pf_greedy_all64",
+    "pf_greedy_router16",
+    "pf_row_alignment",
+    "rv_greedy_all64",
+    "rv_greedy_router16",
+    "rv_row_alignment"
+  ],
+  "layers": [
+    19,
+    23
+  ],
+  "n_offline_rows": 485244
+}

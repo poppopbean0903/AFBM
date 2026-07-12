@@ -1,0 +1,12 @@
+{
+  "model_path": "/home/ma-user/work/cxw/model_ckpt/DeepSeek-MoE-16B",
+  "defs": [
+    "router_visible",
+    "activation_centroid",
+    "parameter_flow",
+    "expert_pca"
+  ],
+  "n_layers": 27,
+  "with_cka": true,
+  "primary_metric": "overlap_proj = ||Q1^T Q2||_F^2 / min(r1,r2)"
+}

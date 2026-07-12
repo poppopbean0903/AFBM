@@ -1,0 +1,2 @@
+model,method,data,hparams,source_tag,maxvio_global,routing_variance,hard_gini,hard_cv,utilization,dead_experts,routing_entropy,silhouette,expert_overlap,n_samples,notes
+dsv2lite,pretrained,,,Pretrained_Model-dsv2lite,0.25,0.000403028,0.140625,0.306186,1,0,,0.62533,0,32,

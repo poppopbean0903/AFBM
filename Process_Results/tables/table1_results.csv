@@ -1,0 +1,16 @@
+Method,Model,Multi-Domain (Avg.),MMLU,MMLU-pro,BBH,GLUE,Livebench,GPQA,HumanEval,MBPP,GSM8K,MATH500,NuminaTest,_result_root
+pretrained,DeepSeek-MoE-16B,,,,,,,31.31,,,49.09 ± 3.90,,,/cache/eval_results/Pretrained_Model-ds16b
+SFT,DeepSeek-V2-Lite,49.40,55.53 ± 0.40,,44.94 ± 0.56,47.72 ± 2.19,,,,,36.39 ± 1.33,,,/cache/eval_results/AFBM-v2l-d-base-a-sft-e-math-cxw
+SFT,DeepSeek-V2-Lite,,,,,,,,,,2.05 ± 0.39,2.60,,/cache/eval_results/AFBM-v2l-d-numina-a-sft-e-math-cxw
+With Aux Loss,DeepSeek-V2-Lite,26.04,31.04 ± 0.39,,0.03 ± 0.02,47.04 ± 2.20,,,,,28.05 ± 1.24,,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_auxloss-e-math-cxw
+Loss-Free Balancing,DeepSeek-V2-Lite,29.38,39.31 ± 0.40,,0.02 ± 0.02,48.81 ± 2.20,,,,,31.16 ± 1.28,,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_lossfree-e-math-cxw
+GShard,DeepSeek-V2-Lite,,,,,,,,,,1.97 ± 0.38,1.60,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_gshard-e-math-cxw
+ST-MOE,DeepSeek-V2-Lite,25.72,27.39 ± 0.38,,0.02 ± 0.02,49.76 ± 2.18,,,,,26.61 ± 1.22,,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_stmoe-e-math-cxw
+AWR,DeepSeek-V2-Lite,,,,,,,,,,5.76 ± 0.64,,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_awr-e-math-cxw
+ASAMWR,DeepSeek-V2-Lite,,,,,,,,,,8.00 ± 3.88,0.20,,/cache/eval_results/AFBM-v2l-d-numina-a-asamwr-e-math-cxw
+AFBM,DeepSeek-V2-Lite,,,,,,,,,,1.74 ± 0.36,,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_afbm-e-math-cxw
+AuxLoss Recon,DeepSeek-V2-Lite,22.84,22.84 ± 0.35,,,,,,,,1.21 ± 0.30,,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_auxloss_recon-e-math-c
+LossFree Recon,DeepSeek-V2-Lite,31.62,31.62 ± 0.39,,,,,,,,14.86 ± 0.98,,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_lossfree_recon-e-math
+deepseekv2_asamr,DeepSeek-V2-Lite,,,,,,,,,,1.14 ± 0.29,2.80,,/cache/eval_results/AFBM-v2l-d-numina-a-deepseekv2_asamr-e-math-cxw
+pretrained,DeepSeek-V2-Lite,,,,,,,33.84,,,,,,/cache/eval_results/Pretrained_Model-dsv2lite
+pretrained,Moonlight-16B-A3B,,,,,,,35.86,,,,,,/cache/eval_results/Pretrained_Model-moon16b
